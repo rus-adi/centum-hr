@@ -1,0 +1,3326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Centum HR Dashboard | Retention, Policy &amp; Leave</title>
+<style>
+    :root {
+      --bg: #FAFCFE;
+      --surface: #FFFFFF;
+      --soft: #E9F2FB;
+      --tint: #CCDFF4;
+      --primary: #155AC3;
+      --sky: #4A99E8;
+      --teal: #149698;
+      --success: #57A92B;
+      --warn: #E2A33A;
+      --heading: #15304B;
+      --text: #32436C;
+      --muted: #6B82A1;
+      --border: #D7E4F2;
+      --error: #C95E5B;
+      --shadow: 0 12px 28px rgba(21, 48, 75, 0.07);
+      --shadow-soft: 0 8px 20px rgba(21, 48, 75, 0.04);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(74,153,232,0.10), transparent 26%),
+        linear-gradient(180deg, #F7FBFF 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.52;
+    }
+
+    .shell {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 26px 22px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255,255,255,0.97), rgba(233,242,251,0.96));
+      border: 1px solid rgba(215,228,242,0.98);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      padding: 34px 34px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      bottom: -140px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(74,153,232,0.17) 0%, rgba(74,153,232,0.05) 46%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(21,90,195,0.09);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      color: var(--heading);
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(32px, 4.2vw, 50px);
+      margin-top: 16px;
+      max-width: 980px;
+    }
+
+    h2 {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    p { margin: 0; }
+
+    .subhead {
+      max-width: 970px;
+      font-size: 17px;
+      color: var(--text);
+      margin-top: 14px;
+    }
+
+    .hero-grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+    }
+
+    .panel {
+      background: rgba(255,255,255,0.82);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .panel p + p { margin-top: 10px; }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .mini-card {
+      padding: 14px 15px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFEFF 100%);
+      box-shadow: 0 8px 18px rgba(21,48,75,0.03);
+    }
+
+    .mini-card strong {
+      display: block;
+      color: var(--heading);
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .hero-actions, .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .button, button {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .button:hover, button:hover { transform: translateY(-1px); }
+
+    .button.primary, .primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 10px 18px rgba(21,90,195,0.22);
+    }
+
+    .button.secondary, .secondary {
+      background: #FFFFFF;
+      color: var(--heading);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .button.soft, .soft-btn {
+      background: rgba(21,90,195,0.08);
+      color: var(--primary);
+    }
+
+    .button.ghost, .ghost {
+      background: rgba(255,255,255,0.66);
+      color: var(--text);
+      border: 1px dashed var(--border);
+    }
+
+    .button.warn, .warn {
+      background: rgba(201,94,91,0.10);
+      color: var(--error);
+      border: 1px solid rgba(201,94,91,0.16);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(21,48,75,0.04);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sky);
+      flex: 0 0 auto;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+      position: sticky;
+      top: 10px;
+      z-index: 12;
+      padding: 10px;
+      border-radius: 18px;
+      background: rgba(250,252,254,0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(215,228,242,0.94);
+      box-shadow: 0 8px 18px rgba(21,48,75,0.04);
+    }
+
+    .tab-btn {
+      background: white;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 220px;
+      gap: 4px;
+      box-shadow: 0 6px 14px rgba(21,48,75,0.03);
+    }
+
+    .tab-btn .label {
+      font-size: 14px;
+      color: var(--heading);
+      font-weight: 800;
+    }
+
+    .tab-btn .desc {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(180deg, rgba(21,90,195,0.10), rgba(74,153,232,0.05));
+      border-color: rgba(21,90,195,0.25);
+      box-shadow: 0 10px 18px rgba(21,90,195,0.12);
+    }
+
+    .section {
+      display: none;
+      margin-top: 20px;
+      padding-top: 10px;
+    }
+
+    .section.active { display: block; }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(20,150,152,0.09);
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFEFF 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stat .num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--heading);
+      margin-bottom: 4px;
+    }
+
+    .stat .label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .stat .desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(360px, 0.88fr);
+      gap: 18px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .helper {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .notice {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(21,90,195,0.12);
+      background: rgba(233,242,251,0.72);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .notice.warn {
+      border-color: rgba(201,94,91,0.18);
+      background: rgba(201,94,91,0.07);
+      color: var(--text);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .field-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      padding: 12px 13px;
+      font: inherit;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: inset 0 1px 2px rgba(21,48,75,0.02);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(21,90,195,0.40);
+      box-shadow: 0 0 0 4px rgba(21,90,195,0.08);
+    }
+
+    textarea {
+      min-height: 126px;
+      resize: vertical;
+    }
+
+    textarea.small { min-height: 88px; }
+    textarea.tall { min-height: 160px; }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(215,228,242,0.0), rgba(215,228,242,1), rgba(215,228,242,0.0));
+      margin: 18px 0;
+    }
+
+    .row-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .row-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFEFF 100%);
+      padding: 16px;
+      box-shadow: 0 6px 14px rgba(21,48,75,0.03);
+    }
+
+    .row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .row-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--heading);
+    }
+
+    .link-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .link-btn.danger { color: var(--error); }
+
+    .output-box {
+      white-space: pre-wrap;
+      background: linear-gradient(180deg, rgba(233,242,251,0.46), rgba(255,255,255,0.92));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      font-size: 14px;
+      color: var(--text);
+      min-height: 132px;
+    }
+
+    .hidden-copy {
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+      opacity: 0;
+      pointer-events: none;
+      height: 0;
+      width: 0;
+    }
+
+    .premium-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .premium-item {
+      display: grid;
+      grid-template-columns: 10px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 12px 13px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.88);
+    }
+
+    .premium-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--sky);
+      margin-top: 5px;
+    }
+
+    .micro {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .footer-note {
+      margin-top: 26px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    button:focus-visible, .button:focus-visible, .tab-btn:focus-visible, .link-btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(21,90,195,0.12);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #9AAECC;
+    }
+
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+
+    .status-item {
+      padding: 14px 15px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(233,242,251,0.72));
+      box-shadow: 0 10px 22px rgba(21,48,75,0.04);
+    }
+
+    .status-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .status-value {
+      font-size: 15px;
+      color: var(--heading);
+      font-weight: 800;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .workspace-card {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(252,254,255,0.92));
+      box-shadow: 0 10px 22px rgba(21,48,75,0.04);
+    }
+
+    .workspace-card .kicker {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .workspace-card .value {
+      font-size: 30px;
+      line-height: 1;
+      font-weight: 900;
+      color: var(--heading);
+      margin-bottom: 8px;
+    }
+
+    .workspace-card .sub {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .tab-meta {
+      width: 100%;
+      margin-top: 4px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(21,90,195,0.12);
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--primary);
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .module-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .summary-chip {
+      min-width: 148px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 16px rgba(21,48,75,0.03);
+    }
+
+    .summary-chip .chip-label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+    }
+
+    .summary-chip .chip-value {
+      display: block;
+      font-size: 16px;
+      color: var(--heading);
+      font-weight: 900;
+    }
+
+    .card.is-output {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card.is-output::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, rgba(21,90,195,0.9), rgba(74,153,232,0.45));
+    }
+
+    .card.is-prompt::before {
+      background: linear-gradient(90deg, rgba(20,150,152,0.78), rgba(74,153,232,0.42));
+    }
+
+    .output-box {
+      max-height: 460px;
+      overflow: auto;
+    }
+
+    .output-box::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    .output-box::-webkit-scrollbar-thumb {
+      background: rgba(107,130,161,0.35);
+      border-radius: 999px;
+      border: 2px solid rgba(255,255,255,0.9);
+    }
+
+    .output-box::-webkit-scrollbar-track {
+      background: rgba(233,242,251,0.55);
+      border-radius: 999px;
+    }
+
+    .toast-stack {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      display: grid;
+      gap: 10px;
+      z-index: 80;
+      pointer-events: none;
+    }
+
+    .toast {
+      max-width: 360px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.98);
+      color: var(--heading);
+      box-shadow: 0 20px 40px rgba(21,48,75,0.12);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .toast span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .section {
+      scroll-margin-top: 110px;
+    }
+
+    @media (max-width: 1120px) {
+      .hero-grid, .grid-two {
+        grid-template-columns: 1fr;
+      }
+      .stats, .workspace-grid, .status-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 780px) {
+      .shell { padding: 18px 14px 50px; }
+      .hero { padding: 24px 20px; border-radius: 24px; }
+      .nav { position: static; }
+      .tab-btn { min-width: 100%; }
+      .field-grid, .field-grid.three, .field-grid.four, .mini-grid, .stats, .workspace-grid, .status-strip {
+        grid-template-columns: 1fr;
+      }
+      .panel, .card, .stat { padding: 18px; }
+      .section-head { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+<style>
+    .user-hidden { display: none !important; }
+    </style>
+<style>
+  :root {
+    --app-bg: #F4F8FF;
+    --app-bg-2: #ECF3FF;
+    --app-surface: #FFFFFF;
+    --app-surface-soft: rgba(255,255,255,0.84);
+    --app-line: #D8E5F6;
+    --app-line-strong: #C4D7F1;
+    --app-ink: #15304B;
+    --app-muted: #607998;
+    --app-blue: #2563EB;
+    --app-blue-2: #5DA8FF;
+    --app-blue-soft: #EAF2FF;
+    --app-shadow: 0 24px 48px rgba(34, 76, 150, 0.10);
+    --app-shadow-soft: 0 14px 30px rgba(34, 76, 150, 0.07);
+    --app-radius-xl: 28px;
+    --app-radius-lg: 20px;
+    --app-radius-md: 16px;
+    --app-radius-sm: 12px;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top left, rgba(93,168,255,0.14), transparent 24%),
+      radial-gradient(circle at top right, rgba(37,99,235,0.08), transparent 24%),
+      linear-gradient(180deg, var(--app-bg) 0%, var(--app-bg-2) 100%);
+  }
+
+  .app-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .app-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 24px 18px 20px;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(22px);
+    border-right: 1px solid rgba(216,229,246,0.95);
+    box-shadow: inset -1px 0 0 rgba(255,255,255,0.75);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .brand-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 14px 16px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(234,242,255,0.95), rgba(255,255,255,0.92));
+    border: 1px solid rgba(216,229,246,0.98);
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--app-blue) 0%, var(--app-blue-2) 100%);
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    box-shadow: 0 12px 24px rgba(37,99,235,0.22);
+    flex-shrink: 0;
+  }
+
+  .brand-text strong {
+    display: block;
+    color: var(--app-ink);
+    font-size: 1rem;
+  }
+
+  .brand-text span {
+    display: block;
+    color: var(--app-muted);
+    font-size: 0.82rem;
+    margin-top: 2px;
+  }
+
+  .sidebar-group {
+    display: grid;
+    gap: 8px;
+  }
+
+  .sidebar-group-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6F86A6;
+    padding: 0 10px;
+  }
+
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--app-ink);
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    border: 1px solid transparent;
+  }
+
+  .sidebar-link:hover {
+    transform: translateY(-1px);
+    background: rgba(234,242,255,0.85);
+    border-color: rgba(196,215,241,0.9);
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .sidebar-link.current {
+    background: linear-gradient(180deg, rgba(234,242,255,0.96), rgba(255,255,255,0.98));
+    border-color: rgba(196,215,241,0.98);
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .nav-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba(37,99,235,0.10);
+    color: var(--app-blue);
+    font-size: 0.86rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .sidebar-link.current .nav-icon {
+    background: linear-gradient(135deg, var(--app-blue) 0%, var(--app-blue-2) 100%);
+    color: #fff;
+  }
+
+  .nav-copy strong {
+    display: block;
+    color: var(--app-ink);
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+
+  .nav-copy span {
+    display: block;
+    color: var(--app-muted);
+    font-size: 0.78rem;
+    margin-top: 2px;
+  }
+
+  .sidebar-sub-link {
+    display: block;
+    padding: 9px 12px 9px 16px;
+    border-radius: 14px;
+    color: var(--app-muted);
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    font-size: 0.9rem;
+  }
+
+  .sidebar-sub-link:hover {
+    color: var(--app-ink);
+    background: rgba(255,255,255,0.88);
+    border-color: rgba(216,229,246,0.96);
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 14px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(244,248,255,0.98));
+    border: 1px solid rgba(216,229,246,0.98);
+    color: var(--app-muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .app-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    background: rgba(247,250,255,0.86);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(216,229,246,0.95);
+  }
+
+  .topbar-left,
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .breadcrumbs {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--app-muted);
+    font-size: 0.9rem;
+    min-width: 0;
+  }
+
+  .breadcrumbs strong {
+    color: var(--app-ink);
+    font-weight: 700;
+  }
+
+  .crumb-sep {
+    color: #9AB0C9;
+  }
+
+  .chrome-btn,
+  .home-link,
+  .back-link,
+  .workspace-switcher,
+  .endcap-link,
+  .endcap-button {
+    font: inherit;
+  }
+
+  .chrome-btn,
+  .endcap-link,
+  .endcap-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(196,215,241,0.98);
+    background: rgba(255,255,255,0.95);
+    color: var(--app-ink);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    box-shadow: 0 10px 18px rgba(37,99,235,0.05);
+  }
+
+  .chrome-btn:hover,
+  .endcap-link:hover,
+  .endcap-button:hover {
+    transform: translateY(-1px);
+    background: rgba(234,242,255,0.92);
+    border-color: rgba(37,99,235,0.22);
+    box-shadow: 0 14px 24px rgba(37,99,235,0.10);
+  }
+
+  .home-link,
+  .endcap-link.primary {
+    background: linear-gradient(135deg, var(--app-blue) 0%, var(--app-blue-2) 100%);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 16px 26px rgba(37,99,235,0.20);
+  }
+
+  .page-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 12px;
+    border-radius: 999px;
+    background: rgba(234,242,255,0.9);
+    border: 1px solid rgba(196,215,241,0.95);
+    color: var(--app-blue);
+    font-weight: 700;
+    font-size: 0.86rem;
+  }
+
+  .workspace-switcher-wrap {
+    position: relative;
+  }
+
+  .workspace-switcher {
+    min-width: 220px;
+    padding: 10px 40px 10px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(196,215,241,0.98);
+    background: rgba(255,255,255,0.95);
+    color: var(--app-ink);
+    box-shadow: 0 10px 18px rgba(37,99,235,0.05);
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .workspace-switcher-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--app-muted);
+    pointer-events: none;
+    font-size: 0.85rem;
+  }
+
+  .workspace-scroll {
+    flex: 1;
+    padding: 26px 24px 72px;
+  }
+
+  .workspace-scroll > .shell,
+  .workspace-scroll > .page {
+    max-width: 1460px;
+    margin: 0 auto;
+  }
+
+  .workspace-scroll > .shell {
+    padding: 0 10px 0;
+  }
+
+  .workspace-scroll > .page {
+    padding: 0 10px 0;
+  }
+
+  .hero {
+    border-radius: 30px;
+    box-shadow: var(--app-shadow);
+  }
+
+  .nav {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .tab-btn {
+    background: rgba(255,255,255,0.95) !important;
+    border: 1px solid rgba(216,229,246,0.98) !important;
+    border-radius: 20px !important;
+    padding: 18px !important;
+    box-shadow: var(--app-shadow-soft);
+    min-height: 100%;
+    text-align: left;
+  }
+
+  .tab-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--app-shadow);
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(180deg, rgba(234,242,255,0.98), rgba(255,255,255,0.99)) !important;
+    border-color: rgba(37,99,235,0.22) !important;
+  }
+
+  .tab-btn .label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--app-ink);
+    margin-bottom: 6px;
+  }
+
+  .tab-btn .desc {
+    display: block;
+    color: var(--app-muted);
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .section,
+  .card,
+  .panel,
+  .mini-card {
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .endcap-nav {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: flex-end;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 1200px) {
+    .app-shell {
+      grid-template-columns: 1fr;
+    }
+
+    .app-sidebar {
+      position: static;
+      height: auto;
+      border-right: 0;
+      border-bottom: 1px solid rgba(216,229,246,0.95);
+      padding-bottom: 18px;
+    }
+
+    .sidebar-group.workspace-links {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      display: grid;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .topbar {
+      padding: 16px 16px;
+    }
+
+    .workspace-scroll {
+      padding: 18px 14px 56px;
+    }
+
+    .workspace-scroll > .shell,
+    .workspace-scroll > .page {
+      padding: 0;
+    }
+
+    .workspace-switcher {
+      min-width: 100%;
+    }
+  }
+</style>
+<style>
+.hero > .pill-row { display: none !important; }
+</style></head>
+<body><div class="app-shell">
+<aside class="app-sidebar">
+<div class="brand-block">
+<div class="brand-mark">HR</div>
+<div class="brand-text"><strong>Centum HR</strong><span>Retention, Policy &amp; Leave</span></div>
+</div>
+<div class="sidebar-group workspace-links">
+<div class="sidebar-group-title">Workspaces</div>
+<a class="sidebar-link" href="index.html">
+<span class="nav-icon">⌂</span>
+<span class="nav-copy"><strong>Dashboard</strong><span>Start here</span></span>
+</a><a class="sidebar-link" href="resume_review_workspace.html">
+<span class="nav-icon">RR</span>
+<span class="nav-copy"><strong>Resume Review</strong><span>Screen resumes</span></span>
+</a><a class="sidebar-link" href="hiring_onboarding_tools.html">
+<span class="nav-icon">HO</span>
+<span class="nav-copy"><strong>Hiring &amp; Onboarding</strong><span>Recruit and onboard</span></span>
+</a><a class="sidebar-link" href="case_communication_performance_tools.html">
+<span class="nav-icon">CP</span>
+<span class="nav-copy"><strong>Cases &amp; Performance</strong><span>Notes and reviews</span></span>
+</a><a aria-current="page" class="sidebar-link current" href="retention_policy_leave_tools.html">
+<span class="nav-icon">RP</span>
+<span class="nav-copy"><strong>Retention, Policy &amp; Leave</strong><span>Retention and policy</span></span>
+</a><a class="sidebar-link" href="offers_staffing_transition_tools.html">
+<span class="nav-icon">OS</span>
+<span class="nav-copy"><strong>Offers, Staffing &amp; Transition</strong><span>Offers and staffing</span></span>
+</a><a class="sidebar-link" href="planning_renewal_analytics_tools.html">
+<span class="nav-icon">PA</span>
+<span class="nav-copy"><strong>Planning, Renewals &amp; Analytics</strong><span>Planning and pipeline</span></span>
+</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">On this page</div>
+<a class="sidebar-sub-link" href="#section-stay">Stay interviews</a>
+<a class="sidebar-sub-link" href="#section-mobility">Mobility</a>
+<a class="sidebar-sub-link" href="#section-policy">Policies</a>
+<a class="sidebar-sub-link" href="#section-leave">Leave timelines</a>
+</div>
+<div class="sidebar-footer">Use Home to return to the main dashboard at any time, or Back to return to the page you opened previously.</div>
+</aside>
+<div class="app-main">
+<header class="topbar">
+<div class="topbar-left">
+<button class="chrome-btn back-link" onclick="centumGoBack()" type="button">← Back</button>
+<a class="chrome-btn home-link" href="index.html">Home</a>
+<div class="breadcrumbs"><span>Dashboard</span><span class="crumb-sep">/</span><strong>Retention, Policy &amp; Leave</strong></div>
+</div>
+<div class="topbar-right">
+<div class="page-chip">4 tools</div>
+<label class="workspace-switcher-wrap"><span class="sr-only">Jump to workspace</span><select class="workspace-switcher" onchange="if(this.value) window.location.href=this.value;"><option value="">Jump to workspace</option>
+<option value="index.html">Dashboard</option>
+<option value="resume_review_workspace.html">Resume Review</option>
+<option value="hiring_onboarding_tools.html">Hiring &amp; Onboarding</option>
+<option value="case_communication_performance_tools.html">Cases &amp; Performance</option>
+<option selected="selected" value="retention_policy_leave_tools.html">Retention, Policy &amp; Leave</option>
+<option value="offers_staffing_transition_tools.html">Offers, Staffing &amp; Transition</option>
+<option value="planning_renewal_analytics_tools.html">Planning, Renewals &amp; Analytics</option></select></label>
+</div>
+</header>
+<main class="workspace-scroll"><div class="shell">
+<section class="hero">
+<div class="eyebrow user-hidden">Standalone local-first suite</div>
+<h1>Retention, Policy &amp; Leave</h1>
+<p class="subhead">Run stay interviews, mobility plans, policy support, and leave timelines.</p>
+<div class="pill-row user-hidden">
+<div class="pill"><span class="dot"></span>No direct AI connection inside the file</div>
+<div class="pill"><span class="dot"></span>Each module still generates a copy-ready Gemini prompt</div>
+<div class="pill"><span class="dot"></span>Human review stays required for policy and leave decisions</div>
+</div>
+<div class="hero-grid">
+<div class="panel">
+<h3>Start here</h3>
+<p>1. Choose a tool from the tabs.</p><p>2. Fill in the fields or load sample data.</p><p>3. Copy the note, checklist, plan, or prompt you need.</p><div class="hero-actions">
+<button class="button primary" data-jump="stay">Start with retention listening</button>
+<button class="button secondary" data-jump="policy">Go to policy assistant</button>
+<button class="button secondary" id="downloadData">Export saved JSON</button>
+<button class="button soft" id="importData">Import JSON</button>
+<button class="button ghost" id="clearAll">Clear all saved data</button>
+<input accept="application/json" class="hidden-copy" id="importFile" type="file"/>
+</div>
+</div>
+<div class="panel">
+<h3>Tools on this page</h3>
+<p class="helper">A live snapshot of what has been entered so far, so this suite feels like one HR workspace rather than four separate forms.</p>
+<div class="status-strip">
+<div class="status-item">
+<div class="status-label">Storage</div>
+<div class="status-value" id="summaryStorage">Saved in this browser</div>
+</div>
+<div class="status-item">
+<div class="status-label">Last saved</div>
+<div class="status-value" id="summaryLastSaved">Not yet</div>
+</div>
+<div class="status-item">
+<div class="status-label">Active module</div>
+<div class="status-value" id="summaryActiveModule">Stay Interview &amp; Pulse</div>
+</div>
+</div>
+<div class="workspace-grid">
+<div class="workspace-card">
+<div class="kicker">Tracked rows</div>
+<div class="value" id="sumTotalRows">0</div>
+<div class="sub" id="sumTotalRowsSub">Across retention, mobility, policy, and case work.</div>
+</div>
+<div class="workspace-card">
+<div class="kicker">Follow-up signals</div>
+<div class="value" id="sumWatchItems">0</div>
+<div class="sub" id="sumWatchItemsSub">High-risk comments, flight-risk leaders, and overdue items.</div>
+</div>
+<div class="workspace-card">
+<div class="kicker">Ready-now bench</div>
+<div class="value" id="sumReadyNow">0</div>
+<div class="sub" id="sumReadyNowSub">Potential near-term internal candidates.</div>
+</div>
+<div class="workspace-card">
+<div class="kicker">Policy cards</div>
+<div class="value" id="sumPolicyCards">0</div>
+<div class="sub" id="sumPolicyCardsSub">Manager-facing guidance indexed so far.</div>
+</div>
+</div>
+<div class="divider"></div>
+<h3>What's inside</h3>
+<div class="mini-grid">
+<div class="mini-card"><strong>Stay Interview &amp; Pulse Analyzer</strong>Question packs, coded response rows, retention summaries, and action planning.</div>
+<div class="mini-card"><strong>Internal Mobility Planner</strong>Talent review rows, readiness snapshots, development plans, and bench-risk summaries.</div>
+<div class="mini-card"><strong>Policy &amp; Handbook Assistant</strong>Indexed policy cards, scenario guidance, quick references, and acknowledgement questions.</div>
+<div class="mini-card"><strong>Leave &amp; Case Timeline Assistant</strong>Chronology building, due-date tracking, open-item review, and communication drafts.</div>
+</div>
+<div class="notice user-hidden">This file is designed so schools without AI can still get real value immediately. Schools on a premium/API version can later plug the same modules into model-backed endpoints without changing the HR workflow.</div>
+</div>
+</div>
+</section>
+<nav aria-label="Retention, Policy &amp; Leave tools" class="nav">
+<button class="tab-btn active" data-tab="stay"><span class="label">Stay Interview &amp; Pulse</span><span class="desc">Questions, coded responses, retention brief</span><span class="tab-meta" id="navStayMeta">No responses coded yet</span></button>
+<button class="tab-btn" data-tab="mobility"><span class="label">Internal Mobility</span><span class="desc">Succession bench, readiness, development actions</span><span class="tab-meta" id="navMobilityMeta">No bench profiles yet</span></button>
+<button class="tab-btn" data-tab="policy"><span class="label">Policy &amp; Handbook</span><span class="desc">Indexed cards, manager guides, quiz pack</span><span class="tab-meta" id="navPolicyMeta">No policy cards yet</span></button>
+<button class="tab-btn" data-tab="leave"><span class="label">Leave &amp; Case Timeline</span><span class="desc">Chronology, open items, communication draft</span><span class="tab-meta" id="navLeaveMeta">No timeline events yet</span></button>
+</nav>
+<section class="section active" id="section-stay">
+<div class="section-head">
+<div>
+<h2>Stay Interview &amp; Pulse Analyzer</h2>
+<p>Collect staff feedback in a consistent way, manually tag themes, and produce a practical retention brief.</p>
+</div>
+<div class="badge">Retention layer</div>
+</div>
+<div class="stats user-hidden">
+<div class="stat"><div class="num">3</div><div class="label">Local outputs</div><div class="desc">Question pack, retention brief, and action plan plus Gemini prompt.</div></div>
+<div class="stat"><div class="num">Theme-coded</div><div class="label">Manual analysis</div><div class="desc">HR can tag primary and secondary themes without a model.</div></div>
+<div class="stat"><div class="num">Manager-ready</div><div class="label">Action style</div><div class="desc">Outputs separate patterns, watch items, and owner next steps.</div></div>
+<div class="stat"><div class="num">API-ready</div><div class="label">Premium path</div><div class="desc">Later endpoint can analyze free-text responses at scale.</div></div>
+</div>
+<div class="module-summary" id="stayModuleSummary"></div>
+<div class="grid-two">
+<div class="stack">
+<section class="card">
+<h3>Program setup</h3>
+<p class="helper">Use this for formal stay interviews or lighter pulse collections. You can keep responses anonymized by using aliases or initials.</p>
+<div class="field-grid three">
+<div class="field"><label for="stayMode">Listening format</label><select id="stayMode"><option>Stay interview</option><option>Pulse survey</option></select></div>
+<div class="field"><label for="staySchoolName">School / organization</label><input id="staySchoolName" type="text"/></div>
+<div class="field"><label for="stayCampus">Campus</label><input id="stayCampus" type="text"/></div>
+</div>
+<div class="field-grid three">
+<div class="field"><label for="stayPeriod">Period label</label><input id="stayPeriod" placeholder="Example: Spring 2026 pulse" type="text"/></div>
+<div class="field"><label for="stayOwner">HR owner</label><input id="stayOwner" type="text"/></div>
+<div class="field"><label for="stayAudience">Audience / population</label><input id="stayAudience" type="text"/></div>
+</div>
+<div class="field-grid">
+<div class="field"><label for="stayGoal">Goal of this listening cycle</label><textarea class="small" id="stayGoal"></textarea></div>
+<div class="field"><label for="stayManagerFocus">Manager or team focus</label><textarea class="small" id="stayManagerFocus"></textarea></div>
+</div>
+<div class="field-grid">
+<div class="field"><label for="stayQuestions">Question library</label><textarea class="tall" id="stayQuestions"></textarea></div>
+<div class="field"><label for="stayThemeLibrary">Theme library</label><textarea class="tall" id="stayThemeLibrary"></textarea></div>
+</div>
+</section>
+<section class="card">
+<h3>Response coding</h3>
+<p class="helper">Add one row per response, interview, or survey comment set. Capture risk level, theme tags, and the clearest evidence from the response.</p>
+<div class="row-list" id="stayResponseRows"></div>
+<div class="card-actions">
+<button class="secondary" id="stayAddResponse">Add response row</button>
+<button class="soft-btn" id="staySample">Load sample data</button>
+<button class="ghost" id="stayReset">Reset section</button>
+</div>
+</section>
+</div>
+<div class="stack">
+<section class="card">
+<h3>Question pack</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="stayQuestionOutput">Copy question pack</button></div>
+<textarea class="hidden-copy" id="stayQuestionOutput" readonly=""></textarea>
+<div class="output-box" id="stayQuestionPretty"></div>
+</section>
+<section class="card">
+<h3>Retention brief</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="stayBriefOutput">Copy retention brief</button></div>
+<textarea class="hidden-copy" id="stayBriefOutput" readonly=""></textarea>
+<div class="output-box" id="stayBriefPretty"></div>
+</section>
+<section class="card">
+<h3>Action plan</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="stayActionOutput">Copy action plan</button></div>
+<textarea class="hidden-copy" id="stayActionOutput" readonly=""></textarea>
+<div class="output-box" id="stayActionPretty"></div>
+</section>
+<section class="card">
+<h3>Prompt for Gemini</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="stayPromptOutput">Copy prompt</button></div>
+<textarea class="hidden-copy" id="stayPromptOutput" readonly=""></textarea>
+<div class="output-box" id="stayPromptPretty"></div>
+</section>
+<section class="card user-hidden">
+<h3>Premium/API feature path</h3>
+<div class="premium-list user-hidden" id="stayPremiumList"></div>
+</section>
+</div>
+</div>
+</section>
+<section class="section" id="section-mobility">
+<div class="section-head">
+<div>
+<h2>Internal Mobility &amp; Leadership Pipeline Planner</h2>
+<p>Track readiness, aspirations, and bench depth for future vacancies.</p>
+</div>
+<div class="badge">Pipeline planning</div>
+</div>
+<div class="stats user-hidden">
+<div class="stat"><div class="num">3</div><div class="label">Local outputs</div><div class="desc">Succession snapshot, development pack, and talent review brief plus Gemini prompt.</div></div>
+<div class="stat"><div class="num">Bench view</div><div class="label">Readiness tracking</div><div class="desc">Ready now, 6–12 months, 12–24 months, and exploratory interest.</div></div>
+<div class="stat"><div class="num">Evidence-first</div><div class="label">Promotion guardrail</div><div class="desc">Supports talent reviews without making promotion decisions automatically.</div></div>
+<div class="stat"><div class="num">API-ready</div><div class="label">Premium path</div><div class="desc">Later endpoint can summarize evidence and suggest development actions.</div></div>
+</div>
+<div class="module-summary" id="mobilityModuleSummary"></div>
+<div class="grid-two">
+<div class="stack">
+<section class="card">
+<h3>Planning setup</h3>
+<p class="helper">Use this for succession planning, internal mobility reviews, or leadership pipeline discussions across a campus or school network.</p>
+<div class="field-grid three">
+<div class="field"><label for="mobSchoolName">School / organization</label><input id="mobSchoolName" type="text"/></div>
+<div class="field"><label for="mobCampus">Campus / group</label><input id="mobCampus" type="text"/></div>
+<div class="field"><label for="mobOwner">HR or talent owner</label><input id="mobOwner" type="text"/></div>
+</div>
+<div class="field-grid three">
+<div class="field"><label for="mobPlanningWindow">Planning window</label><select id="mobPlanningWindow"><option>Next 6 months</option><option>Next 12 months</option><option>Next 18 months</option><option>Next 24 months</option></select></div>
+<div class="field"><label for="mobTargetRole">Future role / vacancy group</label><input id="mobTargetRole" type="text"/></div>
+<div class="field"><label for="mobReviewDate">Talent review date</label><input id="mobReviewDate" type="date"/></div>
+</div>
+<div class="field-grid">
+<div class="field"><label for="mobCriticalRoles">Critical roles or likely vacancies (one per line)</label><textarea id="mobCriticalRoles"></textarea></div>
+<div class="field"><label for="mobEvidenceNotes">Evidence rules / reminders</label><textarea id="mobEvidenceNotes"></textarea></div>
+</div>
+<div class="field-grid">
+<div class="field"><label for="mobOpportunities">Development opportunities available</label><textarea id="mobOpportunities"></textarea></div>
+<div class="field"><label for="mobCalibration">Calibration notes / fairness guardrails</label><textarea id="mobCalibration"></textarea></div>
+</div>
+</section>
+<section class="card">
+<h3>Talent pool</h3>
+<p class="helper">Add one row per employee you want to discuss in a talent review. Keep the notes grounded in evidence and career interest rather than assumptions.</p>
+<div class="row-list" id="mobilityPeopleRows"></div>
+<div class="card-actions">
+<button class="secondary" id="mobAddPerson">Add talent row</button>
+<button class="soft-btn" id="mobSample">Load sample data</button>
+<button class="ghost" id="mobReset">Reset section</button>
+</div>
+</section>
+</div>
+<div class="stack">
+<section class="card">
+<h3>Succession snapshot</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="mobSnapshotOutput">Copy succession snapshot</button></div>
+<textarea class="hidden-copy" id="mobSnapshotOutput" readonly=""></textarea>
+<div class="output-box" id="mobSnapshotPretty"></div>
+</section>
+<section class="card">
+<h3>Development plan pack</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="mobPlanOutput">Copy development pack</button></div>
+<textarea class="hidden-copy" id="mobPlanOutput" readonly=""></textarea>
+<div class="output-box" id="mobPlanPretty"></div>
+</section>
+<section class="card">
+<h3>Talent review brief</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="mobBriefOutput">Copy review brief</button></div>
+<textarea class="hidden-copy" id="mobBriefOutput" readonly=""></textarea>
+<div class="output-box" id="mobBriefPretty"></div>
+</section>
+<section class="card">
+<h3>Prompt for Gemini</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="mobPromptOutput">Copy prompt</button></div>
+<textarea class="hidden-copy" id="mobPromptOutput" readonly=""></textarea>
+<div class="output-box" id="mobPromptPretty"></div>
+</section>
+<section class="card user-hidden">
+<h3>Premium/API feature path</h3>
+<div class="premium-list user-hidden" id="mobPremiumList"></div>
+</section>
+</div>
+</div>
+</section>
+<section class="section" id="section-policy">
+<div class="section-head">
+<div>
+<h2>Policy &amp; Handbook Assistant</h2>
+<p>Make policy information easier for HR and managers to navigate by building an indexed library of policy cards, quick references, and scenario guidance.</p>
+</div>
+<div class="badge">Knowledge support</div>
+</div>
+<div class="stats user-hidden">
+<div class="stat"><div class="num">3</div><div class="label">Local outputs</div><div class="desc">Quick reference digest, scenario guide, and acknowledgement pack plus Gemini prompt.</div></div>
+<div class="stat"><div class="num">Indexed</div><div class="label">Manual library</div><div class="desc">Useful even before a school uploads a handbook into any AI workflow.</div></div>
+<div class="stat"><div class="num">Plain language</div><div class="label">Manager help</div><div class="desc">Supports quicker answers while still preserving escalation rules.</div></div>
+<div class="stat"><div class="num">API-ready</div><div class="label">Premium path</div><div class="desc">Later endpoint can answer over documents with citations.</div></div>
+</div>
+<div class="module-summary" id="policyModuleSummary"></div>
+<div class="grid-two">
+<div class="stack">
+<section class="card">
+<h3>Library setup</h3>
+<p class="helper">This section is intentionally informational. It helps HR summarize policies and coach managers, but it should not replace legal or formal policy review.</p>
+<div class="notice warn">Guardrail: keep source policy files as the real authority. This tool is for indexing, summarizing, and preparing questions or manager guidance.</div>
+<div class="field-grid three" style="margin-top:14px;">
+<div class="field"><label for="polOrgName">School / organization</label><input id="polOrgName" type="text"/></div>
+<div class="field"><label for="polLibraryName">Library / handbook set</label><input id="polLibraryName" type="text"/></div>
+<div class="field"><label for="polOwner">HR owner</label><input id="polOwner" type="text"/></div>
+</div>
+<div class="field-grid three">
+<div class="field"><label for="polAudience">Primary audience</label><select id="polAudience"><option>Managers</option><option>HR team</option><option>All staff</option><option>New hires</option></select></div>
+<div class="field"><label for="polFocusTopics">Focus topic(s)</label><input id="polFocusTopics" placeholder="Example: leave, attendance, conduct" type="text"/></div>
+<div class="field"><label for="polVersionNote">Version / review note</label><input id="polVersionNote" type="text"/></div>
+</div>
+<div class="field-grid">
+<div class="field"><label for="polQuestion">Manager or staff question</label><textarea class="small" id="polQuestion"></textarea></div>
+<div class="field"><label for="polScenario">Scenario details</label><textarea class="small" id="polScenario"></textarea></div>
+</div>
+<div class="field-grid">
+<div class="field"><label for="polEscalation">Escalation rule</label><textarea class="small" id="polEscalation"></textarea></div>
+<div class="field"><label for="polUsageNote">Usage note to include on quick references</label><textarea class="small" id="polUsageNote"></textarea></div>
+</div>
+</section>
+<section class="card">
+<h3>Indexed policy cards</h3>
+<p class="helper">Add one row per policy, handbook section, or quick-reference topic. Keep the summaries short and always note the real source title or file.</p>
+<div class="row-list" id="policyItemRows"></div>
+<div class="card-actions">
+<button class="secondary" id="polAddItem">Add policy card</button>
+<button class="soft-btn" id="polSample">Load sample data</button>
+<button class="ghost" id="polReset">Reset section</button>
+</div>
+</section>
+</div>
+<div class="stack">
+<section class="card">
+<h3>Quick reference digest</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="polDigestOutput">Copy quick reference digest</button></div>
+<textarea class="hidden-copy" id="polDigestOutput" readonly=""></textarea>
+<div class="output-box" id="polDigestPretty"></div>
+</section>
+<section class="card">
+<h3>Manager scenario guide</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="polGuideOutput">Copy scenario guide</button></div>
+<textarea class="hidden-copy" id="polGuideOutput" readonly=""></textarea>
+<div class="output-box" id="polGuidePretty"></div>
+</section>
+<section class="card">
+<h3>Acknowledgement &amp; quiz pack</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="polQuizOutput">Copy acknowledgement pack</button></div>
+<textarea class="hidden-copy" id="polQuizOutput" readonly=""></textarea>
+<div class="output-box" id="polQuizPretty"></div>
+</section>
+<section class="card">
+<h3>Prompt for Gemini</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="polPromptOutput">Copy prompt</button></div>
+<textarea class="hidden-copy" id="polPromptOutput" readonly=""></textarea>
+<div class="output-box" id="polPromptPretty"></div>
+</section>
+<section class="card user-hidden">
+<h3>Premium/API feature path</h3>
+<div class="premium-list user-hidden" id="polPremiumList"></div>
+</section>
+</div>
+</div>
+</section>
+<section class="section" id="section-leave">
+<div class="section-head">
+<div>
+<h2>Leave &amp; Case Timeline Assistant</h2>
+<p>Organize case chronology, track deadlines, and produce a clean summary before HR or legal reviewers need to work through scattered notes and dates.</p>
+</div>
+<div class="badge">Sensitive workflow</div>
+</div>
+<div class="stats user-hidden">
+<div class="stat"><div class="num">2</div><div class="label">Local outputs</div><div class="desc">Timeline summary and checklist / communication pack plus Gemini prompt.</div></div>
+<div class="stat"><div class="num">Chronology-first</div><div class="label">Case style</div><div class="desc">Keeps events, due dates, documents, and current status in one view.</div></div>
+<div class="stat"><div class="num">High trust</div><div class="label">Guardrail</div><div class="desc">No automatic legal or compliance judgments should be made here.</div></div>
+<div class="stat"><div class="num">API-ready</div><div class="label">Premium path</div><div class="desc">Later endpoint can summarize long histories and flag missing steps.</div></div>
+</div>
+<div class="module-summary" id="leaveModuleSummary"></div>
+<div class="grid-two">
+<div class="stack">
+<section class="card">
+<h3>Case setup</h3>
+<p class="helper user-hidden">This can support leave, accommodation, return-to-work, or other people-case timelines. Use enough detail to keep the chronology useful, but do not let the tool replace formal policy or legal review.</p>
+<div class="notice warn">Guardrail: this tool can organize timelines and draft recaps, but it should not decide eligibility, compliance, or the final HR outcome.</div>
+<div class="field-grid three" style="margin-top:14px;">
+<div class="field"><label for="leaveCaseType">Case type</label><select id="leaveCaseType"><option>Medical leave</option><option>Accommodation review</option><option>Parental leave</option><option>Return-to-work plan</option><option>Attendance case</option><option>Conduct / complaint case</option><option>Workers compensation follow-up</option></select></div>
+<div class="field"><label for="leaveSchoolName">School / organization</label><input id="leaveSchoolName" type="text"/></div>
+<div class="field"><label for="leaveCampus">Campus</label><input id="leaveCampus" type="text"/></div>
+</div>
+<div class="field-grid three">
+<div class="field"><label for="leaveEmployee">Employee</label><input id="leaveEmployee" type="text"/></div>
+<div class="field"><label for="leaveRole">Employee role</label><input id="leaveRole" type="text"/></div>
+<div class="field"><label for="leaveManager">Manager</label><input id="leaveManager" type="text"/></div>
+</div>
+<div class="field-grid four">
+<div class="field"><label for="leaveOwner">Case owner</label><input id="leaveOwner" type="text"/></div>
+<div class="field"><label for="leaveOpened">Opened date</label><input id="leaveOpened" type="date"/></div>
+<div class="field"><label for="leaveReviewDate">Next review / return date</label><input id="leaveReviewDate" type="date"/></div>
+<div class="field"><label for="leaveStatus">Current status</label><select id="leaveStatus"><option>Open</option><option>Waiting on employee</option><option>Waiting on manager</option><option>Waiting on document</option><option>Ready for review</option><option>Closed</option></select></div>
+</div>
+<div class="field-grid">
+<div class="field"><label for="leavePurpose">Case summary / reason</label><textarea id="leavePurpose"></textarea></div>
+<div class="field"><label for="leaveRequiredDocs">Required documents or confirmations</label><textarea id="leaveRequiredDocs"></textarea></div>
+</div>
+<div class="field-grid">
+<div class="field"><label for="leaveNotes">Key notes / constraints</label><textarea id="leaveNotes"></textarea></div>
+<div class="field"><label for="leaveTone">Communication tone / guidance</label><textarea id="leaveTone"></textarea></div>
+</div>
+</section>
+<section class="card">
+<h3>Timeline events</h3>
+<p class="helper">Add one row per meeting, message, document, decision point, or next action. Due dates help the tool identify what is still open or overdue.</p>
+<div class="row-list" id="leaveEventRows"></div>
+<div class="card-actions">
+<button class="secondary" id="leaveAddEvent">Add event row</button>
+<button class="soft-btn" id="leaveSample">Load sample data</button>
+<button class="ghost" id="leaveReset">Reset section</button>
+</div>
+</section>
+</div>
+<div class="stack">
+<section class="card">
+<h3>Timeline summary</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="leaveSummaryOutput">Copy timeline summary</button></div>
+<textarea class="hidden-copy" id="leaveSummaryOutput" readonly=""></textarea>
+<div class="output-box" id="leaveSummaryPretty"></div>
+</section>
+<section class="card">
+<h3>Checklist &amp; communication pack</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="leavePackOutput">Copy checklist pack</button></div>
+<textarea class="hidden-copy" id="leavePackOutput" readonly=""></textarea>
+<div class="output-box" id="leavePackPretty"></div>
+</section>
+<section class="card">
+<h3>Prompt for Gemini</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="leavePromptOutput">Copy prompt</button></div>
+<textarea class="hidden-copy" id="leavePromptOutput" readonly=""></textarea>
+<div class="output-box" id="leavePromptPretty"></div>
+</section>
+<section class="card user-hidden">
+<h3>Premium/API feature path</h3>
+<div class="premium-list user-hidden" id="leavePremiumList"></div>
+</section>
+</div>
+</div>
+</section>
+<div class="footer-note">Tip: press Ctrl/Cmd + S to export JSON.</div>
+<div class="endcap-nav">
+<button class="endcap-button" onclick="centumGoBack()" type="button">← Back</button>
+<a class="endcap-link primary" href="index.html">Home</a>
+<a class="endcap-link" href="offers_staffing_transition_tools.html">Open Offers, Staffing &amp; Transition</a>
+</div>
+</div><div aria-atomic="true" aria-live="polite" class="toast-stack" id="toastStack"></div></main>
+<script>
+  (function() {
+    window.centumGoBack = function() {
+      try {
+        if (window.history.length > 1) {
+          window.history.back();
+          return;
+        }
+      } catch (error) {}
+      window.location.href = 'index.html';
+    };
+    try {
+      localStorage.setItem('centumLastWorkspace', 'retention_policy_leave_tools.html');
+    } catch (error) {}
+  })();
+</script>
+<script>
+    const storageKey = 'centum-hr-batch3-suite-v1';
+
+    const stayQuestionLibraries = {
+      'Stay interview': `What is helping you do your best work right now?
+What is making your role harder than it needs to be?
+What would make you more likely to stay through next school year?
+Where do you want more growth, clarity, or support?
+What should your manager or HR pay closest attention to?`,
+      'Pulse survey': `On a scale of 1–5, how likely are you to stay for the next 12 months?
+What is working well right now?
+What is the biggest friction point in your work?
+What support would have the highest impact this term?
+Anything else HR should know?`
+    };
+
+    const defaultThemeLibrary = `Workload
+Leadership
+Growth
+Compensation / rewards
+Culture
+Student behavior
+Systems / processes
+Resources
+Wellbeing
+Schedule / flexibility`;
+
+    const premiumCards = {
+      stay: [
+        'Analyze free-text interview or survey responses at scale while preserving theme counts and urgency levels.',
+        'Generate campus-level and manager-level action briefs with confidence markers and follow-up questions.',
+        'Compare retention themes over time, by role family, or by campus without rebuilding the manual dashboard each cycle.',
+        'Flag acute risk language and produce a separate watchlist for human review.',
+        'Suggested API shape: POST /retention/analyze -> returns themes, risk segments, trend view, action briefs, and data gaps.'
+      ],
+      mobility: [
+        'Summarize readiness evidence across performance notes, goals, and aspirations into a talent review brief.',
+        'Suggest development actions by gap area and available opportunities such as shadowing or acting assignments.',
+        'Highlight bench gaps for future vacancies and map internal pools to likely openings.',
+        'Generate calibration-ready talent briefs while keeping final promotion decisions human-owned.',
+        'Suggested API shape: POST /talent/pipeline-review -> returns bench summary, readiness evidence, development actions, and vacancy match suggestions.'
+      ],
+      policy: [
+        'Search and answer questions over uploaded handbook and policy files instead of only over manually entered index cards.',
+        'Cite the exact policy passages used in each answer and clearly separate direct policy text from model inference.',
+        'Compare policy versions and highlight substantive changes that managers or staff should know.',
+        'Draft plain-language manager guidance and acknowledgement questions from the official policy source.',
+        'Suggested API shape: POST /policy/assist -> returns answer, cited passages, policy version notes, and manager guidance draft.'
+      ],
+      leave: [
+        'Summarize long case histories from notes, emails, and documents into a coherent chronology for HR review.',
+        'Identify missing dates, unclosed actions, and document gaps before a case review meeting.',
+        'Draft employee or manager recap communications with a tone aligned to the case owner’s preferences.',
+        'Highlight conflicting dates or timeline inconsistencies so HR can resolve them before taking action.',
+        'Suggested API shape: POST /cases/chronology -> returns timeline, open items, conflicts, document gaps, and recap drafts.'
+      ]
+    };
+
+    const defaultMeta = {
+      lastSavedAt: ''
+    };
+
+    const tabLabels = {
+      stay: 'Stay Interview & Pulse',
+      mobility: 'Internal Mobility',
+      policy: 'Policy & Handbook',
+      leave: 'Leave & Case Timeline'
+    };
+
+    const defaults = {
+      stay: {
+        mode: 'Stay interview',
+        schoolName: '',
+        campus: '',
+        period: '',
+        owner: '',
+        audience: 'Teaching staff',
+        goal: '',
+        managerFocus: '',
+        questions: stayQuestionLibraries['Stay interview'],
+        themeLibrary: defaultThemeLibrary,
+        responses: [
+          { alias: '', role: '', manager: '', date: '', stayScore: '3', risk: 'Moderate', primary: 'Workload', secondary: '', comments: '', support: '' }
+        ]
+      },
+      mobility: {
+        schoolName: '',
+        campus: '',
+        owner: '',
+        planningWindow: 'Next 12 months',
+        targetRole: '',
+        reviewDate: '',
+        criticalRoles: '',
+        evidenceNotes: '',
+        opportunities: '',
+        calibration: '',
+        people: [
+          { name: '', currentRole: '', aspiration: '', readiness: '6–12 months', performance: '3', leadership: '3', riskLoss: 'Low', strengths: '', gaps: '', nextExposure: '', mentor: '', notes: '' }
+        ]
+      },
+      policy: {
+        orgName: '',
+        libraryName: '',
+        owner: '',
+        audience: 'Managers',
+        focusTopics: '',
+        versionNote: '',
+        question: '',
+        scenario: '',
+        escalation: '',
+        usageNote: 'Informational aid only. The source policy document remains the authority.',
+        items: [
+          { topic: '', title: '', effectiveDate: '', audience: 'All staff', summary: '', doThis: '', avoidThis: '', scenarioGuide: '', ackQuestion: '', sourceNote: '' }
+        ]
+      },
+      leave: {
+        caseType: 'Medical leave',
+        schoolName: '',
+        campus: '',
+        employee: '',
+        role: '',
+        manager: '',
+        owner: '',
+        opened: '',
+        reviewDate: '',
+        status: 'Open',
+        purpose: '',
+        requiredDocs: '',
+        notes: '',
+        tone: '',
+        events: [
+          { eventDate: '', owner: '', action: '', dueDate: '', status: 'Open', document: '', notes: '', followUp: '' }
+        ]
+      }
+    };
+
+    const samples = {
+      stay: {
+        mode: 'Stay interview',
+        schoolName: 'Centum Academy',
+        campus: 'North Campus',
+        period: 'Spring 2026 retention listening',
+        owner: 'Maya Santos',
+        audience: 'Teachers and support staff',
+        goal: 'Understand what is making this year sustainable or unsustainable and identify 30-day changes that could reduce avoidable attrition before contract conversations begin.',
+        managerFocus: 'Pay special attention to grade-level teams with heavy behavior support load and managers overseeing first-year teachers.',
+        questions: stayQuestionLibraries['Stay interview'],
+        themeLibrary: defaultThemeLibrary,
+        responses: [
+          { alias: 'Teacher A', role: 'Grade 5 teacher', manager: 'Dana Blake', date: '2026-03-02', stayScore: '3', risk: 'Moderate', primary: 'Workload', secondary: 'Resources', comments: 'Planning time is getting eaten up by cover requests and meetings. I still love the team and students.', support: 'Reduce nonessential meetings and protect one planning block weekly.' },
+          { alias: 'Teacher B', role: 'Math teacher', manager: 'Dana Blake', date: '2026-03-03', stayScore: '2', risk: 'High', primary: 'Growth', secondary: 'Leadership', comments: 'I do not have clarity on what advancement looks like here, and feedback from my manager has been inconsistent.', support: 'Career conversation with clear milestones and more regular coaching.' },
+          { alias: 'Staff C', role: 'Student support assistant', manager: 'Rina Patel', date: '2026-03-04', stayScore: '4', risk: 'Low', primary: 'Culture', secondary: 'Leadership', comments: 'The team culture is strong and my manager checks in well. Student behavior spikes are the hardest part.', support: 'More behavior escalation support on the most difficult afternoons.' },
+          { alias: 'Teacher D', role: 'Science teacher', manager: 'Omar Aziz', date: '2026-03-05', stayScore: '2', risk: 'High', primary: 'Student behavior', secondary: 'Wellbeing', comments: 'The student behavior load is draining and I am close to burnout.', support: 'Faster escalation path, coaching on routines, and less coverage duty for a few weeks.' }
+        ]
+      },
+      mobility: {
+        schoolName: 'Centum Academy',
+        campus: 'Network-wide',
+        owner: 'Maya Santos',
+        planningWindow: 'Next 12 months',
+        targetRole: 'Department heads and assistant principals',
+        reviewDate: '2026-03-28',
+        criticalRoles: 'Math department head\nScience department head\nAssistant principal opening at West Campus',
+        evidenceNotes: 'Use current-role evidence, demonstrated leadership behaviors, aspiration, and stretch assignments already completed. Do not infer readiness from tenure alone.',
+        opportunities: 'Summer curriculum lead roles\nCross-campus shadowing days\nHiring panel participation\nActing lead for term planning week',
+        calibration: 'Discuss concrete evidence, not personality labels. Separate interest from readiness. Do not use protected-trait assumptions or informal reputation alone.',
+        people: [
+          { name: 'Elena Cruz', currentRole: 'Math teacher', aspiration: 'Department head', readiness: 'Ready now', performance: '4', leadership: '4', riskLoss: 'Moderate', strengths: 'Strong planning, mentors peers naturally, trusted by families.', gaps: 'Needs more budget and schedule ownership exposure.', nextExposure: 'Lead summer curriculum planning and join interview panel.', mentor: 'West Campus principal', notes: 'Could cover acting lead responsibilities quickly with support on budgeting.' },
+          { name: 'Jordan Lee', currentRole: 'Science teacher', aspiration: 'Department head', readiness: '6–12 months', performance: '3', leadership: '4', riskLoss: 'Low', strengths: 'Positive team influence and strong coaching mindset.', gaps: 'Operational follow-through and deadline consistency.', nextExposure: 'Co-lead PLC for one term with checkpoint support.', mentor: 'Current science department head', notes: 'Would benefit from tighter milestone check-ins during any stretch assignment.' },
+          { name: 'Priya Raman', currentRole: 'Dean of students', aspiration: 'Assistant principal', readiness: '6–12 months', performance: '4', leadership: '5', riskLoss: 'High', strengths: 'Excellent student culture leadership, calm under pressure, strong family communication.', gaps: 'Needs more budget and instructional leadership exposure.', nextExposure: 'Shadow assistant principal budget cycle and lead one teacher coaching cadence.', mentor: 'Assistant principal, North Campus', notes: 'Retention risk is meaningful if a pathway is not visible this year.' }
+        ]
+      },
+      policy: {
+        orgName: 'Centum Academy',
+        libraryName: '2026 Staff Handbook + HR quick guides',
+        owner: 'Maya Santos',
+        audience: 'Managers',
+        focusTopics: 'leave, attendance, outside employment',
+        versionNote: 'Handbook reviewed February 2026',
+        question: 'A manager wants to know what to say when an employee says they may need medical leave and asks whether remote work is possible for part of the period.',
+        scenario: 'The employee has not submitted paperwork yet. The manager wants a quick response that is supportive but does not overpromise.',
+        escalation: 'Escalate to HR whenever protected leave, accommodation, medical documentation, or pay status is discussed. Managers should not approve exceptions outside policy.',
+        usageNote: 'Manager-facing quick guide. Cite the handbook section name when you can, and escalate unclear cases to HR.',
+        items: [
+          { topic: 'Medical leave', title: 'Leave of absence policy', effectiveDate: '2026-02-01', audience: 'All staff', summary: 'Employees should notify HR as early as possible and provide required documentation when applicable. Approval and pay status follow the formal leave process.', doThis: 'Acknowledge the request, direct the employee to HR, and document the date of notice.', avoidThis: 'Do not promise approval, duration, remote-work eligibility, or paid status before HR review.', scenarioGuide: 'Managers can express support and explain that HR will guide the next steps and paperwork.', ackQuestion: 'Who should be informed first when an employee signals a possible leave request?', sourceNote: 'Staff Handbook §4.2 Leave of absence policy' },
+          { topic: 'Attendance', title: 'Attendance and reporting expectations', effectiveDate: '2026-02-01', audience: 'All staff', summary: 'Employees should report absences promptly through the designated process and keep supervisors informed of timing changes.', doThis: 'Ask the employee to follow the absence reporting steps and note expected update timing.', avoidThis: 'Do not treat early notice as a formal approval or skip the reporting process.', scenarioGuide: 'Managers should distinguish between acknowledging notice and approving leave.', ackQuestion: 'What is the difference between receiving notice and approving leave?', sourceNote: 'Staff Handbook §3.1 Attendance and reporting expectations' },
+          { topic: 'Outside employment', title: 'Conflict of interest and outside work', effectiveDate: '2026-02-01', audience: 'Managers', summary: 'Outside employment must not interfere with school duties, confidentiality, or conflict-of-interest expectations.', doThis: 'Route any potential conflict questions to HR for review.', avoidThis: 'Do not clear outside work if schedule, performance, or confidentiality concerns exist.', scenarioGuide: 'Managers should collect the basic facts and send the case to HR for review.', ackQuestion: 'When should a manager escalate an outside-work question to HR?', sourceNote: 'HR Quick Guide: conflicts and outside work' }
+        ]
+      },
+      leave: {
+        caseType: 'Medical leave',
+        schoolName: 'Centum Academy',
+        campus: 'West Campus',
+        employee: 'Jordan Lee',
+        role: 'Science teacher',
+        manager: 'Amina Yusuf',
+        owner: 'Maya Santos',
+        opened: '2026-03-01',
+        reviewDate: '2026-03-20',
+        status: 'Waiting on document',
+        purpose: 'Employee notified the school of a likely medical leave related to surgery and asked about timing, paperwork, and return-to-work expectations.',
+        requiredDocs: 'Leave request form\nMedical certification or provider note if required\nReturn-to-work note if required before return',
+        notes: 'Keep communications supportive and concise. HR should guide paperwork and any pay-status questions. Manager should avoid making commitments about approval or remote work.',
+        tone: 'Supportive, clear, and process-focused. Thank the employee for informing the school and point them to HR for the formal next steps.',
+        events: [
+          { eventDate: '2026-03-01', owner: 'Employee', action: 'Employee notified manager that surgery is scheduled and leave may be needed.', dueDate: '', status: 'Complete', document: '', notes: 'Manager acknowledged and directed employee to HR.', followUp: 'HR to send the formal process within one business day.' },
+          { eventDate: '2026-03-02', owner: 'HR', action: 'HR sent leave process overview and required paperwork list.', dueDate: '2026-03-06', status: 'Complete', document: 'Leave process email', notes: 'Requested that employee confirm anticipated dates.', followUp: '' },
+          { eventDate: '2026-03-05', owner: 'Employee', action: 'Employee returned initial leave request form.', dueDate: '2026-03-05', status: 'Complete', document: 'Leave request form', notes: 'Medical certification still pending.', followUp: 'HR to remind employee if medical certification is still outstanding by March 8.' },
+          { eventDate: '2026-03-08', owner: 'Employee', action: 'Submit medical certification to HR.', dueDate: '2026-03-08', status: 'Open', document: 'Medical certification', notes: 'Pending at time of review.', followUp: 'HR may need to send a reminder and log the response date.' },
+          { eventDate: '2026-03-18', owner: 'HR + manager', action: 'Confirm coverage plan and return-to-work communication.', dueDate: '2026-03-18', status: 'Open', document: '', notes: 'Needs coordination once documentation is complete.', followUp: 'Do not finalize the return message until documentation status is confirmed.' }
+        ]
+      }
+    };
+
+    const stayFieldMap = {
+      stayMode: 'mode',
+      staySchoolName: 'schoolName',
+      stayCampus: 'campus',
+      stayPeriod: 'period',
+      stayOwner: 'owner',
+      stayAudience: 'audience',
+      stayGoal: 'goal',
+      stayManagerFocus: 'managerFocus',
+      stayQuestions: 'questions',
+      stayThemeLibrary: 'themeLibrary'
+    };
+
+    const mobilityFieldMap = {
+      mobSchoolName: 'schoolName',
+      mobCampus: 'campus',
+      mobOwner: 'owner',
+      mobPlanningWindow: 'planningWindow',
+      mobTargetRole: 'targetRole',
+      mobReviewDate: 'reviewDate',
+      mobCriticalRoles: 'criticalRoles',
+      mobEvidenceNotes: 'evidenceNotes',
+      mobOpportunities: 'opportunities',
+      mobCalibration: 'calibration'
+    };
+
+    const policyFieldMap = {
+      polOrgName: 'orgName',
+      polLibraryName: 'libraryName',
+      polOwner: 'owner',
+      polAudience: 'audience',
+      polFocusTopics: 'focusTopics',
+      polVersionNote: 'versionNote',
+      polQuestion: 'question',
+      polScenario: 'scenario',
+      polEscalation: 'escalation',
+      polUsageNote: 'usageNote'
+    };
+
+    const leaveFieldMap = {
+      leaveCaseType: 'caseType',
+      leaveSchoolName: 'schoolName',
+      leaveCampus: 'campus',
+      leaveEmployee: 'employee',
+      leaveRole: 'role',
+      leaveManager: 'manager',
+      leaveOwner: 'owner',
+      leaveOpened: 'opened',
+      leaveReviewDate: 'reviewDate',
+      leaveStatus: 'status',
+      leavePurpose: 'purpose',
+      leaveRequiredDocs: 'requiredDocs',
+      leaveNotes: 'notes',
+      leaveTone: 'tone'
+    };
+
+    function clone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function mergeDeep(base, incoming) {
+      if (incoming === undefined) return clone(base);
+      if (Array.isArray(base)) return Array.isArray(incoming) ? clone(incoming) : clone(base);
+      if (base && typeof base === 'object') {
+        const output = {};
+        const keys = new Set([...Object.keys(base), ...Object.keys(incoming || {})]);
+        keys.forEach((key) => {
+          if (base[key] === undefined) output[key] = clone(incoming[key]);
+          else output[key] = mergeDeep(base[key], incoming ? incoming[key] : undefined);
+        });
+        return output;
+      }
+      return incoming;
+    }
+
+    function safe(value) {
+      return String(value ?? '').trim();
+    }
+
+    function byId(id) {
+      return document.getElementById(id);
+    }
+
+
+    function setText(id, text) {
+      const element = byId(id);
+      if (element) element.textContent = text;
+    }
+
+    function formatRelativeDateTime(value) {
+      if (!safe(value)) return 'Not yet';
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return 'Recently';
+      return date.toLocaleString(undefined, {
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit'
+      });
+    }
+
+    function pluralize(count, singular, plural) {
+      return `${count} ${count === 1 ? singular : (plural || `${singular}s`)}`;
+    }
+
+    function listCount(text) {
+      return safe(text)
+        .split(/\n|,/)
+        .map((item) => item.trim())
+        .filter(Boolean).length;
+    }
+
+    function showToast(title, detail = '') {
+      const stack = byId('toastStack');
+      if (!stack) return;
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `<strong>${escapeHtml(title)}</strong>${detail ? `<span>${escapeHtml(detail)}</span>` : ''}`;
+      stack.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.add('show'));
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 200);
+      }, 2200);
+    }
+
+    function renderSummaryChips(id, chips) {
+      const element = byId(id);
+      if (!element) return;
+      element.innerHTML = chips.map((chip) => `
+        <div class="summary-chip">
+          <span class="chip-label">${escapeHtml(chip.label)}</span>
+          <span class="chip-value">${escapeHtml(chip.value)}</span>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function setOutput(hiddenId, prettyId, text) {
+      byId(hiddenId).value = text;
+      byId(prettyId).textContent = text;
+    }
+
+    function toLines(text) {
+      return safe(text)
+        .split(/\n+/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+    }
+
+    function bulletize(lines, fallback = '• None noted') {
+      return lines.length ? lines.map((line) => `• ${line}`).join('\n') : fallback;
+    }
+
+    function formatDate(value) {
+      if (!safe(value)) return '—';
+      const date = new Date(`${value}T00:00:00`);
+      if (Number.isNaN(date.getTime())) return value;
+      return date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function mean(numbers) {
+      if (!numbers.length) return null;
+      const total = numbers.reduce((sum, number) => sum + number, 0);
+      return (total / numbers.length).toFixed(1);
+    }
+
+    function numeric(value) {
+      const number = Number(value);
+      return Number.isFinite(number) ? number : null;
+    }
+
+    function isFilled(values) {
+      return values.some((value) => safe(value));
+    }
+
+    function saveState() {
+      state.meta = mergeDeep(defaultMeta, state.meta || {});
+      state.meta.lastSavedAt = new Date().toISOString();
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return clone(defaults);
+        return mergeDeep(defaults, JSON.parse(raw));
+      } catch (error) {
+        return clone(defaults);
+      }
+    }
+
+    function createPremiumList(id, items) {
+      byId(id).innerHTML = items
+        .map((item) => `<div class="premium-item"><span class="premium-dot"></span><div>${item}</div></div>`)
+        .join('');
+    }
+
+    function bindField(id, handler) {
+      const element = byId(id);
+      ['input', 'change'].forEach((eventName) => element.addEventListener(eventName, handler));
+    }
+
+    function fillFields(fieldMap, sectionKey) {
+      Object.entries(fieldMap).forEach(([id, key]) => {
+        byId(id).value = state[sectionKey][key] ?? '';
+      });
+    }
+
+    let state = loadState();
+    state.meta = mergeDeep(defaultMeta, state.meta || {});
+    let activeTab = 'stay';
+
+
+
+    function getStayMetrics() {
+      const filled = state.stay.responses.filter(stayResponseFilled);
+      const highRisk = filled.filter((row) => ['High', 'Critical'].includes(row.risk)).length;
+      const average = mean(filled.map((row) => numeric(row.stayScore)).filter((value) => value !== null));
+      return { count: filled.length, highRisk, average };
+    }
+
+    function getMobilityMetrics() {
+      const people = state.mobility.people.filter(mobilityPersonFilled);
+      const readyNow = people.filter((person) => person.readiness === 'Ready now').length;
+      const highLossRisk = people.filter((person) => person.riskLoss === 'High').length;
+      return { count: people.length, readyNow, highLossRisk };
+    }
+
+    function getPolicyMetrics() {
+      const cards = state.policy.items.filter(policyItemFilled);
+      const focusTopics = listCount(state.policy.focusTopics) || new Set(cards.map((item) => safe(item.topic)).filter(Boolean)).size;
+      return { count: cards.length, focusTopics };
+    }
+
+    function getLeaveMetrics() {
+      const events = sortEvents(state.leave.events.filter(leaveEventFilled));
+      const open = events.filter((eventRow) => !['Complete', 'Closed'].includes(eventRow.status)).length;
+      const today = new Date();
+      const overdue = events.filter((eventRow) => {
+        if (!safe(eventRow.dueDate) || ['Complete', 'Closed'].includes(eventRow.status)) return false;
+        const due = new Date(`${eventRow.dueDate}T23:59:59`);
+        return due < today;
+      }).length;
+      return { count: events.length, open, overdue };
+    }
+
+    function updateWorkspaceSummary() {
+      const stay = getStayMetrics();
+      const mobility = getMobilityMetrics();
+      const policy = getPolicyMetrics();
+      const leave = getLeaveMetrics();
+
+      const totalRows = stay.count + mobility.count + policy.count + leave.count;
+      const followUpSignals = stay.highRisk + mobility.highLossRisk + leave.overdue;
+
+      setText('summaryStorage', 'Saved in this browser');
+      setText('summaryLastSaved', formatRelativeDateTime(state.meta && state.meta.lastSavedAt));
+      setText('summaryActiveModule', tabLabels[activeTab] || 'Stay Interview & Pulse');
+
+      setText('sumTotalRows', String(totalRows));
+      setText('sumTotalRowsSub', `${stay.count} retention • ${mobility.count} mobility • ${policy.count} policy • ${leave.count} timeline`);
+      setText('sumWatchItems', String(followUpSignals));
+      setText('sumWatchItemsSub', `${stay.highRisk} high-risk comments • ${mobility.highLossRisk} flight-risk leaders • ${leave.overdue} overdue items`);
+      setText('sumReadyNow', String(mobility.readyNow));
+      setText('sumReadyNowSub', mobility.count ? `${mobility.count} profiles currently in the bench` : 'No bench profiles entered yet');
+      setText('sumPolicyCards', String(policy.count));
+      setText('sumPolicyCardsSub', policy.focusTopics ? `${policy.focusTopics} focus topics currently defined` : 'Add policy cards or focus topics');
+
+      setText('navStayMeta', stay.count ? `${pluralize(stay.count, 'coded response')} • ${stay.average ? `avg ${stay.average}/5` : 'no score'} • ${stay.highRisk} high-risk` : 'No responses coded yet');
+      setText('navMobilityMeta', mobility.count ? `${pluralize(mobility.count, 'bench profile')} • ${mobility.readyNow} ready now • ${mobility.highLossRisk} high-loss-risk` : 'No bench profiles yet');
+      setText('navPolicyMeta', policy.count ? `${pluralize(policy.count, 'policy card')} • ${policy.focusTopics} focus topics` : 'No policy cards yet');
+      setText('navLeaveMeta', leave.count ? `${pluralize(leave.count, 'timeline event')} • ${leave.open} open • ${leave.overdue} overdue` : 'No timeline events yet');
+
+      renderSummaryChips('stayModuleSummary', [
+        { label: 'Coded responses', value: String(stay.count) },
+        { label: 'Avg stay score', value: stay.average ? `${stay.average}/5` : '—' },
+        { label: 'High-risk flags', value: String(stay.highRisk) }
+      ]);
+
+      renderSummaryChips('mobilityModuleSummary', [
+        { label: 'Bench profiles', value: String(mobility.count) },
+        { label: 'Ready now', value: String(mobility.readyNow) },
+        { label: 'High loss risk', value: String(mobility.highLossRisk) },
+        { label: 'Review date', value: safe(state.mobility.reviewDate) ? formatDate(state.mobility.reviewDate) : '—' }
+      ]);
+
+      renderSummaryChips('policyModuleSummary', [
+        { label: 'Policy cards', value: String(policy.count) },
+        { label: 'Focus topics', value: String(policy.focusTopics) },
+        { label: 'Audience', value: safe(state.policy.audience) || '—' }
+      ]);
+
+      renderSummaryChips('leaveModuleSummary', [
+        { label: 'Timeline events', value: String(leave.count) },
+        { label: 'Open items', value: String(leave.open) },
+        { label: 'Overdue', value: String(leave.overdue) },
+        { label: 'Review date', value: safe(state.leave.reviewDate) ? formatDate(state.leave.reviewDate) : '—' }
+      ]);
+    }
+
+    function markOutputCards() {
+      document.querySelectorAll('.card').forEach((card) => {
+        const heading = card.querySelector('h3');
+        if (!heading) return;
+        const label = heading.textContent.trim();
+        if (/Question pack|Retention brief|Action plan|snapshot|pack|digest|guide|summary|brief|prompt/i.test(label)) {
+          card.classList.add('is-output');
+        }
+        if (/Gemini prompt/i.test(label)) {
+          card.classList.add('is-prompt');
+        }
+      });
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      document.querySelectorAll('.section').forEach((section) => {
+        section.classList.toggle('active', section.id === `section-${tab}`);
+      });
+      updateWorkspaceSummary();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((button) => {
+      button.addEventListener('click', () => switchTab(button.dataset.tab));
+    });
+
+    document.querySelectorAll('[data-jump]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const tab = button.dataset.jump;
+        switchTab(tab);
+        byId(`section-${tab}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    function copyText(textareaId, button) {
+      const text = byId(textareaId).value;
+      const fallback = () => {
+        const textarea = byId(textareaId);
+        textarea.classList.remove('hidden-copy');
+        textarea.style.position = 'fixed';
+        textarea.style.left = '20px';
+        textarea.style.top = '20px';
+        textarea.style.height = '1px';
+        textarea.style.width = '1px';
+        textarea.select();
+        document.execCommand('copy');
+        textarea.classList.add('hidden-copy');
+        textarea.style.position = '';
+        textarea.style.left = '';
+        textarea.style.top = '';
+        textarea.style.height = '';
+        textarea.style.width = '';
+      };
+
+      const finish = () => {
+        const original = button.textContent;
+        button.textContent = 'Copied';
+        showToast('Copied to clipboard', original);
+        setTimeout(() => {
+          button.textContent = original;
+        }, 1100);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(finish).catch(() => {
+          fallback();
+          finish();
+        });
+      } else {
+        fallback();
+        finish();
+      }
+    }
+
+    document.querySelectorAll('.copy-btn').forEach((button) => {
+      button.addEventListener('click', () => copyText(button.dataset.copyTarget, button));
+    });
+
+    function exportJson() {
+      const exportPayload = {
+        app: 'Retention, Policy & Leave Tools',
+        version: 'polished',
+        exportedAt: new Date().toISOString(),
+        data: state
+      };
+      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = `centum-hr-batch3-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.json`;
+      anchor.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON exported', 'Saved a portable copy of this workspace.');
+    }
+
+    function applyImportedState(parsed) {
+      const incoming = parsed && typeof parsed === 'object' && parsed.data ? parsed.data : parsed;
+      state = mergeDeep(defaults, incoming);
+      state.meta = mergeDeep(defaultMeta, state.meta || {});
+      saveState();
+      hydrateAll();
+      showToast('JSON imported', 'The workspace has been restored in this browser.');
+    }
+
+    byId('downloadData').addEventListener('click', exportJson);
+    byId('importData').addEventListener('click', () => byId('importFile').click());
+    byId('importFile').addEventListener('change', (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          applyImportedState(parsed);
+        } catch (error) {
+          showToast('Import failed', 'That JSON file could not be read.');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    byId('clearAll').addEventListener('click', () => {
+      const confirmed = window.confirm('Clear all saved data from this browser?');
+      if (!confirmed) return;
+      state = clone(defaults);
+      state.meta = mergeDeep(defaultMeta, {});
+      localStorage.removeItem(storageKey);
+      hydrateAll();
+      showToast('Workspace cleared', 'Saved data was removed from this browser.');
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's') {
+        event.preventDefault();
+        exportJson();
+      }
+    });
+
+    function stayResponseFilled(row) {
+      return isFilled([row.alias, row.role, row.manager, row.date, row.comments, row.support]);
+    }
+
+    function renderStayRows() {
+      const container = byId('stayResponseRows');
+      const themeChoices = Array.from(new Set([
+        ...toLines(state.stay.themeLibrary),
+        ...state.stay.responses.flatMap((row) => [row.primary, row.secondary]).filter(Boolean)
+      ])).filter(Boolean);
+      if (!themeChoices.length) themeChoices.push(...defaultThemeLibrary.split('\n'));
+      container.innerHTML = state.stay.responses.map((row, index) => `
+        <div class="row-card">
+          <div class="row-top">
+            <div class="row-title">Response ${index + 1}</div>
+            <button class="link-btn danger" data-stay-remove="${index}">Remove</button>
+          </div>
+          <div class="field-grid four">
+            <div class="field"><label>Alias / initials</label><input type="text" data-stay-index="${index}" data-field="alias" value="${escapeHtml(row.alias)}" /></div>
+            <div class="field"><label>Role</label><input type="text" data-stay-index="${index}" data-field="role" value="${escapeHtml(row.role)}" /></div>
+            <div class="field"><label>Manager</label><input type="text" data-stay-index="${index}" data-field="manager" value="${escapeHtml(row.manager)}" /></div>
+            <div class="field"><label>Date</label><input type="date" data-stay-index="${index}" data-field="date" value="${escapeHtml(row.date)}" /></div>
+          </div>
+          <div class="field-grid four">
+            <div class="field"><label>Stay score (1–5)</label><select data-stay-index="${index}" data-field="stayScore">${[1,2,3,4,5].map((option) => `<option ${String(option) === String(row.stayScore) ? 'selected' : ''}>${option}</option>`).join('')}</select></div>
+            <div class="field"><label>Risk level</label><select data-stay-index="${index}" data-field="risk">${['Low', 'Moderate', 'High', 'Critical'].map((option) => `<option ${option === row.risk ? 'selected' : ''}>${option}</option>`).join('')}</select></div>
+            <div class="field"><label>Primary theme</label><select data-stay-index="${index}" data-field="primary">${themeChoices.map((option) => `<option ${option === row.primary ? 'selected' : ''}>${option}</option>`).join('')}</select></div>
+            <div class="field"><label>Secondary theme</label><select data-stay-index="${index}" data-field="secondary"><option value=""></option>${themeChoices.map((option) => `<option ${option === row.secondary ? 'selected' : ''}>${option}</option>`).join('')}</select></div>
+          </div>
+          <div class="field-grid">
+            <div class="field"><label>Key evidence / comments</label><textarea data-stay-index="${index}" data-field="comments">${escapeHtml(row.comments)}</textarea></div>
+            <div class="field"><label>Support requested / likely retention lever</label><textarea data-stay-index="${index}" data-field="support">${escapeHtml(row.support)}</textarea></div>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-stay-index][data-field]').forEach((input) => {
+        ['input', 'change'].forEach((eventName) => {
+          input.addEventListener(eventName, (event) => {
+            const index = Number(event.target.dataset.stayIndex);
+            const field = event.target.dataset.field;
+            state.stay.responses[index][field] = event.target.value;
+            saveState();
+            updateStayOutputs();
+          });
+        });
+      });
+
+      container.querySelectorAll('[data-stay-remove]').forEach((button) => {
+        button.addEventListener('click', () => {
+          state.stay.responses.splice(Number(button.dataset.stayRemove), 1);
+          if (!state.stay.responses.length) {
+            state.stay.responses.push(clone(defaults.stay.responses[0]));
+          }
+          saveState();
+          renderStayRows();
+          updateStayOutputs();
+        });
+      });
+    }
+
+    function stayActionSuggestion(theme) {
+      const map = {
+        'Workload': ['Audit duties, coverage load, and meeting burden for the affected team.', 'Pause or streamline low-value work for the next 30 days.'],
+        'Leadership': ['Schedule clearer manager check-ins with written next steps.', 'Coach managers on consistency, follow-through, and expectation-setting.'],
+        'Growth': ['Run career conversations and document next-step pathways by role family.', 'Create one visible development opportunity within the next term.'],
+        'Compensation / rewards': ['Capture the concern in a fact log and route it into total-rewards review.', 'Avoid promises; instead explain what HR can review and when.'],
+        'Culture': ['Reinforce belonging and recognition routines at team level.', 'Check for manager or team hotspots where trust appears uneven.'],
+        'Student behavior': ['Increase behavior-support coverage or escalation support in the hardest time blocks.', 'Review routines, escalation expectations, and duty balance.'],
+        'Systems / processes': ['Remove avoidable friction points and clarify the one true process for the task.', 'Publish shorter, clearer process notes for staff.'],
+        'Resources': ['Prioritize the missing materials or staffing support creating friction.', 'Track whether the issue is campus-specific or network-wide.'],
+        'Wellbeing': ['Offer short-term workload relief or schedule protection where feasible.', 'Encourage timely check-ins before burnout worsens.'],
+        'Schedule / flexibility': ['Review whether scheduling or cover patterns are creating preventable strain.', 'Clarify what flexibility is or is not possible within school operations.']
+      };
+      return map[theme] || ['Confirm the underlying issue with a quick HR follow-up.', 'Decide one near-term action and one longer-term owner.'];
+    }
+
+    function updateStayOutputs() {
+      const s = state.stay;
+      const responses = s.responses.filter(stayResponseFilled);
+      const questionPack = `Retention listening pack
+Format: ${s.mode}
+School: ${safe(s.schoolName) || '—'}
+Campus: ${safe(s.campus) || '—'}
+Period: ${safe(s.period) || '—'}
+Owner: ${safe(s.owner) || '—'}
+Audience: ${safe(s.audience) || '—'}
+
+Goal
+${safe(s.goal) || '—'}
+
+Manager / team focus
+${safe(s.managerFocus) || '—'}
+
+Question library
+${bulletize(toLines(s.questions), '• Add one or more stay interview or pulse questions here.')}
+
+Theme library
+${bulletize(toLines(s.themeLibrary), '• Add one or more manual theme tags here.')}
+
+Suggested opening note
+“We are using this check-in to understand what is helping staff stay and what support or friction points HR should address. Responses should be reviewed respectfully and without retaliation.”`;
+      setOutput('stayQuestionOutput', 'stayQuestionPretty', questionPack);
+
+      const riskCounts = { Low: 0, Moderate: 0, High: 0, Critical: 0 };
+      const themeCounts = {};
+      const managerCounts = {};
+      const positiveSignals = [];
+      const watchlist = [];
+      responses.forEach((row) => {
+        riskCounts[row.risk] = (riskCounts[row.risk] || 0) + 1;
+        [row.primary, row.secondary].filter(Boolean).forEach((theme) => {
+          themeCounts[theme] = (themeCounts[theme] || 0) + 1;
+        });
+        if (safe(row.manager) && ['Moderate', 'High', 'Critical'].includes(row.risk)) {
+          managerCounts[row.manager] = (managerCounts[row.manager] || 0) + 1;
+        }
+        if ((numeric(row.stayScore) || 0) >= 4 || row.risk === 'Low') {
+          positiveSignals.push(`${row.alias || row.role || 'Unnamed response'}: ${safe(row.comments) || 'Positive signal captured.'}`);
+        }
+        if (['High', 'Critical'].includes(row.risk)) {
+          watchlist.push(`${row.alias || row.role || 'Unnamed response'} — ${row.risk}: ${safe(row.comments) || safe(row.support) || 'Needs review.'}`);
+        }
+      });
+
+      const averageStay = mean(responses.map((row) => numeric(row.stayScore)).filter((value) => value !== null));
+      const topThemes = Object.entries(themeCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const topManagers = Object.entries(managerCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+
+      const retentionBrief = `Retention brief
+Format: ${s.mode}
+School: ${safe(s.schoolName) || '—'}
+Campus: ${safe(s.campus) || '—'}
+Period: ${safe(s.period) || '—'}
+
+Volume
+• Total coded responses: ${responses.length}
+• Average stay score: ${averageStay ? `${averageStay} / 5` : '—'}
+• Risk mix: ${riskCounts.Low} low, ${riskCounts.Moderate} moderate, ${riskCounts.High} high, ${riskCounts.Critical} critical
+
+Top themes
+${topThemes.length ? topThemes.map(([theme, count], index) => `${index + 1}. ${theme} — ${count} mention(s)`).join('\n') : 'No themes coded yet.'}
+
+Manager / team hotspots
+${topManagers.length ? topManagers.map(([manager, count]) => `• ${manager}: ${count} moderate-or-higher response(s)`).join('\n') : '• No manager hotspot identified yet.'}
+
+Positive signals
+${bulletize(positiveSignals.slice(0, 4), '• Add at least one positive or stabilizing signal from staff feedback.')}
+
+Watchlist
+${bulletize(watchlist.slice(0, 5), '• No high-risk responses logged yet.')}
+
+Open follow-up questions
+• Which issue appears both common and solvable within 30 days?
+• Which manager or team needs a closer follow-up conversation?
+• What change would staff notice fastest if HR acted this term?`;
+      setOutput('stayBriefOutput', 'stayBriefPretty', retentionBrief);
+
+      const priorityThemes = topThemes.slice(0, 3);
+      const themeActions = priorityThemes.map(([theme, count], index) => {
+        const suggestions = stayActionSuggestion(theme);
+        return `${index + 1}. ${theme} (${count} mention${count === 1 ? '' : 's'})
+   • ${suggestions[0]}
+   • ${suggestions[1]}`;
+      });
+
+      const highNames = responses.filter((row) => ['High', 'Critical'].includes(row.risk)).map((row) => row.alias || row.role || 'Unnamed response');
+      const managerHotspot = topManagers[0] ? `${topManagers[0][0]} (${topManagers[0][1]} moderate-or-higher responses)` : 'No hotspot identified yet';
+
+      const actionPlan = `Retention action plan
+Immediate priorities
+• High / critical follow-ups: ${highNames.length ? highNames.join(', ') : 'None logged yet'}
+• First manager / team hotspot to review: ${managerHotspot}
+• Quick win to define this week: ${priorityThemes[0] ? `respond to the ${priorityThemes[0][0].toLowerCase()} theme with one visible action` : 'collect more coded responses'}
+
+30-day theme actions
+${themeActions.length ? themeActions.join('\n') : '1. Add at least three coded responses to generate a stronger action plan.'}
+
+Owner reminders
+• HR owner: ${safe(s.owner) || 'Assign a named HR owner'}
+• Close the loop with managers using evidence, not anonymous speculation.
+• Re-run the pulse or follow-up questions after actions land so you can tell whether the issue changed.`;
+      setOutput('stayActionOutput', 'stayActionPretty', actionPlan);
+
+      const responseBlock = responses.length
+        ? responses.map((row, index) => `Response ${index + 1}
+Alias: ${row.alias || '—'}
+Role: ${row.role || '—'}
+Manager: ${row.manager || '—'}
+Date: ${formatDate(row.date)}
+Stay score: ${row.stayScore || '—'}
+Risk: ${row.risk || '—'}
+Primary theme: ${row.primary || '—'}
+Secondary theme: ${row.secondary || '—'}
+Evidence: ${row.comments || '—'}
+Requested support: ${row.support || '—'}`).join('\n\n')
+        : 'No coded responses yet.';
+
+      const stayPrompt = `You are assisting school HR with retention analysis.
+
+Use only the information provided.
+Do not infer protected-trait reasons or make promises about compensation, promotion, or policy exceptions.
+Keep the analysis evidence-first and practical.
+
+Tasks
+1. Group the responses into 4–6 evidence-backed themes with counts.
+2. Separate urgent retention risks from broader improvement opportunities.
+3. Produce one campus-level brief and one manager-level action brief.
+4. Recommend 30-day actions and term-level actions.
+5. Flag missing data or places where HR needs follow-up interviews.
+
+Output format
+A. Executive summary
+B. Theme table with evidence and counts
+C. Urgent watchlist
+D. Manager / team actions
+E. Questions for HR
+
+Context
+${questionPack}
+
+Coded responses
+${responseBlock}`;
+      setOutput('stayPromptOutput', 'stayPromptPretty', stayPrompt);
+      updateWorkspaceSummary();
+    }
+
+    function fillStayForm() {
+      fillFields(stayFieldMap, 'stay');
+    }
+
+    Object.entries(stayFieldMap).forEach(([id, key]) => {
+      bindField(id, (event) => {
+        state.stay[key] = event.target.value;
+        if (key === 'mode') {
+          const current = safe(state.stay.questions);
+          const defaultLibraries = Object.values(stayQuestionLibraries).map((text) => safe(text));
+          if (!current || defaultLibraries.includes(current)) {
+            state.stay.questions = stayQuestionLibraries[event.target.value] || state.stay.questions;
+            byId('stayQuestions').value = state.stay.questions;
+          }
+        }
+        saveState();
+        if (key === 'themeLibrary') renderStayRows();
+        updateStayOutputs();
+      });
+    });
+
+    byId('stayAddResponse').addEventListener('click', () => {
+      state.stay.responses.push(clone(defaults.stay.responses[0]));
+      saveState();
+      renderStayRows();
+      updateStayOutputs();
+    });
+
+    byId('staySample').addEventListener('click', () => {
+      state.stay = clone(samples.stay);
+      saveState();
+      fillStayForm();
+      renderStayRows();
+      updateStayOutputs();
+      showToast('Sample loaded', 'Stay interview sample data is now in the module.');
+    });
+
+    byId('stayReset').addEventListener('click', () => {
+      state.stay = clone(defaults.stay);
+      saveState();
+      fillStayForm();
+      renderStayRows();
+      updateStayOutputs();
+      showToast('Section reset', 'Stay interview data has been reset.');
+    });
+
+    function mobilityPersonFilled(person) {
+      return isFilled([person.name, person.currentRole, person.aspiration, person.strengths, person.gaps, person.nextExposure, person.mentor, person.notes]);
+    }
+
+    function renderMobilityRows() {
+      const container = byId('mobilityPeopleRows');
+      container.innerHTML = state.mobility.people.map((person, index) => `
+        <div class="row-card">
+          <div class="row-top">
+            <div class="row-title">Talent row ${index + 1}</div>
+            <button class="link-btn danger" data-mob-remove="${index}">Remove</button>
+          </div>
+          <div class="field-grid four">
+            <div class="field"><label>Name</label><input type="text" data-mob-index="${index}" data-field="name" value="${escapeHtml(person.name)}" /></div>
+            <div class="field"><label>Current role</label><input type="text" data-mob-index="${index}" data-field="currentRole" value="${escapeHtml(person.currentRole)}" /></div>
+            <div class="field"><label>Aspiration</label><input type="text" data-mob-index="${index}" data-field="aspiration" value="${escapeHtml(person.aspiration)}" /></div>
+            <div class="field"><label>Readiness</label><select data-mob-index="${index}" data-field="readiness">${['Ready now', '6–12 months', '12–24 months', 'Explore later'].map((option) => `<option ${option === person.readiness ? 'selected' : ''}>${option}</option>`).join('')}</select></div>
+          </div>
+          <div class="field-grid four">
+            <div class="field"><label>Performance (1–5)</label><select data-mob-index="${index}" data-field="performance">${[1,2,3,4,5].map((option) => `<option ${String(option) === String(person.performance) ? 'selected' : ''}>${option}</option>`).join('')}</select></div>
+            <div class="field"><label>Leadership indicators (1–5)</label><select data-mob-index="${index}" data-field="leadership">${[1,2,3,4,5].map((option) => `<option ${String(option) === String(person.leadership) ? 'selected' : ''}>${option}</option>`).join('')}</select></div>
+            <div class="field"><label>Risk of loss</label><select data-mob-index="${index}" data-field="riskLoss">${['Low', 'Moderate', 'High'].map((option) => `<option ${option === person.riskLoss ? 'selected' : ''}>${option}</option>`).join('')}</select></div>
+            <div class="field"><label>Mentor / sponsor</label><input type="text" data-mob-index="${index}" data-field="mentor" value="${escapeHtml(person.mentor)}" /></div>
+          </div>
+          <div class="field-grid">
+            <div class="field"><label>Strengths / evidence</label><textarea data-mob-index="${index}" data-field="strengths">${escapeHtml(person.strengths)}</textarea></div>
+            <div class="field"><label>Gaps to close</label><textarea data-mob-index="${index}" data-field="gaps">${escapeHtml(person.gaps)}</textarea></div>
+          </div>
+          <div class="field-grid">
+            <div class="field"><label>Next exposure / stretch opportunity</label><textarea data-mob-index="${index}" data-field="nextExposure">${escapeHtml(person.nextExposure)}</textarea></div>
+            <div class="field"><label>Additional notes</label><textarea data-mob-index="${index}" data-field="notes">${escapeHtml(person.notes)}</textarea></div>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-mob-index][data-field]').forEach((input) => {
+        ['input', 'change'].forEach((eventName) => {
+          input.addEventListener(eventName, (event) => {
+            const index = Number(event.target.dataset.mobIndex);
+            const field = event.target.dataset.field;
+            state.mobility.people[index][field] = event.target.value;
+            saveState();
+            updateMobilityOutputs();
+          });
+        });
+      });
+
+      container.querySelectorAll('[data-mob-remove]').forEach((button) => {
+        button.addEventListener('click', () => {
+          state.mobility.people.splice(Number(button.dataset.mobRemove), 1);
+          if (!state.mobility.people.length) state.mobility.people.push(clone(defaults.mobility.people[0]));
+          saveState();
+          renderMobilityRows();
+          updateMobilityOutputs();
+        });
+      });
+    }
+
+    function readinessRank(readiness) {
+      return { 'Ready now': 0, '6–12 months': 1, '12–24 months': 2, 'Explore later': 3 }[readiness] ?? 99;
+    }
+
+    function nineBoxLabel(person) {
+      const perf = numeric(person.performance) || 0;
+      const lead = numeric(person.leadership) || 0;
+      if (perf >= 4 && lead >= 4) return 'Strong performer / strong pipeline';
+      if (perf >= 4 && lead <= 3) return 'Strong performer / needs broader leadership exposure';
+      if (perf <= 3 && lead >= 4) return 'Promising leadership potential / needs stronger execution evidence';
+      return 'Developing / keep gathering evidence';
+    }
+
+    function defaultDevelopment(person) {
+      const suggestions = {
+        'Ready now': 'Use a visible stretch assignment, acting coverage, or decision-making exposure in the next cycle.',
+        '6–12 months': 'Assign a mentor, one clear stretch project, and regular checkpoints over the next term.',
+        '12–24 months': 'Build core experiences first through shadowing, project leadership, and targeted feedback.',
+        'Explore later': 'Run a career conversation to test interest and identify a low-risk exposure opportunity.'
+      };
+      return suggestions[person.readiness] || 'Agree one development action and one check-in date.';
+    }
+
+    function updateMobilityOutputs() {
+      const m = state.mobility;
+      const people = m.people.filter(mobilityPersonFilled).sort((a, b) => readinessRank(a.readiness) - readinessRank(b.readiness));
+      const readinessCounts = { 'Ready now': 0, '6–12 months': 0, '12–24 months': 0, 'Explore later': 0 };
+      people.forEach((person) => { readinessCounts[person.readiness] = (readinessCounts[person.readiness] || 0) + 1; });
+
+      const criticalRoles = toLines(m.criticalRoles);
+      const highPotential = people.filter((person) => (numeric(person.performance) || 0) >= 4 && (numeric(person.leadership) || 0) >= 4);
+      const riskLoss = people.filter((person) => person.riskLoss === 'High');
+      const readyNowNames = people.filter((person) => person.readiness === 'Ready now').map((person) => person.name || person.currentRole || 'Unnamed');
+      const likelyBenchGap = Math.max(0, criticalRoles.length - readyNowNames.length);
+
+      const successionSnapshot = `Succession snapshot
+School: ${safe(m.schoolName) || '—'}
+Campus / group: ${safe(m.campus) || '—'}
+Planning window: ${safe(m.planningWindow) || '—'}
+Future role / vacancy group: ${safe(m.targetRole) || '—'}
+Talent review date: ${formatDate(m.reviewDate)}
+
+Bench overview
+• Talent rows in review: ${people.length}
+• Ready now: ${readinessCounts['Ready now']}
+• 6–12 months: ${readinessCounts['6–12 months']}
+• 12–24 months: ${readinessCounts['12–24 months']}
+• Explore later: ${readinessCounts['Explore later']}
+• High risk of loss: ${riskLoss.length}
+
+Likely successors
+${bulletize(readyNowNames, '• No ready-now successor logged yet.')}
+
+Critical roles / likely vacancies
+${bulletize(criticalRoles, '• Add one or more likely vacancies here.')}
+
+Bench risk
+• Estimated ready-now gap against listed critical roles: ${likelyBenchGap}
+• High-risk talent to watch: ${riskLoss.length ? riskLoss.map((person) => person.name).join(', ') : 'None logged'}
+
+High-potential pool
+${bulletize(highPotential.map((person) => `${person.name} — ${nineBoxLabel(person)}`), '• No high-potential cluster identified yet.')}`;
+      setOutput('mobSnapshotOutput', 'mobSnapshotPretty', successionSnapshot);
+
+      const developmentPack = `Development plan pack
+${people.length ? people.map((person, index) => `${index + 1}. ${person.name || 'Unnamed employee'} — ${person.currentRole || 'Current role not entered'}
+Aspiration: ${person.aspiration || '—'}
+Readiness: ${person.readiness}
+Profile: ${nineBoxLabel(person)}
+Strengths / evidence: ${person.strengths || '—'}
+Gaps to close: ${person.gaps || '—'}
+Next exposure: ${person.nextExposure || defaultDevelopment(person)}
+Mentor / sponsor: ${person.mentor || 'Assign a mentor or sponsor'}
+Risk of loss: ${person.riskLoss || '—'}
+Additional notes: ${person.notes || '—'}`).join('\n\n') : 'Add at least one talent row to generate a development pack.'}`;
+      setOutput('mobPlanOutput', 'mobPlanPretty', developmentPack);
+
+      const brief = `Talent review brief
+Owner: ${safe(m.owner) || '—'}
+Planning window: ${safe(m.planningWindow) || '—'}
+Target role group: ${safe(m.targetRole) || '—'}
+
+Calibration reminders
+${bulletize(toLines(m.calibration), '• Use evidence, aspiration, and demonstrated behaviors rather than assumptions.')}
+
+Key discussion points
+• Ready-now pool: ${readyNowNames.length ? readyNowNames.join(', ') : 'None yet'}
+• Bench gap against listed critical roles: ${likelyBenchGap}
+• Highest-risk talent to retain: ${riskLoss.length ? riskLoss.map((person) => person.name).join(', ') : 'None logged'}
+• Development actions available: ${toLines(m.opportunities).length ? toLines(m.opportunities).slice(0, 4).join('; ') : 'Add opportunities'}
+
+Questions for the meeting
+• Which employee needs a sponsor or stretch assignment next?
+• Which future vacancy currently has no strong internal bench?
+• Which employee is interested but not yet ready, and what evidence would close the gap?`;
+      setOutput('mobBriefOutput', 'mobBriefPretty', brief);
+
+      const peopleBlock = people.length
+        ? people.map((person, index) => `Talent row ${index + 1}
+Name: ${person.name || '—'}
+Current role: ${person.currentRole || '—'}
+Aspiration: ${person.aspiration || '—'}
+Readiness: ${person.readiness}
+Performance: ${person.performance}
+Leadership indicators: ${person.leadership}
+Risk of loss: ${person.riskLoss}
+Strengths / evidence: ${person.strengths || '—'}
+Gaps: ${person.gaps || '—'}
+Next exposure: ${person.nextExposure || '—'}
+Mentor / sponsor: ${person.mentor || '—'}`).join('\n\n')
+        : 'No talent rows yet.';
+
+      const mobilityPrompt = `You are assisting school HR with an internal mobility and succession review.
+
+Use only the information provided.
+Do not make promotion decisions, compensation decisions, or rank people based on protected traits.
+Keep the work evidence-first, fair, and developmental.
+
+Tasks
+1. Summarize bench strength for the listed future roles.
+2. Group employees by readiness and explain the evidence.
+3. Recommend development actions and sponsor / stretch assignments.
+4. Flag bench gaps, fairness concerns, or missing evidence.
+5. Produce a concise talent review brief.
+
+Output format
+A. Bench summary
+B. Readiness groups with evidence
+C. Development actions
+D. Bench gaps / risks
+E. Questions for HR and school leaders
+
+Context
+${successionSnapshot}
+
+Talent rows
+${peopleBlock}`;
+      setOutput('mobPromptOutput', 'mobPromptPretty', mobilityPrompt);
+      updateWorkspaceSummary();
+    }
+
+    function fillMobilityForm() {
+      fillFields(mobilityFieldMap, 'mobility');
+    }
+
+    Object.entries(mobilityFieldMap).forEach(([id, key]) => {
+      bindField(id, (event) => {
+        state.mobility[key] = event.target.value;
+        saveState();
+        updateMobilityOutputs();
+      });
+    });
+
+    byId('mobAddPerson').addEventListener('click', () => {
+      state.mobility.people.push(clone(defaults.mobility.people[0]));
+      saveState();
+      renderMobilityRows();
+      updateMobilityOutputs();
+    });
+
+    byId('mobSample').addEventListener('click', () => {
+      state.mobility = clone(samples.mobility);
+      saveState();
+      fillMobilityForm();
+      renderMobilityRows();
+      updateMobilityOutputs();
+      showToast('Sample loaded', 'Internal mobility sample data is now in the module.');
+    });
+
+    byId('mobReset').addEventListener('click', () => {
+      state.mobility = clone(defaults.mobility);
+      saveState();
+      fillMobilityForm();
+      renderMobilityRows();
+      updateMobilityOutputs();
+      showToast('Section reset', 'Internal mobility data has been reset.');
+    });
+
+    function policyItemFilled(item) {
+      return isFilled([item.topic, item.title, item.summary, item.doThis, item.avoidThis, item.scenarioGuide, item.sourceNote]);
+    }
+
+    function renderPolicyRows() {
+      const container = byId('policyItemRows');
+      container.innerHTML = state.policy.items.map((item, index) => `
+        <div class="row-card">
+          <div class="row-top">
+            <div class="row-title">Policy card ${index + 1}</div>
+            <button class="link-btn danger" data-pol-remove="${index}">Remove</button>
+          </div>
+          <div class="field-grid four">
+            <div class="field"><label>Topic</label><input type="text" data-pol-index="${index}" data-field="topic" value="${escapeHtml(item.topic)}" /></div>
+            <div class="field"><label>Policy title</label><input type="text" data-pol-index="${index}" data-field="title" value="${escapeHtml(item.title)}" /></div>
+            <div class="field"><label>Effective date</label><input type="date" data-pol-index="${index}" data-field="effectiveDate" value="${escapeHtml(item.effectiveDate)}" /></div>
+            <div class="field"><label>Audience</label><input type="text" data-pol-index="${index}" data-field="audience" value="${escapeHtml(item.audience)}" /></div>
+          </div>
+          <div class="field-grid">
+            <div class="field"><label>Plain-language summary</label><textarea data-pol-index="${index}" data-field="summary">${escapeHtml(item.summary)}</textarea></div>
+            <div class="field"><label>Manager should do</label><textarea data-pol-index="${index}" data-field="doThis">${escapeHtml(item.doThis)}</textarea></div>
+          </div>
+          <div class="field-grid">
+            <div class="field"><label>Manager should avoid</label><textarea data-pol-index="${index}" data-field="avoidThis">${escapeHtml(item.avoidThis)}</textarea></div>
+            <div class="field"><label>Scenario guidance</label><textarea data-pol-index="${index}" data-field="scenarioGuide">${escapeHtml(item.scenarioGuide)}</textarea></div>
+          </div>
+          <div class="field-grid">
+            <div class="field"><label>Acknowledgement or quiz question</label><textarea data-pol-index="${index}" data-field="ackQuestion">${escapeHtml(item.ackQuestion)}</textarea></div>
+            <div class="field"><label>Source title / file / section note</label><textarea data-pol-index="${index}" data-field="sourceNote">${escapeHtml(item.sourceNote)}</textarea></div>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-pol-index][data-field]').forEach((input) => {
+        ['input', 'change'].forEach((eventName) => {
+          input.addEventListener(eventName, (event) => {
+            const index = Number(event.target.dataset.polIndex);
+            const field = event.target.dataset.field;
+            state.policy.items[index][field] = event.target.value;
+            saveState();
+            updatePolicyOutputs();
+          });
+        });
+      });
+
+      container.querySelectorAll('[data-pol-remove]').forEach((button) => {
+        button.addEventListener('click', () => {
+          state.policy.items.splice(Number(button.dataset.polRemove), 1);
+          if (!state.policy.items.length) state.policy.items.push(clone(defaults.policy.items[0]));
+          saveState();
+          renderPolicyRows();
+          updatePolicyOutputs();
+        });
+      });
+    }
+
+    function tokenize(text) {
+      return safe(text).toLowerCase().split(/[^a-z0-9]+/).filter((token) => token.length > 2);
+    }
+
+    function relevantPolicyItems() {
+      const items = state.policy.items.filter(policyItemFilled);
+      const tokens = tokenize(`${state.policy.focusTopics} ${state.policy.question} ${state.policy.scenario}`);
+      if (!tokens.length) return items.slice(0, 3);
+      const scored = items.map((item) => {
+        const haystack = `${item.topic} ${item.title} ${item.summary} ${item.audience} ${item.sourceNote}`.toLowerCase();
+        const score = tokens.reduce((count, token) => count + (haystack.includes(token) ? 1 : 0), 0);
+        return { item, score };
+      }).filter((entry) => entry.score > 0).sort((a, b) => b.score - a.score);
+      return scored.length ? scored.map((entry) => entry.item) : items.slice(0, 3);
+    }
+
+    function updatePolicyOutputs() {
+      const p = state.policy;
+      const items = p.items.filter(policyItemFilled);
+      const relevant = relevantPolicyItems();
+
+      const digest = `Policy quick reference digest
+Organization: ${safe(p.orgName) || '—'}
+Library: ${safe(p.libraryName) || '—'}
+Owner: ${safe(p.owner) || '—'}
+Primary audience: ${safe(p.audience) || '—'}
+Version note: ${safe(p.versionNote) || '—'}
+
+Usage note
+${safe(p.usageNote) || 'Use this as an informational summary only.'}
+
+Indexed topics
+${items.length ? items.map((item, index) => `${index + 1}. ${item.topic || 'Untitled topic'}
+Policy title: ${item.title || '—'}
+Effective date: ${formatDate(item.effectiveDate)}
+Audience: ${item.audience || '—'}
+Summary: ${item.summary || '—'}
+Manager should do: ${item.doThis || '—'}
+Manager should avoid: ${item.avoidThis || '—'}
+Scenario note: ${item.scenarioGuide || '—'}
+Source note: ${item.sourceNote || '—'}`).join('\n\n') : 'Add one or more policy cards to generate a digest.'}`;
+      setOutput('polDigestOutput', 'polDigestPretty', digest);
+
+      const guide = `Manager scenario guide
+Question
+${safe(p.question) || '—'}
+
+Scenario
+${safe(p.scenario) || '—'}
+
+Likely relevant policy topics
+${relevant.length ? relevant.map((item, index) => `${index + 1}. ${item.topic || 'Untitled topic'} — ${item.summary || '—'}
+   Do: ${item.doThis || '—'}
+   Avoid: ${item.avoidThis || '—'}
+   Scenario note: ${item.scenarioGuide || '—'}`).join('\n') : 'No relevant policy card matched yet.'}
+
+Suggested manager response
+“Thanks for raising this. HR will help guide the next step using the formal policy and required documentation. In the meantime, please follow the reporting process and avoid making commitments before HR reviews the case.”
+
+Escalate when
+${bulletize(toLines(p.escalation), '• Escalate if policy interpretation, protected leave, accommodation, pay status, safety, or disciplinary implications are involved.')}
+
+Reminder
+• Treat this guide as an informational aid, not the source policy itself.`;
+      setOutput('polGuideOutput', 'polGuidePretty', guide);
+
+      const quiz = `Acknowledgement / quiz pack
+Audience: ${safe(p.audience) || '—'}
+
+${items.length ? items.map((item, index) => `${index + 1}. Topic: ${item.topic || 'Untitled topic'}
+Question: ${item.ackQuestion || 'Add a short acknowledgement or quiz question.'}
+Key point to reinforce: ${item.summary || '—'}
+Source note: ${item.sourceNote || '—'}`).join('\n\n') : 'Add one or more policy cards to generate acknowledgement questions.'}`;
+      setOutput('polQuizOutput', 'polQuizPretty', quiz);
+
+      const itemBlock = items.length
+        ? items.map((item, index) => `Policy card ${index + 1}
+Topic: ${item.topic || '—'}
+Policy title: ${item.title || '—'}
+Effective date: ${formatDate(item.effectiveDate)}
+Audience: ${item.audience || '—'}
+Summary: ${item.summary || '—'}
+Do: ${item.doThis || '—'}
+Avoid: ${item.avoidThis || '—'}
+Scenario guide: ${item.scenarioGuide || '—'}
+Acknowledgement question: ${item.ackQuestion || '—'}
+Source note: ${item.sourceNote || '—'}`).join('\n\n')
+        : 'No indexed policy cards yet.';
+
+      const policyPrompt = `You are assisting school HR with policy and handbook support.
+
+Use the uploaded policy or handbook files as the source of truth.
+Cite the exact source passages you rely on.
+Clearly distinguish quoted policy text from your own inference.
+Do not provide legal advice.
+
+Tasks
+1. Answer the policy question in plain language for HR or managers.
+2. Cite the exact policy passages used.
+3. Flag anything that still needs formal HR or legal review.
+4. If multiple policy versions are provided, highlight material differences.
+5. Draft a short manager guidance note and one acknowledgement question.
+
+Output format
+A. Direct answer
+B. Cited policy passages
+C. Manager guidance note
+D. Escalation points
+E. Acknowledgement question
+
+Question
+${safe(p.question) || '—'}
+
+Scenario
+${safe(p.scenario) || '—'}
+
+Local policy index
+${itemBlock}`;
+      setOutput('polPromptOutput', 'polPromptPretty', policyPrompt);
+      updateWorkspaceSummary();
+    }
+
+    function fillPolicyForm() {
+      fillFields(policyFieldMap, 'policy');
+    }
+
+    Object.entries(policyFieldMap).forEach(([id, key]) => {
+      bindField(id, (event) => {
+        state.policy[key] = event.target.value;
+        saveState();
+        updatePolicyOutputs();
+      });
+    });
+
+    byId('polAddItem').addEventListener('click', () => {
+      state.policy.items.push(clone(defaults.policy.items[0]));
+      saveState();
+      renderPolicyRows();
+      updatePolicyOutputs();
+    });
+
+    byId('polSample').addEventListener('click', () => {
+      state.policy = clone(samples.policy);
+      saveState();
+      fillPolicyForm();
+      renderPolicyRows();
+      updatePolicyOutputs();
+      showToast('Sample loaded', 'Policy assistant sample data is now in the module.');
+    });
+
+    byId('polReset').addEventListener('click', () => {
+      state.policy = clone(defaults.policy);
+      saveState();
+      fillPolicyForm();
+      renderPolicyRows();
+      updatePolicyOutputs();
+      showToast('Section reset', 'Policy assistant data has been reset.');
+    });
+
+    function leaveEventFilled(event) {
+      return isFilled([event.eventDate, event.owner, event.action, event.dueDate, event.status, event.document, event.notes, event.followUp]);
+    }
+
+    function renderLeaveRows() {
+      const container = byId('leaveEventRows');
+      container.innerHTML = state.leave.events.map((eventRow, index) => `
+        <div class="row-card">
+          <div class="row-top">
+            <div class="row-title">Timeline event ${index + 1}</div>
+            <button class="link-btn danger" data-leave-remove="${index}">Remove</button>
+          </div>
+          <div class="field-grid four">
+            <div class="field"><label>Event date</label><input type="date" data-leave-index="${index}" data-field="eventDate" value="${escapeHtml(eventRow.eventDate)}" /></div>
+            <div class="field"><label>Owner</label><input type="text" data-leave-index="${index}" data-field="owner" value="${escapeHtml(eventRow.owner)}" /></div>
+            <div class="field"><label>Due date</label><input type="date" data-leave-index="${index}" data-field="dueDate" value="${escapeHtml(eventRow.dueDate)}" /></div>
+            <div class="field"><label>Status</label><select data-leave-index="${index}" data-field="status">${['Open', 'Complete', 'Waiting', 'Deferred', 'Closed'].map((option) => `<option ${option === eventRow.status ? 'selected' : ''}>${option}</option>`).join('')}</select></div>
+          </div>
+          <div class="field-grid">
+            <div class="field"><label>Action / milestone</label><textarea data-leave-index="${index}" data-field="action">${escapeHtml(eventRow.action)}</textarea></div>
+            <div class="field"><label>Notes</label><textarea data-leave-index="${index}" data-field="notes">${escapeHtml(eventRow.notes)}</textarea></div>
+          </div>
+          <div class="field-grid">
+            <div class="field"><label>Document / evidence note</label><textarea data-leave-index="${index}" data-field="document">${escapeHtml(eventRow.document)}</textarea></div>
+            <div class="field"><label>Follow-up note</label><textarea data-leave-index="${index}" data-field="followUp">${escapeHtml(eventRow.followUp)}</textarea></div>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-leave-index][data-field]').forEach((input) => {
+        ['input', 'change'].forEach((eventName) => {
+          input.addEventListener(eventName, (event) => {
+            const index = Number(event.target.dataset.leaveIndex);
+            const field = event.target.dataset.field;
+            state.leave.events[index][field] = event.target.value;
+            saveState();
+            updateLeaveOutputs();
+          });
+        });
+      });
+
+      container.querySelectorAll('[data-leave-remove]').forEach((button) => {
+        button.addEventListener('click', () => {
+          state.leave.events.splice(Number(button.dataset.leaveRemove), 1);
+          if (!state.leave.events.length) state.leave.events.push(clone(defaults.leave.events[0]));
+          saveState();
+          renderLeaveRows();
+          updateLeaveOutputs();
+        });
+      });
+    }
+
+    function sortEvents(events) {
+      return clone(events).sort((a, b) => {
+        const aDate = safe(a.eventDate) || safe(a.dueDate);
+        const bDate = safe(b.eventDate) || safe(b.dueDate);
+        return aDate.localeCompare(bDate);
+      });
+    }
+
+    function updateLeaveOutputs() {
+      const l = state.leave;
+      const events = sortEvents(l.events.filter(leaveEventFilled));
+      const today = new Date();
+      const openItems = events.filter((eventRow) => !['Complete', 'Closed'].includes(eventRow.status));
+      const overdue = openItems.filter((eventRow) => {
+        if (!safe(eventRow.dueDate)) return false;
+        const due = new Date(`${eventRow.dueDate}T23:59:59`);
+        return due < today;
+      });
+
+      const summary = `Case timeline summary
+Case type: ${safe(l.caseType) || '—'}
+School: ${safe(l.schoolName) || '—'}
+Campus: ${safe(l.campus) || '—'}
+Employee: ${safe(l.employee) || '—'}
+Role: ${safe(l.role) || '—'}
+Manager: ${safe(l.manager) || '—'}
+Case owner: ${safe(l.owner) || '—'}
+Opened: ${formatDate(l.opened)}
+Next review / return date: ${formatDate(l.reviewDate)}
+Current status: ${safe(l.status) || '—'}
+
+Case summary
+${safe(l.purpose) || '—'}
+
+Required documents
+${bulletize(toLines(l.requiredDocs), '• Add required documents or confirmations here.')}
+
+Chronology
+${events.length ? events.map((eventRow) => `• ${formatDate(eventRow.eventDate)} — ${eventRow.action || 'Action not entered'} | Owner: ${eventRow.owner || '—'} | Due: ${formatDate(eventRow.dueDate)} | Status: ${eventRow.status || '—'}${safe(eventRow.document) ? ` | Document: ${eventRow.document}` : ''}${safe(eventRow.notes) ? ` | Notes: ${eventRow.notes}` : ''}${safe(eventRow.followUp) ? ` | Follow-up: ${eventRow.followUp}` : ''}`).join('\n') : '• Add timeline events to generate the chronology.'}
+
+Open items
+${bulletize(openItems.map((eventRow) => `${eventRow.action || 'Unnamed action'} — owner ${eventRow.owner || '—'} — due ${formatDate(eventRow.dueDate)}`), '• No open items logged.')}
+
+Overdue or time-sensitive
+${bulletize(overdue.map((eventRow) => `${eventRow.action || 'Unnamed action'} — due ${formatDate(eventRow.dueDate)}`), '• No overdue items identified from the dates entered.')}`;
+      setOutput('leaveSummaryOutput', 'leaveSummaryPretty', summary);
+
+      const checklistPack = `Checklist & communication pack
+Owner: ${safe(l.owner) || '—'}
+Tone guidance
+${safe(l.tone) || 'Supportive, clear, and process-focused.'}
+
+Required document checklist
+${bulletize(toLines(l.requiredDocs), '• Add required documents or confirmations.')}
+
+Next actions
+${bulletize(openItems.map((eventRow) => `${eventRow.owner || 'Owner not assigned'}: ${eventRow.action || 'Unnamed action'} by ${formatDate(eventRow.dueDate)}`), '• No open action logged yet.')}
+
+Draft status update
+Subject: Update on your ${safe(l.caseType).toLowerCase() || 'case'}
+
+Hello ${safe(l.employee) || '[Employee name]'},
+
+Thank you for staying in touch regarding this matter. At the moment, the case is in the following status: ${safe(l.status) || 'under review'}.
+
+Current next steps
+${bulletize(openItems.map((eventRow) => `${eventRow.action || 'Next step to be confirmed'}${safe(eventRow.dueDate) ? ` (target: ${formatDate(eventRow.dueDate)})` : ''}`), '• HR will confirm the next step shortly.')}
+
+If you have any questions or need to share updated information, please contact ${safe(l.owner) || 'HR'} directly.
+
+Best,
+${safe(l.owner) || 'HR'}
+
+Reminder for HR / manager
+• Keep the official policy and legal review process separate from this summary.
+• Confirm unclear dates, missing documents, and any timeline conflicts before taking formal action.`;
+      setOutput('leavePackOutput', 'leavePackPretty', checklistPack);
+
+      const eventBlock = events.length
+        ? events.map((eventRow, index) => `Event ${index + 1}
+Event date: ${formatDate(eventRow.eventDate)}
+Owner: ${eventRow.owner || '—'}
+Action: ${eventRow.action || '—'}
+Due date: ${formatDate(eventRow.dueDate)}
+Status: ${eventRow.status || '—'}
+Document note: ${eventRow.document || '—'}
+Notes: ${eventRow.notes || '—'}
+Follow-up note: ${eventRow.followUp || '—'}`).join('\n\n')
+        : 'No events entered yet.';
+
+      const leavePrompt = `You are assisting school HR with a leave or case chronology.
+
+Use only the evidence provided or any uploaded case documents.
+Do not make legal determinations, eligibility decisions, or final HR judgments.
+Focus on chronology, missing steps, communication clarity, and data gaps.
+
+Tasks
+1. Produce a clean chronology of the case.
+2. Identify open items, missing documents, and conflicting dates.
+3. Draft a concise HR recap and a staff-facing status update.
+4. Flag where formal policy or legal review is needed.
+5. List unanswered questions or missing evidence.
+
+Output format
+A. Chronology
+B. Open items
+C. Missing steps / conflicts
+D. HR recap
+E. Staff-facing status update
+F. Escalation points
+
+Context
+${summary}
+
+Timeline rows
+${eventBlock}`;
+      setOutput('leavePromptOutput', 'leavePromptPretty', leavePrompt);
+      updateWorkspaceSummary();
+    }
+
+    function fillLeaveForm() {
+      fillFields(leaveFieldMap, 'leave');
+    }
+
+    Object.entries(leaveFieldMap).forEach(([id, key]) => {
+      bindField(id, (event) => {
+        state.leave[key] = event.target.value;
+        saveState();
+        updateLeaveOutputs();
+      });
+    });
+
+    byId('leaveAddEvent').addEventListener('click', () => {
+      state.leave.events.push(clone(defaults.leave.events[0]));
+      saveState();
+      renderLeaveRows();
+      updateLeaveOutputs();
+    });
+
+    byId('leaveSample').addEventListener('click', () => {
+      state.leave = clone(samples.leave);
+      saveState();
+      fillLeaveForm();
+      renderLeaveRows();
+      updateLeaveOutputs();
+      showToast('Sample loaded', 'Leave timeline sample data is now in the module.');
+    });
+
+    byId('leaveReset').addEventListener('click', () => {
+      state.leave = clone(defaults.leave);
+      saveState();
+      fillLeaveForm();
+      renderLeaveRows();
+      updateLeaveOutputs();
+      showToast('Section reset', 'Leave timeline data has been reset.');
+    });
+
+    function hydrateAll() {
+      fillStayForm();
+      fillMobilityForm();
+      fillPolicyForm();
+      fillLeaveForm();
+      renderStayRows();
+      renderMobilityRows();
+      renderPolicyRows();
+      renderLeaveRows();
+      updateStayOutputs();
+      updateMobilityOutputs();
+      updatePolicyOutputs();
+      updateLeaveOutputs();
+      createPremiumList('stayPremiumList', premiumCards.stay);
+      createPremiumList('mobPremiumList', premiumCards.mobility);
+      createPremiumList('polPremiumList', premiumCards.policy);
+      createPremiumList('leavePremiumList', premiumCards.leave);
+      markOutputCards();
+      updateWorkspaceSummary();
+    }
+
+    hydrateAll();
+  </script></div></div></body>
+</html>

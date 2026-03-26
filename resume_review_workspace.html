@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Centum HR Dashboard | Resume Review</title>
+<style>
+
+    :root {
+      color-scheme: light;
+      --bg: #FAFCFE;
+      --surface: #FFFFFF;
+      --soft-surface: #E9F2FB;
+      --tinted-panel: #CCDFF4;
+      --primary: #155AC3;
+      --primary-strong: #114CA6;
+      --sky: #4A99E8;
+      --teal: #149698;
+      --success: #57A92B;
+      --warm: #E2A33A;
+      --heading: #15304B;
+      --text: #32436C;
+      --muted: #6B82A1;
+      --border: #D7E4F2;
+      --error: #C95E5B;
+      --shadow-sm: 0 10px 24px rgba(21, 48, 75, 0.05);
+      --shadow-md: 0 18px 40px rgba(21, 48, 75, 0.08);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at top left, rgba(74, 153, 232, 0.14), transparent 30%),
+        radial-gradient(circle at top right, rgba(21, 90, 195, 0.08), transparent 24%),
+        linear-gradient(180deg, #F4F9FE 0%, var(--bg) 280px);
+      color: var(--text);
+      font-family: Inter, "Aptos", "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.58;
+    }
+
+    body {
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 999px;
+      filter: blur(8px);
+    }
+
+    body::before {
+      width: 34rem;
+      height: 34rem;
+      top: -16rem;
+      left: -12rem;
+      background: radial-gradient(circle, rgba(74, 153, 232, 0.16) 0%, rgba(74, 153, 232, 0) 68%);
+    }
+
+    body::after {
+      width: 28rem;
+      height: 28rem;
+      top: -10rem;
+      right: -10rem;
+      background: radial-gradient(circle, rgba(21, 90, 195, 0.10) 0%, rgba(21, 90, 195, 0) 70%);
+    }
+
+    ::selection {
+      background: rgba(74, 153, 232, 0.24);
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 30px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 22px;
+      align-items: start;
+      margin-bottom: 22px;
+    }
+
+    .hero-main,
+    .hero-side,
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-main::before,
+    .hero-side::before,
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, rgba(21, 90, 195, 0.96), rgba(74, 153, 232, 0.78));
+    }
+
+    .hero-main {
+      padding: 32px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(233, 242, 251, 0.68));
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      width: 18rem;
+      height: 18rem;
+      top: -9rem;
+      right: -7rem;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(74, 153, 232, 0.18) 0%, rgba(74, 153, 232, 0) 68%);
+      pointer-events: none;
+    }
+
+    .hero-main h1 {
+      position: relative;
+      margin: 0 0 12px;
+      color: var(--heading);
+      font-size: clamp(2rem, 3vw, 2.55rem);
+      line-height: 1.08;
+      letter-spacing: -0.032em;
+      max-width: 14ch;
+    }
+
+    .hero-main p {
+      position: relative;
+      margin: 0;
+      max-width: 860px;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .chip-row {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(74, 153, 232, 0.22);
+      background: rgba(233, 242, 251, 0.88);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.01em;
+      box-shadow: 0 4px 12px rgba(21, 48, 75, 0.03);
+    }
+
+    .hero-side {
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(204, 223, 244, 0.33));
+    }
+
+    .hero-side h2 {
+      margin: 0 0 10px;
+      color: var(--heading);
+      font-size: 1.08rem;
+      letter-spacing: -0.018em;
+    }
+
+    .hero-side ol {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--text);
+    }
+
+    .hero-side li + li {
+      margin-top: 6px;
+    }
+
+    .notice {
+      margin-top: 18px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(74, 153, 232, 0.22);
+      background: rgba(233, 242, 251, 0.9);
+      color: var(--heading);
+      font-size: 0.95rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.58fr) minmax(340px, 0.92fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .stack {
+      display: grid;
+      gap: 22px;
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      color: var(--heading);
+      font-size: 1.18rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .subtle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0 0 18px;
+      max-width: 70ch;
+    }
+
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .template-btn,
+    button,
+    .secondary-btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font: inherit;
+      transition: transform 0.12s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .template-btn {
+      text-align: left;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAFCFF 100%);
+      border: 1px solid var(--border);
+      color: var(--heading);
+      min-height: 92px;
+      box-shadow: 0 6px 16px rgba(21, 48, 75, 0.03);
+    }
+
+    .template-btn strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 5px;
+      color: var(--heading);
+    }
+
+    .template-btn span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+
+    .template-btn.active {
+      background: linear-gradient(180deg, rgba(233, 242, 251, 0.94), rgba(255, 255, 255, 1));
+      border-color: rgba(21, 90, 195, 0.34);
+      box-shadow: inset 0 0 0 1px rgba(74, 153, 232, 0.22), 0 12px 22px rgba(21, 48, 75, 0.05);
+    }
+
+    .two-col,
+    .three-col {
+      display: grid;
+      gap: 14px;
+    }
+
+    .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--heading);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .field small,
+    .hint,
+    .meta {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+      accent-color: var(--primary);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      font: inherit;
+      color: var(--text);
+      background: #FFFFFF;
+      outline: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    input[type="text"]::placeholder,
+    input[type="number"]::placeholder,
+    textarea::placeholder {
+      color: #7C91AE;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: rgba(21, 90, 195, 0.42);
+      box-shadow: 0 0 0 4px rgba(74, 153, 232, 0.16);
+      background: #FFFFFF;
+    }
+
+    textarea {
+      min-height: 128px;
+      resize: vertical;
+    }
+
+    textarea.prompt-output,
+    textarea.instructions-output,
+    textarea.consolidation-output {
+      min-height: 320px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92rem;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      background: #F7FBFF;
+      border-color: #CFE0F1;
+      box-shadow: inset 0 1px 2px rgba(21, 48, 75, 0.04);
+    }
+
+    textarea.instructions-output,
+    textarea.consolidation-output {
+      min-height: 180px;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      border: 1px dashed #BDD3EA;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FBFF 100%);
+      padding: 12px;
+      color: var(--text);
+      font: inherit;
+    }
+
+    input[type="file"]::file-selector-button {
+      margin-right: 12px;
+      border: 1px solid rgba(74, 153, 232, 0.18);
+      border-radius: 12px;
+      padding: 10px 13px;
+      background: rgba(233, 242, 251, 0.95);
+      color: var(--primary);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.12s ease;
+    }
+
+    input[type="file"]::file-selector-button:hover {
+      background: rgba(204, 223, 244, 0.8);
+      transform: translateY(-1px);
+    }
+
+    .inline {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .checkbox,
+    .radio {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FBFDFF 100%);
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 16px rgba(21, 48, 75, 0.03);
+      margin-bottom: 10px;
+    }
+
+    .checkbox input,
+    .radio input {
+      margin-top: 3px;
+      flex: none;
+    }
+
+    .checkbox strong,
+    .radio strong {
+      display: block;
+      font-size: 0.93rem;
+      margin-bottom: 3px;
+      color: var(--heading);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    button,
+    .secondary-btn {
+      border-radius: 16px;
+      padding: 13px 17px;
+      font-weight: 700;
+      line-height: 1;
+      box-shadow: 0 8px 18px rgba(21, 48, 75, 0.04);
+    }
+
+    button.primary {
+      background: linear-gradient(180deg, #1A63D0 0%, #155AC3 100%);
+      color: #FFFFFF;
+      box-shadow: 0 14px 30px rgba(21, 90, 195, 0.22);
+    }
+
+    button.secondary,
+    .secondary-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--heading);
+    }
+
+    button:hover,
+    .template-btn:hover,
+    .secondary-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    button.primary:hover {
+      box-shadow: 0 16px 32px rgba(21, 90, 195, 0.25);
+      background: linear-gradient(180deg, #1B67DA 0%, #155AC3 100%);
+    }
+
+    button.secondary:hover,
+    .secondary-btn:hover,
+    .template-btn:hover {
+      border-color: rgba(74, 153, 232, 0.4);
+      box-shadow: 0 10px 20px rgba(21, 48, 75, 0.05);
+    }
+
+    button:active,
+    .template-btn:active,
+    .secondary-btn:active {
+      transform: translateY(0);
+    }
+
+    button:disabled,
+    .secondary-btn:disabled {
+      opacity: 0.55;
+      cursor: default;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .info-box,
+    .warning-box,
+    .danger-box,
+    .success-box {
+      padding: 14px 16px;
+      border-radius: 16px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .info-box {
+      background: rgba(233, 242, 251, 0.88);
+      border-color: rgba(74, 153, 232, 0.24);
+      color: var(--heading);
+    }
+
+    .warning-box {
+      background: rgba(226, 163, 58, 0.12);
+      border-color: rgba(226, 163, 58, 0.24);
+      color: #7D5A13;
+    }
+
+    .danger-box {
+      background: rgba(201, 94, 91, 0.10);
+      border-color: rgba(201, 94, 91, 0.20);
+      color: var(--error);
+    }
+
+    .success-box {
+      background: rgba(87, 169, 43, 0.10);
+      border-color: rgba(87, 169, 43, 0.22);
+      color: #3F7C1E;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .stat {
+      padding: 14px 15px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(233, 242, 251, 0.58) 100%);
+      box-shadow: 0 8px 18px rgba(21, 48, 75, 0.03);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--heading);
+      font-size: 1.14rem;
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--text);
+    }
+
+    .list li + li {
+      margin-top: 6px;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .batch-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .batch {
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(250, 252, 254, 1) 100%);
+      box-shadow: 0 8px 18px rgba(21, 48, 75, 0.03);
+    }
+
+    .batch strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+      color: var(--heading);
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .status {
+      margin-top: 10px;
+      min-height: 22px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(215, 228, 242, 0) 0%, rgba(215, 228, 242, 1) 18%, rgba(215, 228, 242, 1) 82%, rgba(215, 228, 242, 0) 100%);
+      margin: 20px 0;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(74, 153, 232, 0.22);
+      background: rgba(233, 242, 251, 0.92);
+      color: var(--primary);
+      margin-bottom: 14px;
+      box-shadow: 0 5px 14px rgba(21, 48, 75, 0.03);
+    }
+
+    @media (max-width: 1100px) {
+      .grid,
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page { padding: 16px; }
+      .two-col,
+      .three-col,
+      .stats { grid-template-columns: 1fr; }
+      .hero-main,
+      .hero-side,
+      .card { padding: 20px; }
+      .hero-main h1 { font-size: 1.85rem; }
+      .btn-row { flex-direction: column; }
+      button,
+      .secondary-btn { width: 100%; }
+    }
+
+  </style>
+<style>.user-hidden { display:none !important; }</style>
+<style>
+  :root {
+    --app-bg: #F4F8FF;
+    --app-bg-2: #ECF3FF;
+    --app-surface: #FFFFFF;
+    --app-surface-soft: rgba(255,255,255,0.84);
+    --app-line: #D8E5F6;
+    --app-line-strong: #C4D7F1;
+    --app-ink: #15304B;
+    --app-muted: #607998;
+    --app-blue: #2563EB;
+    --app-blue-2: #5DA8FF;
+    --app-blue-soft: #EAF2FF;
+    --app-shadow: 0 24px 48px rgba(34, 76, 150, 0.10);
+    --app-shadow-soft: 0 14px 30px rgba(34, 76, 150, 0.07);
+    --app-radius-xl: 28px;
+    --app-radius-lg: 20px;
+    --app-radius-md: 16px;
+    --app-radius-sm: 12px;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top left, rgba(93,168,255,0.14), transparent 24%),
+      radial-gradient(circle at top right, rgba(37,99,235,0.08), transparent 24%),
+      linear-gradient(180deg, var(--app-bg) 0%, var(--app-bg-2) 100%);
+  }
+
+  .app-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .app-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 24px 18px 20px;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(22px);
+    border-right: 1px solid rgba(216,229,246,0.95);
+    box-shadow: inset -1px 0 0 rgba(255,255,255,0.75);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .brand-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 14px 16px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(234,242,255,0.95), rgba(255,255,255,0.92));
+    border: 1px solid rgba(216,229,246,0.98);
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--app-blue) 0%, var(--app-blue-2) 100%);
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    box-shadow: 0 12px 24px rgba(37,99,235,0.22);
+    flex-shrink: 0;
+  }
+
+  .brand-text strong {
+    display: block;
+    color: var(--app-ink);
+    font-size: 1rem;
+  }
+
+  .brand-text span {
+    display: block;
+    color: var(--app-muted);
+    font-size: 0.82rem;
+    margin-top: 2px;
+  }
+
+  .sidebar-group {
+    display: grid;
+    gap: 8px;
+  }
+
+  .sidebar-group-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6F86A6;
+    padding: 0 10px;
+  }
+
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--app-ink);
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    border: 1px solid transparent;
+  }
+
+  .sidebar-link:hover {
+    transform: translateY(-1px);
+    background: rgba(234,242,255,0.85);
+    border-color: rgba(196,215,241,0.9);
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .sidebar-link.current {
+    background: linear-gradient(180deg, rgba(234,242,255,0.96), rgba(255,255,255,0.98));
+    border-color: rgba(196,215,241,0.98);
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .nav-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba(37,99,235,0.10);
+    color: var(--app-blue);
+    font-size: 0.86rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .sidebar-link.current .nav-icon {
+    background: linear-gradient(135deg, var(--app-blue) 0%, var(--app-blue-2) 100%);
+    color: #fff;
+  }
+
+  .nav-copy strong {
+    display: block;
+    color: var(--app-ink);
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+
+  .nav-copy span {
+    display: block;
+    color: var(--app-muted);
+    font-size: 0.78rem;
+    margin-top: 2px;
+  }
+
+  .sidebar-sub-link {
+    display: block;
+    padding: 9px 12px 9px 16px;
+    border-radius: 14px;
+    color: var(--app-muted);
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    font-size: 0.9rem;
+  }
+
+  .sidebar-sub-link:hover {
+    color: var(--app-ink);
+    background: rgba(255,255,255,0.88);
+    border-color: rgba(216,229,246,0.96);
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 14px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(244,248,255,0.98));
+    border: 1px solid rgba(216,229,246,0.98);
+    color: var(--app-muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .app-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    background: rgba(247,250,255,0.86);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(216,229,246,0.95);
+  }
+
+  .topbar-left,
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .breadcrumbs {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--app-muted);
+    font-size: 0.9rem;
+    min-width: 0;
+  }
+
+  .breadcrumbs strong {
+    color: var(--app-ink);
+    font-weight: 700;
+  }
+
+  .crumb-sep {
+    color: #9AB0C9;
+  }
+
+  .chrome-btn,
+  .home-link,
+  .back-link,
+  .workspace-switcher,
+  .endcap-link,
+  .endcap-button {
+    font: inherit;
+  }
+
+  .chrome-btn,
+  .endcap-link,
+  .endcap-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(196,215,241,0.98);
+    background: rgba(255,255,255,0.95);
+    color: var(--app-ink);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    box-shadow: 0 10px 18px rgba(37,99,235,0.05);
+  }
+
+  .chrome-btn:hover,
+  .endcap-link:hover,
+  .endcap-button:hover {
+    transform: translateY(-1px);
+    background: rgba(234,242,255,0.92);
+    border-color: rgba(37,99,235,0.22);
+    box-shadow: 0 14px 24px rgba(37,99,235,0.10);
+  }
+
+  .home-link,
+  .endcap-link.primary {
+    background: linear-gradient(135deg, var(--app-blue) 0%, var(--app-blue-2) 100%);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 16px 26px rgba(37,99,235,0.20);
+  }
+
+  .page-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 12px;
+    border-radius: 999px;
+    background: rgba(234,242,255,0.9);
+    border: 1px solid rgba(196,215,241,0.95);
+    color: var(--app-blue);
+    font-weight: 700;
+    font-size: 0.86rem;
+  }
+
+  .workspace-switcher-wrap {
+    position: relative;
+  }
+
+  .workspace-switcher {
+    min-width: 220px;
+    padding: 10px 40px 10px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(196,215,241,0.98);
+    background: rgba(255,255,255,0.95);
+    color: var(--app-ink);
+    box-shadow: 0 10px 18px rgba(37,99,235,0.05);
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .workspace-switcher-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--app-muted);
+    pointer-events: none;
+    font-size: 0.85rem;
+  }
+
+  .workspace-scroll {
+    flex: 1;
+    padding: 26px 24px 72px;
+  }
+
+  .workspace-scroll > .shell,
+  .workspace-scroll > .page {
+    max-width: 1460px;
+    margin: 0 auto;
+  }
+
+  .workspace-scroll > .shell {
+    padding: 0 10px 0;
+  }
+
+  .workspace-scroll > .page {
+    padding: 0 10px 0;
+  }
+
+  .hero {
+    border-radius: 30px;
+    box-shadow: var(--app-shadow);
+  }
+
+  .nav {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .tab-btn {
+    background: rgba(255,255,255,0.95) !important;
+    border: 1px solid rgba(216,229,246,0.98) !important;
+    border-radius: 20px !important;
+    padding: 18px !important;
+    box-shadow: var(--app-shadow-soft);
+    min-height: 100%;
+    text-align: left;
+  }
+
+  .tab-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--app-shadow);
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(180deg, rgba(234,242,255,0.98), rgba(255,255,255,0.99)) !important;
+    border-color: rgba(37,99,235,0.22) !important;
+  }
+
+  .tab-btn .label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--app-ink);
+    margin-bottom: 6px;
+  }
+
+  .tab-btn .desc {
+    display: block;
+    color: var(--app-muted);
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .section,
+  .card,
+  .panel,
+  .mini-card {
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .endcap-nav {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: flex-end;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 1200px) {
+    .app-shell {
+      grid-template-columns: 1fr;
+    }
+
+    .app-sidebar {
+      position: static;
+      height: auto;
+      border-right: 0;
+      border-bottom: 1px solid rgba(216,229,246,0.95);
+      padding-bottom: 18px;
+    }
+
+    .sidebar-group.workspace-links {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      display: grid;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .topbar {
+      padding: 16px 16px;
+    }
+
+    .workspace-scroll {
+      padding: 18px 14px 56px;
+    }
+
+    .workspace-scroll > .shell,
+    .workspace-scroll > .page {
+      padding: 0;
+    }
+
+    .workspace-switcher {
+      min-width: 100%;
+    }
+  }
+</style>
+<style>
+.hero > .pill-row { display: none !important; }
+</style></head>
+<body><div class="app-shell">
+<aside class="app-sidebar">
+<div class="brand-block">
+<div class="brand-mark">HR</div>
+<div class="brand-text"><strong>Centum HR</strong><span>Resume Review</span></div>
+</div>
+<div class="sidebar-group workspace-links">
+<div class="sidebar-group-title">Workspaces</div>
+<a class="sidebar-link" href="index.html">
+<span class="nav-icon">⌂</span>
+<span class="nav-copy"><strong>Dashboard</strong><span>Start here</span></span>
+</a><a aria-current="page" class="sidebar-link current" href="resume_review_workspace.html">
+<span class="nav-icon">RR</span>
+<span class="nav-copy"><strong>Resume Review</strong><span>Screen resumes</span></span>
+</a><a class="sidebar-link" href="hiring_onboarding_tools.html">
+<span class="nav-icon">HO</span>
+<span class="nav-copy"><strong>Hiring &amp; Onboarding</strong><span>Recruit and onboard</span></span>
+</a><a class="sidebar-link" href="case_communication_performance_tools.html">
+<span class="nav-icon">CP</span>
+<span class="nav-copy"><strong>Cases &amp; Performance</strong><span>Notes and reviews</span></span>
+</a><a class="sidebar-link" href="retention_policy_leave_tools.html">
+<span class="nav-icon">RP</span>
+<span class="nav-copy"><strong>Retention, Policy &amp; Leave</strong><span>Retention and policy</span></span>
+</a><a class="sidebar-link" href="offers_staffing_transition_tools.html">
+<span class="nav-icon">OS</span>
+<span class="nav-copy"><strong>Offers, Staffing &amp; Transition</strong><span>Offers and staffing</span></span>
+</a><a class="sidebar-link" href="planning_renewal_analytics_tools.html">
+<span class="nav-icon">PA</span>
+<span class="nav-copy"><strong>Planning, Renewals &amp; Analytics</strong><span>Planning and pipeline</span></span>
+</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">On this page</div>
+<a class="sidebar-sub-link" href="#role-template">Role setup</a>
+<a class="sidebar-sub-link" href="#requirements-focus">Requirements</a>
+<a class="sidebar-sub-link" href="#generated-prompt">Generated prompt</a>
+<a class="sidebar-sub-link" href="#batch-planner">Batch planner</a>
+</div>
+<div class="sidebar-footer">Use Home to return to the main dashboard at any time, or Back to return to the page you opened previously.</div>
+</aside>
+<div class="app-main">
+<header class="topbar">
+<div class="topbar-left">
+<button class="chrome-btn back-link" onclick="centumGoBack()" type="button">← Back</button>
+<a class="chrome-btn home-link" href="index.html">Home</a>
+<div class="breadcrumbs"><span>Dashboard</span><span class="crumb-sep">/</span><strong>Resume Review</strong></div>
+</div>
+<div class="topbar-right">
+<div class="page-chip">1 workspace</div>
+<label class="workspace-switcher-wrap"><span class="sr-only">Jump to workspace</span><select class="workspace-switcher" onchange="if(this.value) window.location.href=this.value;"><option value="">Jump to workspace</option>
+<option value="index.html">Dashboard</option>
+<option selected="selected" value="resume_review_workspace.html">Resume Review</option>
+<option value="hiring_onboarding_tools.html">Hiring &amp; Onboarding</option>
+<option value="case_communication_performance_tools.html">Cases &amp; Performance</option>
+<option value="retention_policy_leave_tools.html">Retention, Policy &amp; Leave</option>
+<option value="offers_staffing_transition_tools.html">Offers, Staffing &amp; Transition</option>
+<option value="planning_renewal_analytics_tools.html">Planning, Renewals &amp; Analytics</option></select></label>
+</div>
+</header>
+<main class="workspace-scroll"><div class="page">
+<section class="hero">
+<div class="hero-main">
+<div class="pill user-hidden">Standalone • local only • Gemini-ready</div>
+<h1>Resume Review</h1>
+<p>Set the role, plan the batch, and copy the review prompt.</p>
+<div class="chip-row">
+<div class="chip">Role setup</div>
+<div class="chip">Batch planner</div>
+<div class="chip">Prompt output</div>
+<div class="chip">Review checklist</div>
+</div>
+</div>
+<div class="hero-side">
+<h2>Start here</h2>
+<ol><li>Choose the role template and adjust the requirements.</li><li>Paste the job description or attach it here if you have one.</li><li>Add the resumes you plan to upload so you can see the batch plan.</li><li>Click Generate Prompt and copy the result.</li><li>Open Gemini, upload the same files, paste the prompt, and run it.</li><li>Review the output and make the final decision manually.</li></ol>
+<div class="notice user-hidden">
+          Built for an evidence-first review workflow. The prompt avoids protected characteristics and asks Gemini to describe what is clearly evidenced, what is unclear, and what needs human follow-up.
+        </div>
+</div>
+</section>
+<section class="grid">
+<div class="stack">
+<section class="card" id="role-template">
+<h2>1) Role template</h2>
+<p class="subtle">Pick a starting point. You can edit every field after choosing a template.</p>
+<div class="template-grid" id="templateGrid"></div>
+</section>
+<section class="card">
+<h2>2) Job basics</h2>
+<p class="subtle">These details help compare each resume to the role.</p>
+<div class="two-col">
+<div class="field">
+<label for="jobTitle">Job title</label>
+<input id="jobTitle" placeholder="Example: Sales Development Representative" type="text"/>
+</div>
+<div class="field">
+<label for="department">Department / function</label>
+<input id="department" placeholder="Example: Sales" type="text"/>
+</div>
+</div>
+<div class="three-col">
+<div class="field">
+<label for="seniority">Seniority</label>
+<select id="seniority">
+<option value="">Select</option>
+<option>Intern</option>
+<option>Junior</option>
+<option>Mid-level</option>
+<option>Senior</option>
+<option>Lead</option>
+<option>Manager</option>
+<option>Director</option>
+</select>
+</div>
+<div class="field">
+<label for="employmentType">Employment type</label>
+<select id="employmentType">
+<option value="">Select</option>
+<option>Full-time</option>
+<option>Part-time</option>
+<option>Contract</option>
+<option>Temporary</option>
+<option>Freelance</option>
+</select>
+</div>
+<div class="field">
+<label for="workSetup">Work setup</label>
+<select id="workSetup">
+<option value="">Select</option>
+<option>Remote</option>
+<option>Hybrid</option>
+<option>On-site</option>
+</select>
+</div>
+</div>
+<div class="three-col">
+<div class="field">
+<label for="location">Location / timezone</label>
+<input id="location" placeholder="Example: Jakarta or GMT+8 overlap required" type="text"/>
+</div>
+<div class="field">
+<label for="industry">Industry / domain</label>
+<input id="industry" placeholder="Example: SaaS, healthcare, logistics" type="text"/>
+</div>
+<div class="field">
+<label for="minYears">Minimum years of relevant experience</label>
+<input id="minYears" min="0" placeholder="Example: 2" step="0.5" type="number"/>
+</div>
+</div>
+<div class="two-col">
+<div class="field">
+<label for="languages">Languages needed</label>
+<input id="languages" placeholder="Example: English, Bahasa Indonesia" type="text"/>
+</div>
+<div class="field">
+<label for="mandatoryNotes">Mandatory constraints that must be explicitly present</label>
+<input id="mandatoryNotes" placeholder="Example: CPA license, night shift availability, valid driver's license" type="text"/>
+<small>Use only job-related requirements. Avoid protected traits.</small>
+</div>
+</div>
+</section>
+<section class="card" id="requirements-focus">
+<h2>3) Requirements and review focus</h2>
+<p class="subtle">Use one line per item for the cleanest prompt.</p>
+<div class="field">
+<label for="mustHave">Must-have requirements</label>
+<textarea id="mustHave" placeholder="Example:\nB2B outbound prospecting experience\nCRM experience such as HubSpot or Salesforce\nClear written and verbal communication\nExperience hitting or supporting measurable targets"></textarea>
+</div>
+<div class="field">
+<label for="niceToHave">Nice-to-have requirements</label>
+<textarea id="niceToHave" placeholder="Example:\nSaaS experience\nExperience selling to SMBs\nExperience with Apollo, Outreach, or similar tools"></textarea>
+</div>
+<div class="field">
+<label for="successSignals">Success signals to look for</label>
+<textarea id="successSignals" placeholder="Example:\nQuota attainment or pipeline metrics\nFast promotion or growing scope\nProcess ownership\nStrong customer-facing communication"></textarea>
+</div>
+<div class="field">
+<label for="followUpAreas">Things that should trigger human follow-up</label>
+<textarea id="followUpAreas" placeholder="Example:\nDates missing or unclear\nMajor gaps in chronology\nAchievements without context or metrics\nUnclear level of ownership"></textarea>
+</div>
+</section>
+<section class="card">
+<h2>4) Optional job description input</h2>
+<p class="subtle">You can paste the JD text here. If you attach a text file, this page will try to read it locally. Non-text files can still be selected for tracking, but they will not be parsed here.</p>
+<div class="field">
+<label for="jdFile">Attach job description file</label>
+<input id="jdFile" type="file"/>
+<div class="status" id="jdFileStatus"></div>
+</div>
+<div class="checkbox">
+<input checked="" id="includeJdAttachment" type="checkbox"/>
+<div>
+<strong>Count the job description as one Gemini file</strong>
+<div class="meta">If checked, the batch planner counts the JD as one of Gemini's file slots.</div>
+</div>
+</div>
+<div class="field">
+<label for="jobDescription">Paste job description text</label>
+<textarea id="jobDescription" placeholder="Paste the job description here if you want the core prompt to include it directly."></textarea>
+</div>
+</section>
+<section class="card">
+<h2>5) Review settings</h2>
+<p class="subtle">These settings shape the prompt output.</p>
+<div class="three-col">
+<div class="field">
+<label for="strictness">Review mode</label>
+<select id="strictness">
+<option value="balanced">Balanced</option>
+<option value="conservative">Conservative</option>
+<option value="flexible">Flexible</option>
+</select>
+</div>
+<div class="field">
+<label for="questionsPerCandidate">Follow-up questions per candidate</label>
+<input id="questionsPerCandidate" max="8" min="1" type="number" value="3"/>
+</div>
+<div class="field">
+<label for="roleQuestionCount">Role-wide interview questions</label>
+<input id="roleQuestionCount" max="12" min="0" type="number" value="5"/>
+</div>
+</div>
+<div class="checkbox">
+<input checked="" id="includeChronology" type="checkbox"/>
+<div>
+<strong>Flag chronology or date issues for human review</strong>
+<div class="meta">Marks missing or inconsistent dates as follow-up items without speculating.</div>
+</div>
+</div>
+<div class="checkbox">
+<input id="includeCompensation" type="checkbox"/>
+<div>
+<strong>Include compensation expectations if explicitly stated</strong>
+<div class="meta">Useful only when some resumes mention salary or compensation history.</div>
+</div>
+</div>
+<div class="checkbox">
+<input id="includeWorkAuth" type="checkbox"/>
+<div>
+<strong>Include work authorization or visa status if explicitly stated and relevant</strong>
+<div class="meta">Use only if it is genuinely job-relevant for the role.</div>
+</div>
+</div>
+<div class="checkbox">
+<input checked="" id="includeRoleSummary" type="checkbox"/>
+<div>
+<strong>Include a role-wide summary and interview guide</strong>
+<div class="meta">Adds common strengths, common gaps, and role-level interview questions.</div>
+</div>
+</div>
+</section>
+<section class="card" id="generated-prompt">
+<h2>6) Generated prompt</h2>
+<p class="subtle">Click generate, then copy this into Gemini and upload the same files there.</p>
+<div class="btn-row">
+<button class="primary" id="generateBtn" type="button">Generate Prompt</button>
+<button class="secondary" id="copyPromptBtn" type="button">Copy Prompt</button>
+<button class="secondary" id="downloadPromptBtn" type="button">Download Prompt</button>
+<button class="secondary" id="copyInstructionsBtn" type="button">Copy HR Instructions</button>
+<button class="secondary" id="resetBtn" type="button">Reset Form</button>
+</div>
+<div class="status" id="promptStatus"></div>
+<div class="field" style="margin-top: 14px;">
+<label for="promptOutput">Batch review prompt</label>
+<textarea class="prompt-output" id="promptOutput" readonly=""></textarea>
+</div>
+<div class="divider"></div>
+<div class="field">
+<label for="instructionsOutput">Copy-ready HR instructions</label>
+<textarea class="instructions-output" id="instructionsOutput" readonly=""></textarea>
+</div>
+<div class="divider"></div>
+<div class="field">
+<label for="consolidationOutput">Optional consolidation prompt for comparing multiple Gemini batches</label>
+<textarea class="consolidation-output" id="consolidationOutput" readonly=""></textarea>
+</div>
+</section>
+</div>
+<div class="stack">
+<section class="card">
+<h2>Gemini file planning</h2>
+<p class="subtle">This builder is designed around Google's published Gemini App file limits.</p>
+<div class="info-box">
+<strong>Practical rule:</strong> Officially, Gemini Apps can take up to 10 files in one prompt. In practice, this tool recommends smaller batches when possible so the review stays cleaner and less likely to miss details.
+          </div>
+<ul class="list">
+<li>Up to 10 files can be uploaded in the same prompt.</li>
+<li>Supported non-video files can be up to 100 MB each.</li>
+<li>Very large uploads can make Gemini miss details or connections.</li>
+<li>Limits can change over time and may depend on the plan or account type.</li>
+</ul>
+<div class="footer-note">
+            Sources:<br/>
+<a href="https://support.google.com/gemini/answer/14903178?hl=en" rel="noopener noreferrer" target="_blank">Upload &amp; analyze files in Gemini Apps</a><br/>
+<a href="https://support.google.com/gemini/answer/16275805?hl=en" rel="noopener noreferrer" target="_blank">Gemini Apps limits &amp; upgrades</a>
+</div>
+</section>
+<section class="card" id="batch-planner">
+<h2>Resume batch planner</h2>
+<p class="subtle">Optional. Select the resumes you plan to upload so you can see the batch plan.</p>
+<div class="field">
+<label for="resumeFiles">Planned resume files</label>
+<input accept=".pdf,.doc,.docx,.txt,.rtf,.odt,.pages" id="resumeFiles" multiple="" type="file"/>
+<div class="status" id="resumeFileStatus"></div>
+</div>
+<div class="field">
+<label for="preferredBatchSize">Preferred resume batch size</label>
+<select id="preferredBatchSize">
+<option value="5">5 resumes</option>
+<option value="6">6 resumes</option>
+<option value="7">7 resumes</option>
+<option selected="" value="8">8 resumes</option>
+<option value="9">9 resumes</option>
+<option value="10">10 resumes</option>
+</select>
+<small>The planner will still obey the hard 10-file limit and will subtract one slot if you upload the JD as a file too.</small>
+</div>
+<div class="stats">
+<div class="stat">
+<strong id="statResumeCount">0</strong>
+<span>Selected resumes</span>
+</div>
+<div class="stat">
+<strong id="statFileSlots">10</strong>
+<span>Available file slots in Gemini</span>
+</div>
+<div class="stat">
+<strong id="statEffectiveBatch">8</strong>
+<span>Effective resumes per batch</span>
+</div>
+<div class="stat">
+<strong id="statBatchCount">0</strong>
+<span>Estimated batches</span>
+</div>
+</div>
+<div id="batchWarnings"></div>
+<div class="batch-list" id="batchList"></div>
+</section>
+<section class="card user-hidden">
+<h2>Why the prompt is written this way</h2>
+<p class="subtle">A few choices are deliberate so HR gets cleaner output.</p>
+<div class="success-box">
+            The prompt asks Gemini to describe evidence rather than make the final hiring decision. That keeps the output more useful for human review and avoids overconfidence.
+          </div>
+<div class="info-box">
+            Candidates are grouped into three evidence levels: <em>clearly present</em>, <em>mixed or unclear</em>, and <em>not clearly evidenced</em>. That is usually more reliable than a simple yes/no list.
+          </div>
+<div class="warning-box">
+            Keep each batch tight. If you upload long resumes plus a JD, smaller batches are usually safer even though Gemini may allow more files.
+          </div>
+</section>
+</div>
+</section>
+<div class="endcap-nav">
+<button class="endcap-button" onclick="centumGoBack()" type="button">← Back</button>
+<a class="endcap-link primary" href="index.html">Home</a>
+<a class="endcap-link" href="hiring_onboarding_tools.html">Open Hiring &amp; Onboarding</a>
+</div>
+</div></main>
+<script>
+  (function() {
+    window.centumGoBack = function() {
+      try {
+        if (window.history.length > 1) {
+          window.history.back();
+          return;
+        }
+      } catch (error) {}
+      window.location.href = 'index.html';
+    };
+    try {
+      localStorage.setItem('centumLastWorkspace', 'resume_review_workspace.html');
+    } catch (error) {}
+  })();
+</script>
+<script>
+    const STORAGE_KEY = 'hr_resume_review_builder_v1';
+
+    const roleTemplates = {
+      sdr: {
+        label: 'SDR / BDR',
+        blurb: 'Outbound sales, lead qualification, CRM',
+        jobTitle: 'Sales Development Representative',
+        department: 'Sales',
+        seniority: 'Junior',
+        employmentType: 'Full-time',
+        workSetup: 'Remote',
+        industry: 'B2B SaaS',
+        minYears: '1',
+        mustHave: [
+          'Experience with outbound prospecting, lead generation, or lead qualification',
+          'Experience using a CRM such as HubSpot or Salesforce',
+          'Strong written and verbal communication',
+          'Evidence of working toward measurable targets or quotas'
+        ],
+        niceToHave: [
+          'B2B SaaS experience',
+          'Experience with Apollo, Outreach, Salesloft, or similar tools',
+          'Experience supporting account executives or handoff to closers'
+        ],
+        successSignals: [
+          'Quota attainment, meetings booked, or pipeline metrics',
+          'Fast ramp-up or promotion',
+          'Clear examples of persistence, organization, and follow-through'
+        ],
+        followUpAreas: [
+          'Unclear quality versus quantity of outbound work',
+          'No metrics around meetings, pipeline, or targets',
+          'CRM use mentioned without detail on ownership'
+        ]
+      },
+      ae: {
+        label: 'Account Executive',
+        blurb: 'Full-cycle sales, demos, closing',
+        jobTitle: 'Account Executive',
+        department: 'Sales',
+        seniority: 'Mid-level',
+        employmentType: 'Full-time',
+        workSetup: 'Remote',
+        industry: 'B2B SaaS',
+        minYears: '3',
+        mustHave: [
+          'Full-cycle or closing sales experience',
+          'Experience managing pipeline and forecasts',
+          'Experience running demos, discovery, or negotiation',
+          'Evidence of quota performance or revenue outcomes'
+        ],
+        niceToHave: [
+          'Experience selling software or services',
+          'Experience with mid-market or enterprise accounts',
+          'Sales methodology training such as MEDDIC, SPIN, or Challenger'
+        ],
+        successSignals: [
+          'Quota attainment or consistent performance',
+          'Large deal examples or strong win rates',
+          'Cross-functional collaboration with SDR, CS, and product teams'
+        ],
+        followUpAreas: [
+          'No clear numbers on quota, ACV, or sales cycle',
+          'Role scope is unclear between SDR and AE work',
+          'Achievements stated without time frame'
+        ]
+      },
+      support: {
+        label: 'Customer Support',
+        blurb: 'Ticketing, troubleshooting, communication',
+        jobTitle: 'Customer Support Specialist',
+        department: 'Customer Support',
+        seniority: 'Junior',
+        employmentType: 'Full-time',
+        workSetup: 'Remote',
+        industry: 'Technology / SaaS',
+        minYears: '1',
+        mustHave: [
+          'Customer support, service desk, or helpdesk experience',
+          'Strong written communication',
+          'Troubleshooting ability and comfort with repeated issue handling',
+          'Experience with ticketing systems or support workflows'
+        ],
+        niceToHave: [
+          'SaaS or technical support experience',
+          'Experience with Zendesk, Intercom, Freshdesk, or similar tools',
+          'Experience supporting phone, chat, and email channels'
+        ],
+        successSignals: [
+          'High CSAT, SLA performance, or resolution metrics',
+          'Examples of difficult issue handling',
+          'Knowledge base or process improvement contributions'
+        ],
+        followUpAreas: [
+          'Support volume or ticket type is unclear',
+          'No metrics around service quality or speed',
+          'Communication strength not clearly demonstrated'
+        ]
+      },
+      csm: {
+        label: 'Customer Success',
+        blurb: 'Onboarding, retention, renewals',
+        jobTitle: 'Customer Success Manager',
+        department: 'Customer Success',
+        seniority: 'Mid-level',
+        employmentType: 'Full-time',
+        workSetup: 'Remote',
+        industry: 'B2B SaaS',
+        minYears: '2',
+        mustHave: [
+          'Customer success, account management, or post-sales relationship experience',
+          'Experience with onboarding, adoption, renewals, or retention work',
+          'Strong communication and stakeholder management',
+          'Experience using a CRM or customer success platform'
+        ],
+        niceToHave: [
+          'SaaS experience',
+          'Experience with QBRs, expansion, or health scoring',
+          'Experience with Gainsight, HubSpot, Salesforce, or similar tools'
+        ],
+        successSignals: [
+          'Renewal or retention metrics',
+          'Examples of saving at-risk accounts',
+          'Strong documentation and account planning'
+        ],
+        followUpAreas: [
+          'No metrics around renewals or retention',
+          'Scope unclear between support and success work',
+          'Customer segment not specified'
+        ]
+      },
+      recruiter: {
+        label: 'Recruiter / HR',
+        blurb: 'Sourcing, ATS, interviewing',
+        jobTitle: 'Recruiter',
+        department: 'People / Talent',
+        seniority: 'Mid-level',
+        employmentType: 'Full-time',
+        workSetup: 'Hybrid',
+        industry: 'Any',
+        minYears: '2',
+        mustHave: [
+          'Recruiting or talent acquisition experience',
+          'Experience sourcing, screening, and coordinating interviews',
+          'Strong stakeholder communication',
+          'Experience using an ATS or recruiting tools'
+        ],
+        niceToHave: [
+          'Agency and in-house experience',
+          'Experience hiring for the same function as this role',
+          'Employer branding or process improvement experience'
+        ],
+        successSignals: [
+          'Time-to-fill, pipeline, or hiring volume metrics',
+          'Examples of hard-to-fill roles',
+          'Structured interview process design'
+        ],
+        followUpAreas: [
+          'No metrics on hiring volume or performance',
+          'Role emphasis between coordination and full-cycle recruiting is unclear',
+          'Tool experience is broad but vague'
+        ]
+      },
+      ops: {
+        label: 'Operations',
+        blurb: 'Process, coordination, spreadsheets',
+        jobTitle: 'Operations Coordinator',
+        department: 'Operations',
+        seniority: 'Mid-level',
+        employmentType: 'Full-time',
+        workSetup: 'On-site',
+        industry: 'Operations / logistics',
+        minYears: '2',
+        mustHave: [
+          'Operations, admin, or coordination experience',
+          'Strong organization and attention to detail',
+          'Spreadsheet or reporting ability',
+          'Experience with process execution or process improvement'
+        ],
+        niceToHave: [
+          'Logistics, inventory, or scheduling experience',
+          'Experience with SOPs or documentation',
+          'Experience with ERP, CRM, or project tools'
+        ],
+        successSignals: [
+          'Process improvement outcomes',
+          'Clear ownership over deadlines and coordination',
+          'Examples of multi-team support'
+        ],
+        followUpAreas: [
+          'Operations scope is unclear',
+          'No process or efficiency outcomes described',
+          'Tool use mentioned without business impact'
+        ]
+      },
+      marketing: {
+        label: 'Marketing',
+        blurb: 'Campaigns, content, analytics',
+        jobTitle: 'Marketing Specialist',
+        department: 'Marketing',
+        seniority: 'Mid-level',
+        employmentType: 'Full-time',
+        workSetup: 'Hybrid',
+        industry: 'Any',
+        minYears: '2',
+        mustHave: [
+          'Marketing, campaign, or content experience',
+          'Strong written communication',
+          'Experience using analytics or reporting to evaluate work',
+          'Experience managing projects or campaigns'
+        ],
+        niceToHave: [
+          'Paid media, lifecycle, social, or SEO experience',
+          'Experience with email platforms or CRM tools',
+          'Design or no-code content creation capability'
+        ],
+        successSignals: [
+          'Campaign results such as leads, conversions, or engagement',
+          'Ownership of calendar, launch, or messaging process',
+          'Strong portfolio or examples of work'
+        ],
+        followUpAreas: [
+          'No measurable campaign outcomes',
+          'Specialization unclear',
+          'Tool list is long but ownership level is unclear'
+        ]
+      },
+      swe: {
+        label: 'Software Engineer',
+        blurb: 'Coding, systems, delivery',
+        jobTitle: 'Software Engineer',
+        department: 'Engineering',
+        seniority: 'Mid-level',
+        employmentType: 'Full-time',
+        workSetup: 'Remote',
+        industry: 'Software',
+        minYears: '3',
+        mustHave: [
+          'Hands-on software engineering experience',
+          'Experience with at least one relevant programming language or framework',
+          'Experience delivering production code',
+          'Version control, testing, and debugging familiarity'
+        ],
+        niceToHave: [
+          'Cloud or infrastructure exposure',
+          'System design or architecture involvement',
+          'Experience with CI/CD, observability, or security practices'
+        ],
+        successSignals: [
+          'Shipped products or major features',
+          'Ownership over systems, performance, or reliability improvements',
+          'Clear collaboration with product and design'
+        ],
+        followUpAreas: [
+          'No portfolio, GitHub, or production outcomes',
+          'Technologies listed without context',
+          'Role scope between support, QA, and engineering is unclear'
+        ]
+      },
+      pm: {
+        label: 'Product Manager',
+        blurb: 'Roadmap, requirements, delivery',
+        jobTitle: 'Product Manager',
+        department: 'Product',
+        seniority: 'Mid-level',
+        employmentType: 'Full-time',
+        workSetup: 'Hybrid',
+        industry: 'Technology',
+        minYears: '3',
+        mustHave: [
+          'Product management or product ownership experience',
+          'Experience working with engineering and design',
+          'Experience with requirements, prioritization, or roadmap work',
+          'Comfort with data, user feedback, or experimentation'
+        ],
+        niceToHave: [
+          'B2B or SaaS experience',
+          'Experience with analytics, SQL, or research methods',
+          'Experience taking products from concept to launch'
+        ],
+        successSignals: [
+          'Clear business or user outcomes',
+          'Strong stakeholder alignment examples',
+          'Evidence of prioritization trade-offs and decision making'
+        ],
+        followUpAreas: [
+          'PM title present but scope is not described',
+          'No outcomes or metrics',
+          'Unclear level of ownership versus coordination'
+        ]
+      },
+      finance: {
+        label: 'Finance / Bookkeeping',
+        blurb: 'Reconciliations, AP/AR, reporting',
+        jobTitle: 'Bookkeeper / Finance Officer',
+        department: 'Finance',
+        seniority: 'Mid-level',
+        employmentType: 'Full-time',
+        workSetup: 'On-site',
+        industry: 'Any',
+        minYears: '2',
+        mustHave: [
+          'Bookkeeping, accounting, or finance operations experience',
+          'Reconciliations or AP/AR experience',
+          'Spreadsheet proficiency',
+          'Attention to detail and record accuracy'
+        ],
+        niceToHave: [
+          'QuickBooks, Xero, NetSuite, or ERP experience',
+          'Month-end close support',
+          'Relevant accounting certification'
+        ],
+        successSignals: [
+          'Accurate reporting or close support',
+          'Process improvements or reduced errors',
+          'Ownership of financial records or controls'
+        ],
+        followUpAreas: [
+          'No accounting software mentioned',
+          'Scope unclear between admin and accounting',
+          'No detail on reporting cadence or accuracy responsibility'
+        ]
+      },
+      design: {
+        label: 'Designer',
+        blurb: 'Figma, visual design, UI/brand',
+        jobTitle: 'Designer',
+        department: 'Design',
+        seniority: 'Mid-level',
+        employmentType: 'Full-time',
+        workSetup: 'Remote',
+        industry: 'Any',
+        minYears: '2',
+        mustHave: [
+          'Design experience relevant to the role',
+          'Ability to show portfolio-quality work',
+          'Experience with relevant design tools such as Figma or Adobe tools',
+          'Strong communication and iteration with stakeholders'
+        ],
+        niceToHave: [
+          'UI/UX, motion, or brand system experience',
+          'Experience working with developers or marketing teams',
+          'Research, testing, or design system experience'
+        ],
+        successSignals: [
+          'Strong portfolio or shipped work',
+          'Clear examples of ownership and iteration',
+          'Business or user impact from design work'
+        ],
+        followUpAreas: [
+          'Portfolio missing or not linked',
+          'Tool knowledge listed without evidence of output',
+          'Specialty is unclear'
+        ]
+      },
+      custom: {
+        label: 'Custom',
+        blurb: 'Blank template',
+        jobTitle: '',
+        department: '',
+        seniority: '',
+        employmentType: '',
+        workSetup: '',
+        industry: '',
+        minYears: '',
+        mustHave: [],
+        niceToHave: [],
+        successSignals: [],
+        followUpAreas: []
+      }
+    };
+
+    const els = {
+      templateGrid: document.getElementById('templateGrid'),
+      jobTitle: document.getElementById('jobTitle'),
+      department: document.getElementById('department'),
+      seniority: document.getElementById('seniority'),
+      employmentType: document.getElementById('employmentType'),
+      workSetup: document.getElementById('workSetup'),
+      location: document.getElementById('location'),
+      industry: document.getElementById('industry'),
+      minYears: document.getElementById('minYears'),
+      languages: document.getElementById('languages'),
+      mandatoryNotes: document.getElementById('mandatoryNotes'),
+      mustHave: document.getElementById('mustHave'),
+      niceToHave: document.getElementById('niceToHave'),
+      successSignals: document.getElementById('successSignals'),
+      followUpAreas: document.getElementById('followUpAreas'),
+      jdFile: document.getElementById('jdFile'),
+      includeJdAttachment: document.getElementById('includeJdAttachment'),
+      jdFileStatus: document.getElementById('jdFileStatus'),
+      jobDescription: document.getElementById('jobDescription'),
+      strictness: document.getElementById('strictness'),
+      questionsPerCandidate: document.getElementById('questionsPerCandidate'),
+      roleQuestionCount: document.getElementById('roleQuestionCount'),
+      includeChronology: document.getElementById('includeChronology'),
+      includeCompensation: document.getElementById('includeCompensation'),
+      includeWorkAuth: document.getElementById('includeWorkAuth'),
+      includeRoleSummary: document.getElementById('includeRoleSummary'),
+      resumeFiles: document.getElementById('resumeFiles'),
+      resumeFileStatus: document.getElementById('resumeFileStatus'),
+      preferredBatchSize: document.getElementById('preferredBatchSize'),
+      statResumeCount: document.getElementById('statResumeCount'),
+      statFileSlots: document.getElementById('statFileSlots'),
+      statEffectiveBatch: document.getElementById('statEffectiveBatch'),
+      statBatchCount: document.getElementById('statBatchCount'),
+      batchWarnings: document.getElementById('batchWarnings'),
+      batchList: document.getElementById('batchList'),
+      generateBtn: document.getElementById('generateBtn'),
+      copyPromptBtn: document.getElementById('copyPromptBtn'),
+      downloadPromptBtn: document.getElementById('downloadPromptBtn'),
+      copyInstructionsBtn: document.getElementById('copyInstructionsBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      promptOutput: document.getElementById('promptOutput'),
+      instructionsOutput: document.getElementById('instructionsOutput'),
+      consolidationOutput: document.getElementById('consolidationOutput'),
+      promptStatus: document.getElementById('promptStatus')
+    };
+
+    let activeTemplateKey = 'custom';
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function normalizeLines(text) {
+      return String(text || '')
+        .split(/\n+/)
+        .map(s => s.replace(/^[-•\s]+/, '').trim())
+        .filter(Boolean);
+    }
+
+    function linesToText(lines) {
+      return (lines || []).join('\n');
+    }
+
+    function bulletSection(title, value, fallback = 'Not provided.') {
+      const items = Array.isArray(value) ? value : normalizeLines(value);
+      if (!items.length) return `${title}:\n- ${fallback}`;
+      return `${title}:\n${items.map(item => `- ${item}`).join('\n')}`;
+    }
+
+    function oneLine(label, value, fallback = 'Not specified') {
+      const clean = String(value || '').trim();
+      return `${label}: ${clean || fallback}`;
+    }
+
+    function formatSize(bytes) {
+      if (!Number.isFinite(bytes) || bytes <= 0) return '0 MB';
+      const mb = bytes / (1024 * 1024);
+      return `${mb.toFixed(mb >= 10 ? 0 : 1)} MB`;
+    }
+
+    function chunk(array, size) {
+      const out = [];
+      for (let i = 0; i < array.length; i += size) out.push(array.slice(i, i + size));
+      return out;
+    }
+
+    function strictnessText(mode) {
+      if (mode === 'conservative') {
+        return 'Use a conservative review standard. Do not treat adjacent or transferable experience as meeting a must-have unless the resume clearly supports it. If evidence is thin, mark it as Unclear.';
+      }
+      if (mode === 'flexible') {
+        return 'Use a flexible review standard. You may note adjacent or transferable experience as potentially relevant, but still separate that from direct evidence. If a must-have is not clearly shown, do not mark it Present.';
+      }
+      return 'Use a balanced review standard. Prefer direct evidence, but you may mention adjacent experience in notes when it is clearly relevant. Keep must-have judgments strict enough that unclear evidence remains Unclear.';
+    }
+
+    function makeTemplateButtons() {
+      els.templateGrid.innerHTML = Object.entries(roleTemplates).map(([key, tpl]) => {
+        const active = key === activeTemplateKey ? 'active' : '';
+        return `
+          <button type="button" class="template-btn ${active}" data-template="${escapeHtml(key)}">
+            <strong>${escapeHtml(tpl.label)}</strong>
+            <span>${escapeHtml(tpl.blurb)}</span>
+          </button>
+        `;
+      }).join('');
+
+      els.templateGrid.querySelectorAll('.template-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyTemplate(btn.dataset.template));
+      });
+    }
+
+    function applyTemplate(key) {
+      const tpl = roleTemplates[key];
+      if (!tpl) return;
+      activeTemplateKey = key;
+      makeTemplateButtons();
+      els.jobTitle.value = tpl.jobTitle || '';
+      els.department.value = tpl.department || '';
+      els.seniority.value = tpl.seniority || '';
+      els.employmentType.value = tpl.employmentType || '';
+      els.workSetup.value = tpl.workSetup || '';
+      els.industry.value = tpl.industry || '';
+      els.minYears.value = tpl.minYears || '';
+      els.mustHave.value = linesToText(tpl.mustHave || []);
+      els.niceToHave.value = linesToText(tpl.niceToHave || []);
+      els.successSignals.value = linesToText(tpl.successSignals || []);
+      els.followUpAreas.value = linesToText(tpl.followUpAreas || []);
+      saveState();
+      buildOutputs();
+    }
+
+    function isTextFile(file) {
+      if (!file) return false;
+      const name = (file.name || '').toLowerCase();
+      return /\.(txt|md|markdown|text|html|htm)$/i.test(name) || (file.type && file.type.startsWith('text/'));
+    }
+
+    function handleJdFileSelection() {
+      const file = els.jdFile.files && els.jdFile.files[0];
+      if (!file) {
+        els.jdFileStatus.textContent = '';
+        updateBatchPlanner();
+        saveState();
+        return;
+      }
+
+      const baseMessage = `Selected JD file: ${file.name} (${formatSize(file.size)})`;
+      if (isTextFile(file)) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (!els.jobDescription.value.trim()) {
+            els.jobDescription.value = String(reader.result || '').trim();
+            els.jdFileStatus.textContent = `${baseMessage}. Text imported into the JD box.`;
+          } else {
+            els.jdFileStatus.textContent = `${baseMessage}. This text file can be uploaded to Gemini or copied manually if needed.`;
+          }
+          saveState();
+          buildOutputs();
+          updateBatchPlanner();
+        };
+        reader.onerror = () => {
+          els.jdFileStatus.textContent = `${baseMessage}. Could not read the file locally, but you can still upload it to Gemini.`;
+          saveState();
+          buildOutputs();
+          updateBatchPlanner();
+        };
+        reader.readAsText(file);
+      } else {
+        els.jdFileStatus.textContent = `${baseMessage}. This page will not parse that format locally, but you can still upload it directly to Gemini.`;
+        saveState();
+        buildOutputs();
+        updateBatchPlanner();
+      }
+    }
+
+    function getAvailableGeminiFileSlots() {
+      const hasJdFile = !!(els.jdFile.files && els.jdFile.files[0]);
+      const countsJd = hasJdFile && els.includeJdAttachment.checked;
+      return Math.max(0, 10 - (countsJd ? 1 : 0));
+    }
+
+    function updateBatchPlanner() {
+      const files = Array.from(els.resumeFiles.files || []);
+      const fileSlots = getAvailableGeminiFileSlots();
+      const preferred = parseInt(els.preferredBatchSize.value, 10) || 8;
+      const effectiveBatchSize = Math.max(1, Math.min(preferred, fileSlots || 1));
+      const batches = files.length ? chunk(files, effectiveBatchSize) : [];
+      const oversized = files.filter(file => file.size > 100 * 1024 * 1024);
+      const totalBytes = files.reduce((sum, file) => sum + (file.size || 0), 0);
+
+      els.statResumeCount.textContent = String(files.length);
+      els.statFileSlots.textContent = String(fileSlots);
+      els.statEffectiveBatch.textContent = String(effectiveBatchSize);
+      els.statBatchCount.textContent = String(batches.length);
+
+      if (!files.length) {
+        els.resumeFileStatus.textContent = 'No resume files selected yet.';
+      } else {
+        els.resumeFileStatus.textContent = `${files.length} resume file(s) selected, total size ${formatSize(totalBytes)}.`;
+      }
+
+      const warningBlocks = [];
+      if (fileSlots === 0) {
+        warningBlocks.push('<div class="danger-box">No Gemini file slots remain because the planner is treating the JD file as one upload and no resume slots are available. Uncheck the JD upload box or paste the JD text into the prompt instead.</div>');
+      } else if (effectiveBatchSize < preferred) {
+        warningBlocks.push(`<div class="warning-box">The preferred batch size was reduced to <strong>${effectiveBatchSize}</strong> because the effective Gemini file slot limit is <strong>${fileSlots}</strong> for this prompt.</div>`);
+      }
+
+      if (files.length > 0 && files.length <= fileSlots) {
+        warningBlocks.push(`<div class="success-box">This set fits in one Gemini prompt if you upload exactly <strong>${files.length}</strong> resume file(s)${els.includeJdAttachment.checked && els.jdFile.files[0] ? ' plus the JD file' : ''}.</div>`);
+      }
+
+      if (files.length > fileSlots) {
+        warningBlocks.push(`<div class="info-box">These files need <strong>${batches.length}</strong> Gemini batch${batches.length === 1 ? '' : 'es'}. The planner split them at <strong>${effectiveBatchSize}</strong> resume${effectiveBatchSize === 1 ? '' : 's'} per batch.</div>`);
+      }
+
+      if (oversized.length) {
+        warningBlocks.push(`<div class="danger-box"><strong>Over 100 MB:</strong> ${oversized.map(f => escapeHtml(f.name)).join(', ')}. Gemini's published non-video file limit is 100 MB each.</div>`);
+      }
+
+      if (!files.length) {
+        warningBlocks.push('<div class="info-box">Tip: A practical batch size is usually <strong>5–8 resumes</strong>, especially when the resumes are long or you are also uploading a JD file.</div>');
+      }
+
+      els.batchWarnings.innerHTML = warningBlocks.join('');
+
+      if (!files.length) {
+        els.batchList.innerHTML = '';
+        return;
+      }
+
+      els.batchList.innerHTML = batches.map((group, idx) => {
+        const names = group.map(file => `<li class="mono">${escapeHtml(file.name)}</li>`).join('');
+        return `
+          <div class="batch">
+            <strong>Batch ${idx + 1} • ${group.length} resume file${group.length === 1 ? '' : 's'}</strong>
+            <ul class="list">${names}</ul>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function collectState() {
+      return {
+        activeTemplateKey,
+        jobTitle: els.jobTitle.value,
+        department: els.department.value,
+        seniority: els.seniority.value,
+        employmentType: els.employmentType.value,
+        workSetup: els.workSetup.value,
+        location: els.location.value,
+        industry: els.industry.value,
+        minYears: els.minYears.value,
+        languages: els.languages.value,
+        mandatoryNotes: els.mandatoryNotes.value,
+        mustHave: els.mustHave.value,
+        niceToHave: els.niceToHave.value,
+        successSignals: els.successSignals.value,
+        followUpAreas: els.followUpAreas.value,
+        includeJdAttachment: els.includeJdAttachment.checked,
+        jobDescription: els.jobDescription.value,
+        strictness: els.strictness.value,
+        questionsPerCandidate: els.questionsPerCandidate.value,
+        roleQuestionCount: els.roleQuestionCount.value,
+        includeChronology: els.includeChronology.checked,
+        includeCompensation: els.includeCompensation.checked,
+        includeWorkAuth: els.includeWorkAuth.checked,
+        includeRoleSummary: els.includeRoleSummary.checked,
+        preferredBatchSize: els.preferredBatchSize.value
+      };
+    }
+
+    function saveState() {
+      const state = collectState();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        // ignore storage errors
+      }
+    }
+
+    function restoreState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const state = JSON.parse(raw);
+        activeTemplateKey = state.activeTemplateKey || 'custom';
+        els.jobTitle.value = state.jobTitle || '';
+        els.department.value = state.department || '';
+        els.seniority.value = state.seniority || '';
+        els.employmentType.value = state.employmentType || '';
+        els.workSetup.value = state.workSetup || '';
+        els.location.value = state.location || '';
+        els.industry.value = state.industry || '';
+        els.minYears.value = state.minYears || '';
+        els.languages.value = state.languages || '';
+        els.mandatoryNotes.value = state.mandatoryNotes || '';
+        els.mustHave.value = state.mustHave || '';
+        els.niceToHave.value = state.niceToHave || '';
+        els.successSignals.value = state.successSignals || '';
+        els.followUpAreas.value = state.followUpAreas || '';
+        els.includeJdAttachment.checked = Boolean(state.includeJdAttachment);
+        els.jobDescription.value = state.jobDescription || '';
+        els.strictness.value = state.strictness || 'balanced';
+        els.questionsPerCandidate.value = state.questionsPerCandidate || '3';
+        els.roleQuestionCount.value = state.roleQuestionCount || '5';
+        els.includeChronology.checked = state.includeChronology !== false;
+        els.includeCompensation.checked = Boolean(state.includeCompensation);
+        els.includeWorkAuth.checked = Boolean(state.includeWorkAuth);
+        els.includeRoleSummary.checked = state.includeRoleSummary !== false;
+        els.preferredBatchSize.value = state.preferredBatchSize || '8';
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function buildBatchPrompt() {
+      const jobTitle = els.jobTitle.value.trim() || 'the role';
+      const dept = els.department.value.trim();
+      const seniority = els.seniority.value.trim();
+      const employmentType = els.employmentType.value.trim();
+      const workSetup = els.workSetup.value.trim();
+      const location = els.location.value.trim();
+      const industry = els.industry.value.trim();
+      const minYears = els.minYears.value.trim();
+      const languages = els.languages.value.trim();
+      const mandatoryNotes = els.mandatoryNotes.value.trim();
+      const mustHave = els.mustHave.value;
+      const niceToHave = els.niceToHave.value;
+      const successSignals = els.successSignals.value;
+      const followUpAreas = els.followUpAreas.value;
+      const jobDescription = els.jobDescription.value.trim();
+      const questionsPerCandidate = Math.max(1, parseInt(els.questionsPerCandidate.value, 10) || 3);
+      const roleQuestionCount = Math.max(0, parseInt(els.roleQuestionCount.value, 10) || 5);
+      const includeChronology = els.includeChronology.checked;
+      const includeCompensation = els.includeCompensation.checked;
+      const includeWorkAuth = els.includeWorkAuth.checked;
+      const includeRoleSummary = els.includeRoleSummary.checked;
+      const strictness = els.strictness.value;
+      const hasJdFile = !!(els.jdFile.files && els.jdFile.files[0]);
+      const jdUploadNote = hasJdFile && els.includeJdAttachment.checked
+        ? 'A job description file may also be attached in this same Gemini prompt. If present, use it together with the text below. If the file and pasted text conflict, say so.'
+        : hasJdFile
+          ? 'A job description file may have been selected in the builder, but it may not be uploaded to Gemini. Rely on the pasted criteria below unless a JD file is actually attached in this Gemini prompt.'
+          : 'There may not be a separate job description file attached. Use the criteria below as the source of truth unless the prompt attachments say otherwise.';
+
+      const extraChecks = [];
+      if (includeChronology) {
+        extraChecks.push('- If dates are missing, inconsistent, or hard to follow, mark that as a human follow-up item without speculating.');
+      }
+      if (includeCompensation) {
+        extraChecks.push('- If compensation expectations or salary history are explicitly stated, capture them neutrally. If not stated, say "Not stated."');
+      }
+      if (includeWorkAuth) {
+        extraChecks.push('- If work authorization, visa status, or location eligibility is explicitly stated and relevant to this role, capture it neutrally. If not stated, say "Not stated."');
+      }
+
+      const outputSections = [
+        '1) A short header with: number of resume files reviewed, whether a JD was provided, and any unreadable or incomplete files.',
+        '2) A markdown table with these columns: File name | Candidate name | Current or most recent role | Relevant experience summary | Must-have coverage | Nice-to-have highlights | Key achievements or evidence | Missing / unclear items | Human follow-up questions.',
+        '3) Three sections grouped by evidence level, using these headings exactly:',
+        '   - Evidence of core requirements is clearly present',
+        '   - Evidence is mixed or unclear',
+        '   - Core requirements are not clearly evidenced',
+        '   In each section, list candidates alphabetically by file name and give a short evidence-based summary for each candidate.',
+        `4) Provide ${questionsPerCandidate} targeted follow-up question${questionsPerCandidate === 1 ? '' : 's'} for each candidate.`
+      ];
+
+      if (includeRoleSummary && roleQuestionCount > 0) {
+        outputSections.push(`5) Add a final section called "Role-wide summary" with: common strengths across the pool, common gaps across the pool, and ${roleQuestionCount} structured interview question${roleQuestionCount === 1 ? '' : 's'} for this role.`);
+      } else if (includeRoleSummary) {
+        outputSections.push('5) Add a final section called "Role-wide summary" with: common strengths across the pool and common gaps across the pool.');
+      }
+
+      return `You are helping a human HR team perform a structured, job-related resume review. Your output is support material for manual review only. Do not make the final hiring decision.
+
+Review objective:
+Compare the uploaded resumes against the role below and describe what is clearly evidenced, what is unclear, and what needs human follow-up.
+
+Guardrails:
+- Use only explicit evidence from the uploaded files and the role details below.
+- Do not guess. If something is missing, write "Not stated" or "Unclear."
+- Do not use or mention protected characteristics or obvious proxies, including age, date of birth, gender, race, ethnicity, religion, disability, health status, marital or family status, pregnancy, sexual orientation, photos, or names as signals of fit.
+- Ignore home address unless location is genuinely job-relevant for this role and explicitly listed below.
+- Do not recommend "hire" or "reject." Instead, describe evidence level.
+- ${strictnessText(strictness)}
+- ${jdUploadNote}
+
+Role details:
+${oneLine('Job title', jobTitle)}
+${oneLine('Department / function', dept)}
+${oneLine('Seniority', seniority)}
+${oneLine('Employment type', employmentType)}
+${oneLine('Work setup', workSetup)}
+${oneLine('Location / timezone', location)}
+${oneLine('Industry / domain', industry)}
+${oneLine('Minimum years of relevant experience', minYears)}
+${oneLine('Languages needed', languages)}
+${oneLine('Mandatory job-related constraints', mandatoryNotes)}
+
+${bulletSection('Must-have requirements', mustHave)}
+
+${bulletSection('Nice-to-have requirements', niceToHave)}
+
+${bulletSection('Success signals to look for', successSignals)}
+
+${bulletSection('Items that should trigger human follow-up', followUpAreas)}
+
+Job description text:
+${jobDescription ? jobDescription : '[No pasted JD text provided.]'}
+
+Instructions:
+1. Review every uploaded resume file.
+2. Compare each resume to the must-have and nice-to-have requirements.
+3. For each must-have item, decide whether the evidence is Present, Unclear, or Not found.
+4. Use file names exactly as they appear in the uploaded files.
+5. If the resume is hard to read, incomplete, image-only, or obviously missing pages, say so.
+6. Keep each candidate summary factual and evidence-based.
+${extraChecks.length ? extraChecks.join('\n') : ''}
+
+Return format:
+${outputSections.join('\n')}
+
+Important formatting rules:
+- Sort candidates alphabetically by file name inside each evidence section.
+- Keep the wording neutral and job-related.
+- If a requirement is implied but not directly supported, keep it as Unclear.
+- If adjacent or transferable experience exists, mention it in notes, but do not count it as Present for a must-have unless the evidence is clear.
+- If two resumes appear to belong to the same person, flag that possibility instead of silently merging them.`;
+    }
+
+    function buildInstructionsText() {
+      const hasJdFile = !!(els.jdFile.files && els.jdFile.files[0]);
+      const resumeCount = Array.from(els.resumeFiles.files || []).length;
+      const fileSlots = getAvailableGeminiFileSlots();
+      const preferred = parseInt(els.preferredBatchSize.value, 10) || 8;
+      const effectiveBatchSize = Math.max(1, Math.min(preferred, fileSlots || 1));
+      const batches = resumeCount ? Math.ceil(resumeCount / effectiveBatchSize) : 0;
+
+      return `HR instructions
+
+1. Open this HTML file in Chrome, Edge, or another modern browser.
+2. Pick the role template and adjust the fields so they match the actual vacancy.
+3. Paste the job description text if you have it. If you also have a JD file, you can attach it here for planning.
+4. Optional: select the resumes you plan to upload. This file does not upload them anywhere. It only counts them and suggests batches.
+5. Click "Generate Prompt" and copy the batch review prompt.
+6. Open Gemini.
+7. Upload the job description file if you want Gemini to read it directly${hasJdFile && els.includeJdAttachment.checked ? ' (this counts toward the 10-file limit)' : ''}.
+8. Upload the resumes for one batch.
+9. Paste the generated prompt into Gemini and run it.
+10. Review Gemini's output manually. Use it as structured review support, not as the final hiring decision.
+
+Gemini planning note
+- Published Gemini Apps limit: up to 10 files in one prompt.
+- Recommended practical batch size in this builder: ${effectiveBatchSize} resume file(s) per batch for this setup.
+- Available file slots for this prompt: ${fileSlots}.
+- Planned resumes currently selected here: ${resumeCount}.
+- Estimated batches with the current planner settings: ${batches || 'Not calculated yet'}.
+
+Tip
+If you have many resumes, run Gemini in smaller batches first, then use the consolidation prompt in this file to compare the batch outputs side by side.`;
+    }
+
+    function buildConsolidationPrompt() {
+      const jobTitle = els.jobTitle.value.trim() || 'the role';
+      return `I will paste multiple Gemini resume-review outputs below for the same role: ${jobTitle}.
+
+Please consolidate them into one merged report using these rules:
+- Use only the pasted batch outputs below. Do not add outside assumptions.
+- Keep the same evidence-first approach: do not make the final hiring decision.
+- Do not use or mention protected characteristics or obvious proxies.
+- Preserve the three evidence group labels if they are available:
+  1) Evidence of core requirements is clearly present
+  2) Evidence is mixed or unclear
+  3) Core requirements are not clearly evidenced
+- If the same candidate appears in more than one batch, flag the duplicate and merge the notes carefully.
+- If two batches conflict, keep both facts visible and label the conflict.
+- Do not rank candidates within a group.
+
+Return:
+1) One merged markdown table with file name, candidate name, strongest evidence, biggest gaps, and follow-up needs.
+2) The three evidence groups with candidates listed alphabetically by file name.
+3) A short cross-batch summary of the most common strengths and most common gaps.
+4) A final section called "Human review checklist" with the key questions the HR team should verify manually.
+
+Batch outputs to consolidate:
+[Paste the batch outputs below this line.]`;
+    }
+
+    function buildOutputs() {
+      els.promptOutput.value = buildBatchPrompt();
+      els.instructionsOutput.value = buildInstructionsText();
+      els.consolidationOutput.value = buildConsolidationPrompt();
+    }
+
+    async function copyText(text) {
+      if (!text) return false;
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (err) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+    }
+
+    function downloadText(filename, text) {
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function setStatus(msg) {
+      els.promptStatus.textContent = msg || '';
+    }
+
+    function resetForm() {
+      activeTemplateKey = 'custom';
+      makeTemplateButtons();
+      [
+        els.jobTitle, els.department, els.location, els.industry, els.minYears, els.languages,
+        els.mandatoryNotes, els.mustHave, els.niceToHave, els.successSignals, els.followUpAreas,
+        els.jobDescription
+      ].forEach(el => { el.value = ''; });
+      els.seniority.value = '';
+      els.employmentType.value = '';
+      els.workSetup.value = '';
+      els.strictness.value = 'balanced';
+      els.questionsPerCandidate.value = '3';
+      els.roleQuestionCount.value = '5';
+      els.includeChronology.checked = true;
+      els.includeCompensation.checked = false;
+      els.includeWorkAuth.checked = false;
+      els.includeRoleSummary.checked = true;
+      els.includeJdAttachment.checked = true;
+      els.preferredBatchSize.value = '8';
+      els.jdFile.value = '';
+      els.resumeFiles.value = '';
+      els.jdFileStatus.textContent = '';
+      els.resumeFileStatus.textContent = '';
+      els.batchWarnings.innerHTML = '';
+      els.batchList.innerHTML = '';
+      try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+      updateBatchPlanner();
+      buildOutputs();
+      setStatus('Form reset.');
+    }
+
+    function wireInputs() {
+      const saveAndRefresh = () => {
+        saveState();
+        updateBatchPlanner();
+        buildOutputs();
+      };
+
+      [
+        els.jobTitle, els.department, els.seniority, els.employmentType, els.workSetup, els.location,
+        els.industry, els.minYears, els.languages, els.mandatoryNotes, els.mustHave, els.niceToHave,
+        els.successSignals, els.followUpAreas, els.jobDescription, els.strictness,
+        els.questionsPerCandidate, els.roleQuestionCount, els.includeChronology,
+        els.includeCompensation, els.includeWorkAuth, els.includeRoleSummary,
+        els.includeJdAttachment, els.preferredBatchSize
+      ].forEach(el => {
+        const eventName = (el.type === 'checkbox' || el.tagName === 'SELECT') ? 'change' : 'input';
+        el.addEventListener(eventName, saveAndRefresh);
+      });
+
+      els.jdFile.addEventListener('change', handleJdFileSelection);
+      els.resumeFiles.addEventListener('change', () => {
+        updateBatchPlanner();
+        buildOutputs();
+      });
+
+      els.generateBtn.addEventListener('click', () => {
+        buildOutputs();
+        saveState();
+        setStatus('Prompt generated. Copy it into Gemini along with the files for that batch.');
+      });
+
+      els.copyPromptBtn.addEventListener('click', async () => {
+        const ok = await copyText(els.promptOutput.value);
+        setStatus(ok ? 'Prompt copied.' : 'Could not copy automatically. Please copy it manually.');
+      });
+
+      els.copyInstructionsBtn.addEventListener('click', async () => {
+        const ok = await copyText(els.instructionsOutput.value);
+        setStatus(ok ? 'HR instructions copied.' : 'Could not copy automatically. Please copy them manually.');
+      });
+
+      els.downloadPromptBtn.addEventListener('click', () => {
+        downloadText('gemini_resume_review_prompt.txt', els.promptOutput.value);
+        setStatus('Prompt file downloaded.');
+      });
+
+      els.resetBtn.addEventListener('click', resetForm);
+    }
+
+    function init() {
+      restoreState();
+      makeTemplateButtons();
+      wireInputs();
+      updateBatchPlanner();
+      buildOutputs();
+      if (!els.jobTitle.value && activeTemplateKey === 'custom') {
+        applyTemplate('sdr');
+        setStatus('Loaded with a sample SDR template. Change it to any role you want.');
+      }
+    }
+
+    init();
+  </script></div></div></body>
+</html>

@@ -1,0 +1,2571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Centum HR Dashboard | Planning, Renewals &amp; Analytics</title>
+<style>
+
+:root {
+  --bg: #FAFCFE;
+  --surface: #FFFFFF;
+  --soft: #E9F2FB;
+  --tint: #CCDFF4;
+  --primary: #155AC3;
+  --sky: #4A99E8;
+  --teal: #149698;
+  --success: #57A92B;
+  --warn: #E2A33A;
+  --heading: #15304B;
+  --text: #32436C;
+  --muted: #6B82A1;
+  --border: #D7E4F2;
+  --error: #C95E5B;
+  --shadow: 0 12px 28px rgba(21, 48, 75, 0.07);
+  --shadow-soft: 0 8px 20px rgba(21, 48, 75, 0.04);
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(74,153,232,0.10), transparent 26%),
+    linear-gradient(180deg, #F7FBFF 0%, var(--bg) 100%);
+  color: var(--text);
+  line-height: 1.52;
+}
+.shell {
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 26px 22px 64px;
+}
+.hero {
+  background: linear-gradient(135deg, rgba(255,255,255,0.97), rgba(233,242,251,0.96));
+  border: 1px solid rgba(215,228,242,0.98);
+  border-radius: 30px;
+  box-shadow: var(--shadow);
+  padding: 34px 34px 28px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -120px;
+  bottom: -140px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(74,153,232,0.17) 0%, rgba(74,153,232,0.05) 46%, transparent 70%);
+  pointer-events: none;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(21,90,195,0.09);
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+h1, h2, h3, h4 {
+  margin: 0;
+  color: var(--heading);
+  line-height: 1.15;
+}
+h1 {
+  font-size: clamp(32px, 4.2vw, 50px);
+  margin-top: 16px;
+  max-width: 1020px;
+}
+h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+p { margin: 0; }
+.subhead {
+  max-width: 1040px;
+  font-size: 17px;
+  color: var(--text);
+  margin-top: 14px;
+}
+.pill-row {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.72);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  color: var(--heading);
+  font-weight: 700;
+  font-size: 13px;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--sky);
+  box-shadow: 0 0 0 4px rgba(74,153,232,0.12);
+}
+.hero-grid {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 18px;
+}
+.panel {
+  background: rgba(255,255,255,0.82);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 22px;
+  box-shadow: var(--shadow-soft);
+}
+.panel p + p { margin-top: 10px; }
+.helper {
+  color: var(--muted);
+  font-size: 14px;
+}
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.mini-card {
+  padding: 14px 15px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FCFEFF 100%);
+  box-shadow: 0 8px 18px rgba(21,48,75,0.03);
+}
+.mini-card strong {
+  display: block;
+  color: var(--heading);
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.hero-actions, .card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.button, button {
+  appearance: none;
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 15px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+.button:hover, button:hover { transform: translateY(-1px); }
+.button.primary, .primary {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 10px 18px rgba(21,90,195,0.22);
+}
+.button.secondary, .secondary {
+  background: #FFFFFF;
+  color: var(--heading);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+.button.soft, .soft-btn {
+  background: rgba(21,90,195,0.08);
+  color: var(--primary);
+}
+.button.ghost, .ghost {
+  background: rgba(255,255,255,0.66);
+  color: var(--text);
+  border: 1px dashed var(--border);
+}
+.button.warn, .warn {
+  background: rgba(201,94,91,0.10);
+  color: var(--error);
+}
+.status-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.status-item {
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.92);
+}
+.status-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.status-value {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--heading);
+}
+.workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.workspace-card {
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FCFEFF 100%);
+}
+.workspace-card .kicker {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.workspace-card .value {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--heading);
+  margin-top: 8px;
+}
+.workspace-card .sub {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 6px;
+}
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(215,228,242,0), rgba(215,228,242,1), rgba(215,228,242,0));
+  margin: 18px 0;
+}
+.notice {
+  margin-top: 16px;
+  border-radius: 16px;
+  padding: 14px 15px;
+  border: 1px solid rgba(21,90,195,0.14);
+  background: rgba(21,90,195,0.06);
+  color: var(--heading);
+}
+.notice.warn {
+  border-color: rgba(226,163,58,0.26);
+  background: rgba(226,163,58,0.10);
+}
+.nav {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  position: sticky;
+  top: 10px;
+  z-index: 4;
+}
+.tab-btn {
+  text-align: left;
+  border-radius: 18px;
+  padding: 14px 15px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.86);
+  box-shadow: var(--shadow-soft);
+  min-height: 120px;
+}
+.tab-btn .label {
+  display: block;
+  font-weight: 800;
+  color: var(--heading);
+}
+.tab-btn .desc {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.tab-btn .tab-meta {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.tab-btn.active {
+  background: linear-gradient(180deg, rgba(21,90,195,0.12), rgba(255,255,255,0.96));
+  border-color: rgba(21,90,195,0.26);
+  box-shadow: 0 10px 20px rgba(21,90,195,0.10);
+}
+.section {
+  display: none;
+  margin-top: 18px;
+}
+.section.active {
+  display: block;
+}
+.section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 10px 13px;
+  background: rgba(20,150,152,0.08);
+  color: var(--teal);
+  font-weight: 800;
+  font-size: 13px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.stat {
+  background: rgba(255,255,255,0.82);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  border-radius: 18px;
+  padding: 18px;
+}
+.stat .num {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--heading);
+}
+.stat .label {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.stat .desc {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+.module-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.summary-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid var(--border);
+  color: var(--heading);
+  font-weight: 700;
+  font-size: 13px;
+}
+.summary-chip .tiny-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sky);
+}
+.grid-two {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 16px;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.card {
+  background: rgba(255,255,255,0.90);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: var(--shadow-soft);
+}
+.card.is-output {
+  background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(246,250,255,0.98) 100%);
+}
+.card.is-prompt {
+  border-color: rgba(21,90,195,0.24);
+}
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.field-grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.field-grid.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.field label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--heading);
+}
+input, select, textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  font: inherit;
+  color: var(--heading);
+  background: #FFFFFF;
+  outline: none;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: rgba(21,90,195,0.45);
+  box-shadow: 0 0 0 4px rgba(21,90,195,0.10);
+}
+textarea {
+  min-height: 108px;
+  resize: vertical;
+}
+textarea.small {
+  min-height: 84px;
+}
+.row-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+.row-item {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  background: rgba(255,255,255,0.96);
+}
+.row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.row-title {
+  font-weight: 800;
+  color: var(--heading);
+}
+.row-meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+.row-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.row-field.wide {
+  grid-column: span 2;
+}
+.row-remove {
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.output-box {
+  border-radius: 16px;
+  border: 1px solid rgba(21,90,195,0.14);
+  background: rgba(21,90,195,0.05);
+  padding: 16px;
+  color: var(--heading);
+  min-height: 120px;
+  white-space: pre-wrap;
+  overflow: auto;
+}
+.premium-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+.premium-item {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBFDFF 100%);
+  color: var(--heading);
+}
+.footer-note {
+  margin-top: 18px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.86);
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+  box-shadow: var(--shadow-soft);
+}
+.toast-stack {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9999;
+}
+.toast {
+  min-width: 280px;
+  max-width: 360px;
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: rgba(20, 48, 75, 0.96);
+  color: white;
+  box-shadow: 0 18px 30px rgba(20, 48, 75, 0.24);
+}
+.toast strong {
+  display: block;
+  margin-bottom: 4px;
+}
+.hidden-copy {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+}
+.copy-btn {
+  padding: 9px 12px;
+}
+.muted {
+  color: var(--muted);
+}
+@media (max-width: 1120px) {
+  .hero-grid, .grid-two {
+    grid-template-columns: 1fr;
+  }
+  .stats, .workspace-grid, .status-strip, .nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 780px) {
+  .shell { padding: 18px 14px 50px; }
+  .hero { padding: 24px 20px; border-radius: 24px; }
+  .nav { position: static; grid-template-columns: 1fr; }
+  .tab-btn { min-height: auto; }
+  .field-grid, .field-grid.three, .field-grid.four, .mini-grid, .stats, .workspace-grid, .status-strip {
+    grid-template-columns: 1fr;
+  }
+  .panel, .card, .stat { padding: 18px; }
+  .section-head, .row-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .row-field.wide {
+    grid-column: span 1;
+  }
+}
+
+  </style>
+<style>
+    .user-hidden { display: none !important; }
+    </style>
+<style>
+  :root {
+    --app-bg: #F4F8FF;
+    --app-bg-2: #ECF3FF;
+    --app-surface: #FFFFFF;
+    --app-surface-soft: rgba(255,255,255,0.84);
+    --app-line: #D8E5F6;
+    --app-line-strong: #C4D7F1;
+    --app-ink: #15304B;
+    --app-muted: #607998;
+    --app-blue: #2563EB;
+    --app-blue-2: #5DA8FF;
+    --app-blue-soft: #EAF2FF;
+    --app-shadow: 0 24px 48px rgba(34, 76, 150, 0.10);
+    --app-shadow-soft: 0 14px 30px rgba(34, 76, 150, 0.07);
+    --app-radius-xl: 28px;
+    --app-radius-lg: 20px;
+    --app-radius-md: 16px;
+    --app-radius-sm: 12px;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top left, rgba(93,168,255,0.14), transparent 24%),
+      radial-gradient(circle at top right, rgba(37,99,235,0.08), transparent 24%),
+      linear-gradient(180deg, var(--app-bg) 0%, var(--app-bg-2) 100%);
+  }
+
+  .app-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .app-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 24px 18px 20px;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(22px);
+    border-right: 1px solid rgba(216,229,246,0.95);
+    box-shadow: inset -1px 0 0 rgba(255,255,255,0.75);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .brand-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 14px 16px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(234,242,255,0.95), rgba(255,255,255,0.92));
+    border: 1px solid rgba(216,229,246,0.98);
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--app-blue) 0%, var(--app-blue-2) 100%);
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    box-shadow: 0 12px 24px rgba(37,99,235,0.22);
+    flex-shrink: 0;
+  }
+
+  .brand-text strong {
+    display: block;
+    color: var(--app-ink);
+    font-size: 1rem;
+  }
+
+  .brand-text span {
+    display: block;
+    color: var(--app-muted);
+    font-size: 0.82rem;
+    margin-top: 2px;
+  }
+
+  .sidebar-group {
+    display: grid;
+    gap: 8px;
+  }
+
+  .sidebar-group-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6F86A6;
+    padding: 0 10px;
+  }
+
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--app-ink);
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    border: 1px solid transparent;
+  }
+
+  .sidebar-link:hover {
+    transform: translateY(-1px);
+    background: rgba(234,242,255,0.85);
+    border-color: rgba(196,215,241,0.9);
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .sidebar-link.current {
+    background: linear-gradient(180deg, rgba(234,242,255,0.96), rgba(255,255,255,0.98));
+    border-color: rgba(196,215,241,0.98);
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .nav-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba(37,99,235,0.10);
+    color: var(--app-blue);
+    font-size: 0.86rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .sidebar-link.current .nav-icon {
+    background: linear-gradient(135deg, var(--app-blue) 0%, var(--app-blue-2) 100%);
+    color: #fff;
+  }
+
+  .nav-copy strong {
+    display: block;
+    color: var(--app-ink);
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+
+  .nav-copy span {
+    display: block;
+    color: var(--app-muted);
+    font-size: 0.78rem;
+    margin-top: 2px;
+  }
+
+  .sidebar-sub-link {
+    display: block;
+    padding: 9px 12px 9px 16px;
+    border-radius: 14px;
+    color: var(--app-muted);
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    font-size: 0.9rem;
+  }
+
+  .sidebar-sub-link:hover {
+    color: var(--app-ink);
+    background: rgba(255,255,255,0.88);
+    border-color: rgba(216,229,246,0.96);
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 14px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(244,248,255,0.98));
+    border: 1px solid rgba(216,229,246,0.98);
+    color: var(--app-muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .app-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    background: rgba(247,250,255,0.86);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(216,229,246,0.95);
+  }
+
+  .topbar-left,
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .breadcrumbs {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--app-muted);
+    font-size: 0.9rem;
+    min-width: 0;
+  }
+
+  .breadcrumbs strong {
+    color: var(--app-ink);
+    font-weight: 700;
+  }
+
+  .crumb-sep {
+    color: #9AB0C9;
+  }
+
+  .chrome-btn,
+  .home-link,
+  .back-link,
+  .workspace-switcher,
+  .endcap-link,
+  .endcap-button {
+    font: inherit;
+  }
+
+  .chrome-btn,
+  .endcap-link,
+  .endcap-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(196,215,241,0.98);
+    background: rgba(255,255,255,0.95);
+    color: var(--app-ink);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    box-shadow: 0 10px 18px rgba(37,99,235,0.05);
+  }
+
+  .chrome-btn:hover,
+  .endcap-link:hover,
+  .endcap-button:hover {
+    transform: translateY(-1px);
+    background: rgba(234,242,255,0.92);
+    border-color: rgba(37,99,235,0.22);
+    box-shadow: 0 14px 24px rgba(37,99,235,0.10);
+  }
+
+  .home-link,
+  .endcap-link.primary {
+    background: linear-gradient(135deg, var(--app-blue) 0%, var(--app-blue-2) 100%);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 16px 26px rgba(37,99,235,0.20);
+  }
+
+  .page-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 12px;
+    border-radius: 999px;
+    background: rgba(234,242,255,0.9);
+    border: 1px solid rgba(196,215,241,0.95);
+    color: var(--app-blue);
+    font-weight: 700;
+    font-size: 0.86rem;
+  }
+
+  .workspace-switcher-wrap {
+    position: relative;
+  }
+
+  .workspace-switcher {
+    min-width: 220px;
+    padding: 10px 40px 10px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(196,215,241,0.98);
+    background: rgba(255,255,255,0.95);
+    color: var(--app-ink);
+    box-shadow: 0 10px 18px rgba(37,99,235,0.05);
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .workspace-switcher-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--app-muted);
+    pointer-events: none;
+    font-size: 0.85rem;
+  }
+
+  .workspace-scroll {
+    flex: 1;
+    padding: 26px 24px 72px;
+  }
+
+  .workspace-scroll > .shell,
+  .workspace-scroll > .page {
+    max-width: 1460px;
+    margin: 0 auto;
+  }
+
+  .workspace-scroll > .shell {
+    padding: 0 10px 0;
+  }
+
+  .workspace-scroll > .page {
+    padding: 0 10px 0;
+  }
+
+  .hero {
+    border-radius: 30px;
+    box-shadow: var(--app-shadow);
+  }
+
+  .nav {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .tab-btn {
+    background: rgba(255,255,255,0.95) !important;
+    border: 1px solid rgba(216,229,246,0.98) !important;
+    border-radius: 20px !important;
+    padding: 18px !important;
+    box-shadow: var(--app-shadow-soft);
+    min-height: 100%;
+    text-align: left;
+  }
+
+  .tab-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--app-shadow);
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(180deg, rgba(234,242,255,0.98), rgba(255,255,255,0.99)) !important;
+    border-color: rgba(37,99,235,0.22) !important;
+  }
+
+  .tab-btn .label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--app-ink);
+    margin-bottom: 6px;
+  }
+
+  .tab-btn .desc {
+    display: block;
+    color: var(--app-muted);
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .section,
+  .card,
+  .panel,
+  .mini-card {
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .endcap-nav {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: flex-end;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 1200px) {
+    .app-shell {
+      grid-template-columns: 1fr;
+    }
+
+    .app-sidebar {
+      position: static;
+      height: auto;
+      border-right: 0;
+      border-bottom: 1px solid rgba(216,229,246,0.95);
+      padding-bottom: 18px;
+    }
+
+    .sidebar-group.workspace-links {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      display: grid;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .topbar {
+      padding: 16px 16px;
+    }
+
+    .workspace-scroll {
+      padding: 18px 14px 56px;
+    }
+
+    .workspace-scroll > .shell,
+    .workspace-scroll > .page {
+      padding: 0;
+    }
+
+    .workspace-switcher {
+      min-width: 100%;
+    }
+  }
+</style>
+<style>
+.hero > .pill-row { display: none !important; }
+</style></head>
+<body><div class="app-shell">
+<aside class="app-sidebar">
+<div class="brand-block">
+<div class="brand-mark">HR</div>
+<div class="brand-text"><strong>Centum HR</strong><span>Planning, Renewals &amp; Analytics</span></div>
+</div>
+<div class="sidebar-group workspace-links">
+<div class="sidebar-group-title">Workspaces</div>
+<a class="sidebar-link" href="index.html">
+<span class="nav-icon">⌂</span>
+<span class="nav-copy"><strong>Dashboard</strong><span>Start here</span></span>
+</a><a class="sidebar-link" href="resume_review_workspace.html">
+<span class="nav-icon">RR</span>
+<span class="nav-copy"><strong>Resume Review</strong><span>Screen resumes</span></span>
+</a><a class="sidebar-link" href="hiring_onboarding_tools.html">
+<span class="nav-icon">HO</span>
+<span class="nav-copy"><strong>Hiring &amp; Onboarding</strong><span>Recruit and onboard</span></span>
+</a><a class="sidebar-link" href="case_communication_performance_tools.html">
+<span class="nav-icon">CP</span>
+<span class="nav-copy"><strong>Cases &amp; Performance</strong><span>Notes and reviews</span></span>
+</a><a class="sidebar-link" href="retention_policy_leave_tools.html">
+<span class="nav-icon">RP</span>
+<span class="nav-copy"><strong>Retention, Policy &amp; Leave</strong><span>Retention and policy</span></span>
+</a><a class="sidebar-link" href="offers_staffing_transition_tools.html">
+<span class="nav-icon">OS</span>
+<span class="nav-copy"><strong>Offers, Staffing &amp; Transition</strong><span>Offers and staffing</span></span>
+</a><a aria-current="page" class="sidebar-link current" href="planning_renewal_analytics_tools.html">
+<span class="nav-icon">PA</span>
+<span class="nav-copy"><strong>Planning, Renewals &amp; Analytics</strong><span>Planning and pipeline</span></span>
+</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">On this page</div>
+<a class="sidebar-sub-link" href="#section-renewal">Renewals</a>
+<a class="sidebar-sub-link" href="#section-inbox">Inbox triage</a>
+<a class="sidebar-sub-link" href="#section-workforce">Workforce planning</a>
+<a class="sidebar-sub-link" href="#section-pipeline">Pipeline analytics</a>
+</div>
+<div class="sidebar-footer">Use Home to return to the main dashboard at any time, or Back to return to the page you opened previously.</div>
+</aside>
+<div class="app-main">
+<header class="topbar">
+<div class="topbar-left">
+<button class="chrome-btn back-link" onclick="centumGoBack()" type="button">← Back</button>
+<a class="chrome-btn home-link" href="index.html">Home</a>
+<div class="breadcrumbs"><span>Dashboard</span><span class="crumb-sep">/</span><strong>Planning, Renewals &amp; Analytics</strong></div>
+</div>
+<div class="topbar-right">
+<div class="page-chip">4 tools</div>
+<label class="workspace-switcher-wrap"><span class="sr-only">Jump to workspace</span><select class="workspace-switcher" onchange="if(this.value) window.location.href=this.value;"><option value="">Jump to workspace</option>
+<option value="index.html">Dashboard</option>
+<option value="resume_review_workspace.html">Resume Review</option>
+<option value="hiring_onboarding_tools.html">Hiring &amp; Onboarding</option>
+<option value="case_communication_performance_tools.html">Cases &amp; Performance</option>
+<option value="retention_policy_leave_tools.html">Retention, Policy &amp; Leave</option>
+<option value="offers_staffing_transition_tools.html">Offers, Staffing &amp; Transition</option>
+<option selected="selected" value="planning_renewal_analytics_tools.html">Planning, Renewals &amp; Analytics</option></select></label>
+</div>
+</header>
+<main class="workspace-scroll"><div class="shell">
+<section class="hero">
+<div class="eyebrow user-hidden">Standalone local-first suite</div>
+<h1>Planning, Renewals &amp; Analytics</h1>
+<p class="subhead">Handle renewals, inbox routing, headcount planning, and pipeline review.</p>
+<div class="pill-row user-hidden">
+<div class="pill"><span class="dot"></span>No direct AI connection inside the file</div>
+<div class="pill"><span class="dot"></span>Each module still generates a copy-ready Gemini prompt</div>
+<div class="pill"><span class="dot"></span>Human review stays required for sensitive HR decisions</div>
+</div>
+<div class="hero-grid">
+<div class="panel">
+<h3>Start here</h3>
+<p>1. Choose a tool from the tabs.</p><p>2. Fill in the fields or load sample data.</p><p>3. Copy the note, checklist, plan, or prompt you need.</p><div class="hero-actions">
+<button class="button primary" data-jump="renewal">Start with renewal planner</button>
+<button class="button secondary" data-jump="workforce">Go to workforce planner</button>
+<button class="button secondary" id="downloadData">Export saved JSON</button>
+<button class="button soft" id="importData">Import JSON</button>
+<button class="button ghost" id="clearAll">Clear all saved data</button>
+<input accept="application/json" class="hidden-copy" id="importFile" type="file"/>
+</div>
+</div>
+<div class="panel">
+<h3>Tools on this page</h3>
+<p class="helper">A live snapshot of what has been entered so far, so this suite feels like one HR workspace rather than four separate forms.</p>
+<div class="status-strip">
+<div class="status-item">
+<div class="status-label">Storage</div>
+<div class="status-value" id="summaryStorage">Saved in this browser</div>
+</div>
+<div class="status-item">
+<div class="status-label">Last saved</div>
+<div class="status-value" id="summaryLastSaved">Not yet</div>
+</div>
+<div class="status-item">
+<div class="status-label">Active module</div>
+<div class="status-value" id="summaryActiveModule">Renewal &amp; Non-Renewal</div>
+</div>
+</div>
+<div class="workspace-grid">
+<div class="workspace-card">
+<div class="kicker">Tracked rows</div>
+<div class="value" id="sumTotalRows">0</div>
+<div class="sub" id="sumTotalRowsSub">Across contract cases, inbox items, planning lines, and pipeline rows.</div>
+</div>
+<div class="workspace-card">
+<div class="kicker">Items needing review</div>
+<div class="value" id="sumPendingApprovals">0</div>
+<div class="sub" id="sumPendingApprovalsSub">Decisions, routing items, staffing gaps, or recruiting rows still waiting on movement.</div>
+</div>
+<div class="workspace-card">
+<div class="kicker">High-risk / urgent</div>
+<div class="value" id="sumRiskItems">0</div>
+<div class="sub" id="sumRiskItemsSub">High-risk cases, urgent inbox items, critical staffing pressure, and stalled recruiting.</div>
+</div>
+<div class="workspace-card">
+<div class="kicker">Open action items</div>
+<div class="value" id="sumTransitionTasks">0</div>
+<div class="sub" id="sumTransitionTasksSub">Rows that still have open next steps or active follow-through.</div>
+</div>
+</div>
+<div class="divider"></div>
+<h3>What's inside</h3>
+<div class="mini-grid">
+<div class="mini-card"><strong>Contract Renewal &amp; Non-Renewal Planner</strong>Case tracker, approval view, communication prep, and leadership brief.</div>
+<div class="mini-card"><strong>HR Inbox Triage &amp; Routing Studio</strong>Queue summary, owner routing, SLA tracking, and response pack.</div>
+<div class="mini-card"><strong>Workforce Planning &amp; Headcount Scenario Builder</strong>Gap view, scenario brief, staffing action memo, and leadership prompts.</div>
+<div class="mini-card"><strong>Recruiting Pipeline Analytics &amp; Bottleneck Review</strong>Stage summary, bottleneck brief, weekly recruiting memo, and next-step focus.</div>
+</div>
+<div class="notice user-hidden">This file is designed so schools without AI can still get real value immediately. Schools on a premium/API version can later plug the same modules into model-backed endpoints without changing the HR workflow.</div>
+</div>
+</div>
+</section>
+<nav aria-label="Planning, Renewals &amp; Analytics tools" class="nav">
+<button class="tab-btn active" data-tab="renewal"><span class="label">Renewal &amp; Non-Renewal</span><span class="desc">Case tracker, approvals, communication prep</span><span class="tab-meta" id="navRenewalMeta">No contract cases yet</span></button>
+<button class="tab-btn" data-tab="inbox"><span class="label">Inbox Triage &amp; Routing</span><span class="desc">Queue view, routing, SLA tracking</span><span class="tab-meta" id="navInboxMeta">No inbox items yet</span></button>
+<button class="tab-btn" data-tab="workforce"><span class="label">Workforce Planning</span><span class="desc">Headcount gaps, scenarios, action plan</span><span class="tab-meta" id="navWorkforceMeta">No planning rows yet</span></button>
+<button class="tab-btn" data-tab="pipeline"><span class="label">Pipeline Analytics</span><span class="desc">Stage counts, bottlenecks, action memo</span><span class="tab-meta" id="navPipelineMeta">No pipeline rows yet</span></button>
+</nav>
+<section class="section active" id="section-renewal">
+<div class="section-head">
+<div>
+<h2>Contract Renewal &amp; Non-Renewal Planner</h2>
+<p>Track contract cases, approvals, timelines, and communication prep so school HR can review renewal and non-renewal decisions more consistently before anything is finalized.</p>
+</div>
+<div class="badge">Decision workflow</div>
+</div>
+<div class="stats user-hidden">
+<div class="stat"><div class="num">3</div><div class="label">Local outputs</div><div class="desc">Overview, leadership brief, and communication pack plus Gemini prompt.</div></div>
+<div class="stat"><div class="num">Human-owned</div><div class="label">Decision style</div><div class="desc">The tool structures evidence and timelines but does not make the final renewal decision.</div></div>
+<div class="stat"><div class="num">Policy-aware</div><div class="label">Guardrail</div><div class="desc">Use with your own contracts, evaluation records, and local policy before any notice is issued.</div></div>
+<div class="stat"><div class="num">API-ready</div><div class="label">Premium path</div><div class="desc">Later endpoint can review case files and draft evidence-first summaries for HR.</div></div>
+</div>
+<div class="module-summary" id="renewalModuleSummary"></div>
+<div class="grid-two">
+<div class="stack">
+<section class="card">
+<h3>Setup</h3>
+<p class="helper">Use this to organize annual renewal or non-continuation review cycles. Keep the signed contract, school policy, and leadership approval as the final authority.</p>
+<div class="notice warn">Guardrail: this module should help HR prepare a fair, evidence-based review path, but it should not independently decide renewal, non-renewal, or any legally sensitive employment action.</div>
+<div class="field-grid three" style="margin-top:14px;"><div class="field"><label for="renewal_orgName">School / organization</label><input data-bind="renewal.orgName" id="renewal_orgName" placeholder="" type="text"/></div><div class="field"><label for="renewal_region">Campus / region</label><input data-bind="renewal.region" id="renewal_region" placeholder="" type="text"/></div><div class="field"><label for="renewal_schoolYear">School year / cycle</label><input data-bind="renewal.schoolYear" id="renewal_schoolYear" placeholder="2026–27" type="text"/></div></div>
+<div class="field-grid three"><div class="field"><label for="renewal_hrOwner">HR owner</label><input data-bind="renewal.hrOwner" id="renewal_hrOwner" placeholder="" type="text"/></div><div class="field"><label for="renewal_approver">Final approver</label><input data-bind="renewal.approver" id="renewal_approver" placeholder="" type="text"/></div><div class="field"><label for="renewal_reviewWindow">Review window</label><input data-bind="renewal.reviewWindow" id="renewal_reviewWindow" placeholder="March 10–April 5" type="text"/></div></div>
+<div class="field-grid"><div class="field"><label for="renewal_policyNote">Policy / documentation note</label><textarea data-bind="renewal.policyNote" id="renewal_policyNote" placeholder="Required evidence, notice steps, board approvals, local process reminders."></textarea></div><div class="field"><label for="renewal_commTone">Communication guidance</label><textarea data-bind="renewal.commTone" id="renewal_commTone" placeholder="Clear, respectful, no surprises, align with manager conversation first."></textarea></div></div>
+<div class="field-grid"><div class="field"><label for="renewal_riskNote">Risk / escalation note</label><textarea class="small" data-bind="renewal.riskNote" id="renewal_riskNote" placeholder="Union/contract concerns, performance-documentation gaps, leadership visibility, timeline pressure."></textarea></div><div class="field"><label for="renewal_equityNote">Consistency / equity note</label><textarea class="small" data-bind="renewal.equityNote" id="renewal_equityNote" placeholder="Comp changes, role changes, campus consistency, comparable cases."></textarea></div></div>
+</section>
+<section class="card">
+<h3>Contract cases</h3>
+<p class="helper">Add one row per employee so approvals, case status, and next steps are easy to review in one place.</p>
+<div class="row-list" id="renewalRows"></div>
+<div class="card-actions">
+<button class="secondary" id="renewalAddRow">Add case row</button>
+<button class="soft-btn" id="renewalSample">Load sample data</button>
+<button class="ghost" id="renewalReset">Reset section</button>
+</div>
+</section>
+</div>
+<div class="stack">
+<section class="card is-output">
+<h3>Renewal overview</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="renewal_overview_output">Copy overview</button></div>
+<textarea class="hidden-copy" id="renewal_overview_output" readonly=""></textarea>
+<div class="output-box" id="renewal_overview_pretty"></div>
+</section>
+<section class="card is-output">
+<h3>Leadership review brief</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="renewal_brief_output">Copy review brief</button></div>
+<textarea class="hidden-copy" id="renewal_brief_output" readonly=""></textarea>
+<div class="output-box" id="renewal_brief_pretty"></div>
+</section>
+<section class="card is-output">
+<h3>Communication pack</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="renewal_comm_output">Copy communication pack</button></div>
+<textarea class="hidden-copy" id="renewal_comm_output" readonly=""></textarea>
+<div class="output-box" id="renewal_comm_pretty"></div>
+</section>
+<section class="card is-output is-prompt">
+<h3>Prompt for Gemini</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="renewal_prompt_output">Copy prompt</button></div>
+<textarea class="hidden-copy" id="renewal_prompt_output" readonly=""></textarea>
+<div class="output-box" id="renewal_prompt_pretty"></div>
+</section>
+<section class="card user-hidden">
+<h3>Premium/API feature path</h3>
+<div class="premium-list user-hidden" id="renewalPremiumList"></div>
+</section>
+</div>
+</div>
+</section>
+<section class="section" id="section-inbox">
+<div class="section-head">
+<div>
+<h2>HR Inbox Triage &amp; Routing Studio</h2>
+<p>Turn a shared HR inbox or case list into a cleaner triage board with categories, routing, due dates, and response planning so fewer requests get stuck.</p>
+</div>
+<div class="badge">Service workflow</div>
+</div>
+<div class="stats user-hidden">
+<div class="stat"><div class="num">3</div><div class="label">Local outputs</div><div class="desc">Triage summary, routing action list, and response pack plus Gemini prompt.</div></div>
+<div class="stat"><div class="num">Queue-first</div><div class="label">Workflow style</div><div class="desc">Standardizes category, urgency, and owner so shared inbox work is easier to manage.</div></div>
+<div class="stat"><div class="num">Assistive</div><div class="label">Guardrail</div><div class="desc">The tool helps prioritize and draft responses but should not interpret policy without review.</div></div>
+<div class="stat"><div class="num">API-ready</div><div class="label">Premium path</div><div class="desc">Later endpoint can classify emails, surface risks, and draft replies or follow-up questions.</div></div>
+</div>
+<div class="module-summary" id="inboxModuleSummary"></div>
+<div class="grid-two">
+<div class="stack">
+<section class="card">
+<h3>Setup</h3>
+<p class="helper user-hidden">Use this when HR requests arrive through a shared inbox, form queue, or manually copied email list. The goal is clean triage and better follow-through.</p>
+<div class="notice warn">Guardrail: this tool can help classify and route requests, but any policy interpretation, employee-relations judgment, or final response should remain human-reviewed.</div>
+<div class="field-grid three" style="margin-top:14px;"><div class="field"><label for="inbox_orgName">School / organization</label><input data-bind="inbox.orgName" id="inbox_orgName" placeholder="" type="text"/></div><div class="field"><label for="inbox_sharedInbox">Inbox / queue name</label><input data-bind="inbox.sharedInbox" id="inbox_sharedInbox" placeholder="hr@school.org" type="text"/></div><div class="field"><label for="inbox_inboxOwner">Inbox owner</label><input data-bind="inbox.inboxOwner" id="inbox_inboxOwner" placeholder="" type="text"/></div></div>
+<div class="field-grid three"><div class="field"><label for="inbox_serviceLevel">Target SLA</label><input data-bind="inbox.serviceLevel" id="inbox_serviceLevel" placeholder="Urgent same day • Standard 2 business days" type="text"/></div><div class="field"><label for="inbox_escalationRules">Escalation rules</label><input data-bind="inbox.escalationRules" id="inbox_escalationRules" placeholder="Employee relations, pay errors, safety, legal, leadership requests" type="text"/></div><div class="field"><label for="inbox_categoryGuide">Category guide</label><input data-bind="inbox.categoryGuide" id="inbox_categoryGuide" placeholder="Benefits, payroll, leave, recruiting, onboarding, employee relations…" type="text"/></div></div>
+<div class="field-grid"><div class="field"><label for="inbox_replyTone">Reply tone / service guidance</label><textarea data-bind="inbox.replyTone" id="inbox_replyTone" placeholder="Warm, concise, confirm receipt, be clear on next steps and timing."></textarea></div><div class="field"><label for="inbox_operatingNote">Operating note</label><textarea data-bind="inbox.operatingNote" id="inbox_operatingNote" placeholder="Who handles what, when to use templates, when to escalate to leadership or counsel."></textarea></div></div>
+</section>
+<section class="card">
+<h3>Inbox items</h3>
+<p class="helper">Add one row per message, request, or case so the queue can be routed, answered, or escalated with fewer misses.</p>
+<div class="row-list" id="inboxRows"></div>
+<div class="card-actions">
+<button class="secondary" id="inboxAddRow">Add inbox row</button>
+<button class="soft-btn" id="inboxSample">Load sample data</button>
+<button class="ghost" id="inboxReset">Reset section</button>
+</div>
+</section>
+</div>
+<div class="stack">
+<section class="card is-output">
+<h3>Triage summary</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="inbox_summary_output">Copy triage summary</button></div>
+<textarea class="hidden-copy" id="inbox_summary_output" readonly=""></textarea>
+<div class="output-box" id="inbox_summary_pretty"></div>
+</section>
+<section class="card is-output">
+<h3>Routing &amp; SLA action list</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="inbox_actions_output">Copy action list</button></div>
+<textarea class="hidden-copy" id="inbox_actions_output" readonly=""></textarea>
+<div class="output-box" id="inbox_actions_pretty"></div>
+</section>
+<section class="card is-output">
+<h3>Response / leadership pack</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="inbox_responses_output">Copy response pack</button></div>
+<textarea class="hidden-copy" id="inbox_responses_output" readonly=""></textarea>
+<div class="output-box" id="inbox_responses_pretty"></div>
+</section>
+<section class="card is-output is-prompt">
+<h3>Prompt for Gemini</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="inbox_prompt_output">Copy prompt</button></div>
+<textarea class="hidden-copy" id="inbox_prompt_output" readonly=""></textarea>
+<div class="output-box" id="inbox_prompt_pretty"></div>
+</section>
+<section class="card user-hidden">
+<h3>Premium/API feature path</h3>
+<div class="premium-list user-hidden" id="inboxPremiumList"></div>
+</section>
+</div>
+</div>
+</section>
+<section class="section" id="section-workforce">
+<div class="section-head">
+<div>
+<h2>Workforce Planning &amp; Headcount Scenario Builder</h2>
+<p>Map staffing needs against current headcount, vacancies, budget, and hiring difficulty so school leaders can review clear scenarios instead of piecemeal notes.</p>
+</div>
+<div class="badge">Planning workflow</div>
+</div>
+<div class="stats user-hidden">
+<div class="stat"><div class="num">3</div><div class="label">Local outputs</div><div class="desc">Headcount snapshot, scenario brief, and action memo plus Gemini prompt.</div></div>
+<div class="stat"><div class="num">Scenario-based</div><div class="label">Planning style</div><div class="desc">Supports budget, enrollment, and hiring-difficulty discussion in one place.</div></div>
+<div class="stat"><div class="num">Leader-ready</div><div class="label">Review lens</div><div class="desc">Makes staffing tradeoffs and risk more visible before leaders decide.</div></div>
+<div class="stat"><div class="num">API-ready</div><div class="label">Premium path</div><div class="desc">Later endpoint can analyze staffing files and produce scenario comparisons.</div></div>
+</div>
+<div class="module-summary" id="workforceModuleSummary"></div>
+<div class="grid-two">
+<div class="stack">
+<section class="card">
+<h3>Setup</h3>
+<p class="helper">Use this for annual planning, mid-year staffing review, or campus-by-campus headcount discussion. It works especially well when HR is translating multiple spreadsheets into one leadership brief.</p>
+<div class="notice warn">Guardrail: this module should support planning and tradeoff review, but final staffing and budget decisions should remain with school leadership and finance.</div>
+<div class="field-grid three" style="margin-top:14px;"><div class="field"><label for="workforce_orgName">School / organization</label><input data-bind="workforce.orgName" id="workforce_orgName" placeholder="" type="text"/></div><div class="field"><label for="workforce_planningWindow">Planning window</label><input data-bind="workforce.planningWindow" id="workforce_planningWindow" placeholder="Spring staffing review" type="text"/></div><div class="field"><label for="workforce_scenarioName">Scenario name</label><input data-bind="workforce.scenarioName" id="workforce_scenarioName" placeholder="Base plan / stretch hiring / enrollment pressure" type="text"/></div></div>
+<div class="field-grid"><div class="field"><label for="workforce_budgetContext">Budget context</label><textarea data-bind="workforce.budgetContext" id="workforce_budgetContext" placeholder="Freeze level, approved spend, role caps, grant uncertainty, etc."></textarea></div><div class="field"><label for="workforce_enrollmentContext">Enrollment / service context</label><textarea data-bind="workforce.enrollmentContext" id="workforce_enrollmentContext" placeholder="Projected enrollment, service delivery changes, student support pressure, program expansions."></textarea></div></div>
+<div class="field-grid"><div class="field"><label for="workforce_assumptions">Planning assumptions</label><textarea class="small" data-bind="workforce.assumptions" id="workforce_assumptions" placeholder="Attrition assumptions, fill-rate assumptions, start-date assumptions, internal mobility assumptions."></textarea></div><div class="field"><label for="workforce_priorities">Priority roles / constraints</label><textarea class="small" data-bind="workforce.priorities" id="workforce_priorities" placeholder="Special education, intervention, bilingual, operations, counselor, nurse, etc."></textarea></div></div>
+</section>
+<section class="card">
+<h3>Planning lines</h3>
+<p class="helper">Add one row per team, role cluster, or campus plan line to compare current headcount, need, budget, and difficulty side by side.</p>
+<div class="row-list" id="workforceRows"></div>
+<div class="card-actions">
+<button class="secondary" id="workforceAddRow">Add planning row</button>
+<button class="soft-btn" id="workforceSample">Load sample data</button>
+<button class="ghost" id="workforceReset">Reset section</button>
+</div>
+</section>
+</div>
+<div class="stack">
+<section class="card is-output">
+<h3>Headcount snapshot</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="workforce_snapshot_output">Copy snapshot</button></div>
+<textarea class="hidden-copy" id="workforce_snapshot_output" readonly=""></textarea>
+<div class="output-box" id="workforce_snapshot_pretty"></div>
+</section>
+<section class="card is-output">
+<h3>Scenario brief</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="workforce_brief_output">Copy scenario brief</button></div>
+<textarea class="hidden-copy" id="workforce_brief_output" readonly=""></textarea>
+<div class="output-box" id="workforce_brief_pretty"></div>
+</section>
+<section class="card is-output">
+<h3>Leadership action memo</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="workforce_memo_output">Copy action memo</button></div>
+<textarea class="hidden-copy" id="workforce_memo_output" readonly=""></textarea>
+<div class="output-box" id="workforce_memo_pretty"></div>
+</section>
+<section class="card is-output is-prompt">
+<h3>Prompt for Gemini</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="workforce_prompt_output">Copy prompt</button></div>
+<textarea class="hidden-copy" id="workforce_prompt_output" readonly=""></textarea>
+<div class="output-box" id="workforce_prompt_pretty"></div>
+</section>
+<section class="card user-hidden">
+<h3>Premium/API feature path</h3>
+<div class="premium-list user-hidden" id="workforcePremiumList"></div>
+</section>
+</div>
+</div>
+</section>
+<section class="section" id="section-pipeline">
+<div class="section-head">
+<div>
+<h2>Recruiting Pipeline Analytics &amp; Bottleneck Review</h2>
+<p>Bring recruiting-stage counts, time-in-stage, sourcing notes, and owner actions into one view so HR can spot where hiring is slowing down and what to fix next.</p>
+</div>
+<div class="badge">Analytics workflow</div>
+</div>
+<div class="stats user-hidden">
+<div class="stat"><div class="num">3</div><div class="label">Local outputs</div><div class="desc">Pipeline summary, bottleneck brief, and recruiting action memo plus Gemini prompt.</div></div>
+<div class="stat"><div class="num">ATS-light</div><div class="label">Data style</div><div class="desc">Useful even if the school only has a spreadsheet export or manual stage counts.</div></div>
+<div class="stat"><div class="num">Action-led</div><div class="label">Review lens</div><div class="desc">Highlights stalled roles, owner gaps, and decision bottlenecks rather than just reporting volume.</div></div>
+<div class="stat"><div class="num">API-ready</div><div class="label">Premium path</div><div class="desc">Later endpoint can summarize ATS exports, interview notes, and stage movement.</div></div>
+</div>
+<div class="module-summary" id="pipelineModuleSummary"></div>
+<div class="grid-two">
+<div class="stack">
+<section class="card">
+<h3>Setup</h3>
+<p class="helper">Use this for weekly recruiting stand-ups, principal updates, or end-of-cycle review when the team needs a more useful version of the ATS report.</p>
+<div class="notice warn">Guardrail: this module should surface bottlenecks and organize next steps, but candidate selection and hiring decisions should remain human-owned.</div>
+<div class="field-grid three" style="margin-top:14px;"><div class="field"><label for="pipeline_orgName">School / organization</label><input data-bind="pipeline.orgName" id="pipeline_orgName" placeholder="" type="text"/></div><div class="field"><label for="pipeline_hiringWindow">Hiring window</label><input data-bind="pipeline.hiringWindow" id="pipeline_hiringWindow" placeholder="Spring 2026 hiring season" type="text"/></div><div class="field"><label for="pipeline_priorityRoles">Priority roles</label><input data-bind="pipeline.priorityRoles" id="pipeline_priorityRoles" placeholder="SPED, Math, Counselor, Operations" type="text"/></div></div>
+<div class="field-grid three"><div class="field"><label for="pipeline_targetTime">Target time-to-fill</label><input data-bind="pipeline.targetTime" id="pipeline_targetTime" placeholder="30 days from approved posting to accepted offer" type="text"/></div><div class="field"><label for="pipeline_decisionCadence">Decision cadence</label><input data-bind="pipeline.decisionCadence" id="pipeline_decisionCadence" placeholder="Interview debrief within 48 hours" type="text"/></div><div class="field"><label for="pipeline_sourcingNotes">Sourcing notes</label><input data-bind="pipeline.sourcingNotes" id="pipeline_sourcingNotes" placeholder="Job boards, referrals, outreach, fairs, campus talent pools" type="text"/></div></div>
+<div class="field-grid"><div class="field"><label for="pipeline_constraints">Current constraints</label><textarea data-bind="pipeline.constraints" id="pipeline_constraints" placeholder="Approvals, interviewer availability, pay competitiveness, references, relocation, certification."></textarea></div><div class="field"><label for="pipeline_goalNote">Leadership questions / goals</label><textarea data-bind="pipeline.goalNote" id="pipeline_goalNote" placeholder="Which roles need escalation? Which stages are slowing down? Which sources are working?"></textarea></div></div>
+</section>
+<section class="card">
+<h3>Pipeline stage rows</h3>
+<p class="helper">Add one row per role-stage combination or stage snapshot so HR can see where candidates are accumulating or slowing down.</p>
+<div class="row-list" id="pipelineRows"></div>
+<div class="card-actions">
+<button class="secondary" id="pipelineAddRow">Add pipeline row</button>
+<button class="soft-btn" id="pipelineSample">Load sample data</button>
+<button class="ghost" id="pipelineReset">Reset section</button>
+</div>
+</section>
+</div>
+<div class="stack">
+<section class="card is-output">
+<h3>Pipeline summary</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="pipeline_summary_output">Copy pipeline summary</button></div>
+<textarea class="hidden-copy" id="pipeline_summary_output" readonly=""></textarea>
+<div class="output-box" id="pipeline_summary_pretty"></div>
+</section>
+<section class="card is-output">
+<h3>Bottleneck brief</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="pipeline_brief_output">Copy bottleneck brief</button></div>
+<textarea class="hidden-copy" id="pipeline_brief_output" readonly=""></textarea>
+<div class="output-box" id="pipeline_brief_pretty"></div>
+</section>
+<section class="card is-output">
+<h3>Recruiting action memo</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="pipeline_memo_output">Copy recruiting memo</button></div>
+<textarea class="hidden-copy" id="pipeline_memo_output" readonly=""></textarea>
+<div class="output-box" id="pipeline_memo_pretty"></div>
+</section>
+<section class="card is-output is-prompt">
+<h3>Prompt for Gemini</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="pipeline_prompt_output">Copy prompt</button></div>
+<textarea class="hidden-copy" id="pipeline_prompt_output" readonly=""></textarea>
+<div class="output-box" id="pipeline_prompt_pretty"></div>
+</section>
+<section class="card user-hidden">
+<h3>Premium/API feature path</h3>
+<div class="premium-list user-hidden" id="pipelinePremiumList"></div>
+</section>
+</div>
+</div>
+</section>
+<div class="footer-note">Tip: press Ctrl/Cmd + S to export JSON.</div>
+<div class="endcap-nav">
+<button class="endcap-button" onclick="centumGoBack()" type="button">← Back</button>
+<a class="endcap-link primary" href="index.html">Home</a>
+<a class="endcap-link" href="resume_review_workspace.html">Open Resume Review</a>
+</div>
+</div><div aria-atomic="true" aria-live="polite" class="toast-stack" id="toastStack"></div></main>
+<script>
+  (function() {
+    window.centumGoBack = function() {
+      try {
+        if (window.history.length > 1) {
+          window.history.back();
+          return;
+        }
+      } catch (error) {}
+      window.location.href = 'index.html';
+    };
+    try {
+      localStorage.setItem('centumLastWorkspace', 'planning_renewal_analytics_tools.html');
+    } catch (error) {}
+  })();
+</script>
+<script>
+
+const STORAGE_KEY = 'centum-hr-batch5-suite-v1';
+const CONFIG = {"modules": [{"key": "renewal", "title": "Contract Renewal & Non-Renewal Planner", "shortTitle": "Renewal & Non-Renewal", "navEmpty": "No contract cases yet", "rowsKey": "records", "rowFields": [{"key": "employee", "label": "Employee", "type": "text"}, {"key": "role", "label": "Role", "type": "text"}, {"key": "campus", "label": "Campus", "type": "text"}, {"key": "endDate", "label": "Contract end date", "type": "date"}, {"key": "recommendation", "label": "Recommendation", "type": "select", "options": ["Renew", "Renew with changes", "Non-renew", "Pending"]}, {"key": "approval", "label": "Approval status", "type": "select", "options": ["Needs review", "Pending approval", "Approved", "On hold"]}, {"key": "evidence", "label": "Evidence / case note", "type": "text"}, {"key": "compNote", "label": "Comp / role note", "type": "text"}, {"key": "risk", "label": "Risk level", "type": "select", "options": ["Low", "Medium", "High", "Critical"]}, {"key": "owner", "label": "Manager / owner", "type": "text"}, {"key": "nextAction", "label": "Next action", "type": "text"}], "topFields": ["orgName", "region", "schoolYear", "hrOwner", "approver", "reviewWindow", "policyNote", "commTone", "riskNote", "equityNote"], "outputs": ["overview", "brief", "comm", "prompt"]}, {"key": "inbox", "title": "HR Inbox Triage & Routing Studio", "shortTitle": "Inbox Triage & Routing", "navEmpty": "No inbox items yet", "rowsKey": "items", "rowFields": [{"key": "received", "label": "Received", "type": "date"}, {"key": "sender", "label": "Sender", "type": "text"}, {"key": "subject", "label": "Subject / topic", "type": "text"}, {"key": "category", "label": "Category", "type": "select", "options": ["Benefits", "Payroll", "Leave", "Recruiting", "Onboarding", "Offboarding", "Compliance", "Employee relations", "General"]}, {"key": "urgency", "label": "Urgency", "type": "select", "options": ["Low", "Medium", "High", "Urgent"]}, {"key": "status", "label": "Status", "type": "select", "options": ["New", "In progress", "Waiting on others", "Escalated", "Closed"]}, {"key": "owner", "label": "Owner", "type": "text"}, {"key": "dueDate", "label": "Due date", "type": "date"}, {"key": "replyNeed", "label": "Reply need", "type": "select", "options": ["Quick reply", "Needs research", "Leader review", "Policy review"]}, {"key": "notes", "label": "Notes / next step", "type": "text"}], "topFields": ["orgName", "sharedInbox", "inboxOwner", "serviceLevel", "escalationRules", "categoryGuide", "replyTone", "operatingNote"], "outputs": ["summary", "actions", "responses", "prompt"]}, {"key": "workforce", "title": "Workforce Planning & Headcount Scenario Builder", "shortTitle": "Workforce Planning", "navEmpty": "No planning rows yet", "rowsKey": "lines", "rowFields": [{"key": "team", "label": "Team / role group", "type": "text"}, {"key": "campus", "label": "Campus", "type": "text"}, {"key": "current", "label": "Current headcount", "type": "number"}, {"key": "needed", "label": "Needed headcount", "type": "number"}, {"key": "budgeted", "label": "Budgeted headcount", "type": "number"}, {"key": "vacancies", "label": "Open vacancies", "type": "number"}, {"key": "difficulty", "label": "Hiring difficulty", "type": "select", "options": ["Low", "Medium", "High", "Critical"]}, {"key": "risk", "label": "Risk level", "type": "select", "options": ["Low", "Medium", "High", "Critical"]}, {"key": "action", "label": "Planned action", "type": "text"}, {"key": "note", "label": "Notes", "type": "text"}], "topFields": ["orgName", "planningWindow", "scenarioName", "budgetContext", "enrollmentContext", "assumptions", "priorities"], "outputs": ["snapshot", "brief", "memo", "prompt"]}, {"key": "pipeline", "title": "Recruiting Pipeline Analytics & Bottleneck Review", "shortTitle": "Pipeline Analytics", "navEmpty": "No pipeline rows yet", "rowsKey": "stages", "rowFields": [{"key": "role", "label": "Role", "type": "text"}, {"key": "campus", "label": "Campus", "type": "text"}, {"key": "stage", "label": "Stage", "type": "select", "options": ["Sourced", "Screened", "Interview", "Reference", "Offer", "Hired"]}, {"key": "count", "label": "Candidate count", "type": "number"}, {"key": "days", "label": "Avg. days in stage", "type": "number"}, {"key": "source", "label": "Source / channel", "type": "text"}, {"key": "status", "label": "Status", "type": "select", "options": ["On track", "Slipping", "Stalled"]}, {"key": "bottleneck", "label": "Bottleneck", "type": "text"}, {"key": "owner", "label": "Owner", "type": "text"}, {"key": "nextAction", "label": "Next action", "type": "text"}], "topFields": ["orgName", "hiringWindow", "priorityRoles", "targetTime", "decisionCadence", "sourcingNotes", "constraints", "goalNote"], "outputs": ["summary", "brief", "memo", "prompt"]}]};
+const PREMIUM = {"renewal": ["Review uploaded contracts, evaluation notes, manager feedback, and policy documents in one pass.", "Create an evidence-first case summary for each employee and separate facts, assumptions, and missing documentation.", "Flag policy-sensitive or timeline-sensitive cases for human review before any communication is drafted.", "Draft renewal-ready or clarification-needed communication options while keeping legal and final decision authority with HR.", "Suggested API shape: POST /renewals/review → returns case summaries, missing evidence, communication drafts, and escalation flags."], "inbox": ["Classify inbox items automatically by category, urgency, and likely owner using uploaded emails or copied threads.", "Draft acknowledgement replies and internal routing notes while clearly marking where policy review is still needed.", "Detect overdue or at-risk items and group them into a manager-facing queue summary.", "Create topic clusters so HR can spot recurring themes like leave confusion, onboarding delays, or payroll questions.", "Suggested API shape: POST /hr-inbox/triage → returns classification, suggested owner, draft reply, escalation risk, and due-date recommendation."], "workforce": ["Analyze uploaded staffing spreadsheets, enrollment projections, attrition assumptions, and budget notes in one workflow.", "Return scenario comparisons with role gaps, risk flags, and recommended discussion points for leaders.", "Separate hard constraints from assumptions so HR can explain the difference between budget-limited and market-limited gaps.", "Draft leader-ready staffing memos and meeting prep with options instead of one undifferentiated list of vacancies.", "Suggested API shape: POST /workforce/scenarios → returns gap analysis, scenario comparison, pressure points, and suggested action sequencing."], "pipeline": ["Read ATS exports, candidate trackers, interview notes, and scorecards to generate a clearer pipeline narrative.", "Highlight where decisions are slowing down, where sourcing volume is weak, and which roles need leader attention.", "Draft weekly recruiting updates for principals or executive leadership with stage-by-stage priorities.", "Suggest follow-up questions and missing-data checks rather than flattening the process into a simple yes/no report.", "Suggested API shape: POST /recruiting/pipeline-review → returns bottlenecks, stage summaries, risk flags, and leader-ready update drafts."]};
+const SAMPLES = {"renewal": {"orgName": "Centum Learning Network", "region": "North Campus + Shared Services", "schoolYear": "2026–27", "hrOwner": "A. Rivera", "approver": "Chief Schools Officer", "reviewWindow": "March 18–April 12", "policyNote": "Use evaluation summary, manager recommendation, contract terms, and board timeline before any notice is finalized.", "commTone": "Respectful, clear, no surprises. Manager conversation should happen before written follow-up.", "riskNote": "Escalate cases with weak documentation, role redesign, or timeline compression.", "equityNote": "Watch for role or pay adjustments that create inconsistency across similar campuses or positions.", "records": [{"employee": "Maya Chen", "role": "Algebra Teacher", "campus": "North Campus", "endDate": "2026-06-30", "recommendation": "Renew", "approval": "Approved", "evidence": "Solid evaluation and student-growth evidence.", "compNote": "Standard step increase.", "risk": "Low", "owner": "Principal Lee", "nextAction": "Prepare renewal packet."}, {"employee": "Jordan Ellis", "role": "Behavior Interventionist", "campus": "North Campus", "endDate": "2026-06-15", "recommendation": "Renew with changes", "approval": "Pending approval", "evidence": "Strong service need, role scope may expand.", "compNote": "Add stipend only if caseload threshold holds.", "risk": "Medium", "owner": "Director of Student Support", "nextAction": "Confirm budget and revised title."}, {"employee": "Tina Patel", "role": "Office Coordinator", "campus": "Shared Services", "endDate": "2026-05-31", "recommendation": "Non-renew", "approval": "Needs review", "evidence": "Performance concerns noted, documentation packet still incomplete.", "compNote": "No comp change planned.", "risk": "High", "owner": "Operations Director", "nextAction": "Complete documentation review and leadership check."}]}, "inbox": {"orgName": "Centum Learning Network", "sharedInbox": "hr@centumschools.org", "inboxOwner": "HR Operations Team", "serviceLevel": "Urgent same day • Standard within 2 business days", "escalationRules": "Escalate employee relations, payroll errors, safety, and leadership requests.", "categoryGuide": "Benefits, payroll, leave, recruiting, onboarding, compliance, employee relations.", "replyTone": "Warm and direct. Confirm receipt, owner, and next expected update.", "operatingNote": "Use templates for acknowledgements, but route anything policy-sensitive for review before sending.", "items": [{"received": "2026-03-14", "sender": "j.santos@centumschools.org", "subject": "Payroll deduction looks incorrect", "category": "Payroll", "urgency": "High", "status": "In progress", "owner": "Payroll Specialist", "dueDate": "2026-03-16", "replyNeed": "Needs research", "notes": "Need to confirm insurance deduction change."}, {"received": "2026-03-15", "sender": "newhire@centumschools.org", "subject": "Question about onboarding documents", "category": "Onboarding", "urgency": "Medium", "status": "New", "owner": "Talent Coordinator", "dueDate": "2026-03-17", "replyNeed": "Quick reply", "notes": "Missing I-9 instructions and portal link."}, {"received": "2026-03-13", "sender": "principal.north@centumschools.org", "subject": "Urgent support on employee complaint", "category": "Employee relations", "urgency": "Urgent", "status": "Escalated", "owner": "HR Director", "dueDate": "2026-03-16", "replyNeed": "Leader review", "notes": "Waiting on call with principal and note summary."}, {"received": "2026-03-12", "sender": "teacher@centumschools.org", "subject": "Leave balance clarification", "category": "Leave", "urgency": "Low", "status": "Waiting on others", "owner": "Benefits Lead", "dueDate": "2026-03-18", "replyNeed": "Policy review", "notes": "Need payroll accrual detail before replying."}]}, "workforce": {"orgName": "Centum Learning Network", "planningWindow": "Spring staffing review", "scenarioName": "Base plan with targeted hard-to-fill support", "budgetContext": "Overall staffing budget is nearly flat. Hard-to-fill support roles may require strategic exceptions or staggered starts.", "enrollmentContext": "Projected enrollment is stable overall, but intervention and student-support demand are up at two campuses.", "assumptions": "Assume 8% attrition in teaching, higher attrition in student support, and slower fill rates in specialty roles.", "priorities": "Protect SPED coverage, maintain counselor ratio, preserve core math/science sections, and avoid late summer scramble.", "lines": [{"team": "SPED Teachers", "campus": "North Campus", "current": "5", "needed": "7", "budgeted": "6", "vacancies": "2", "difficulty": "Critical", "risk": "Critical", "action": "Post early and activate referral bonus.", "note": "Service coverage at risk by July."}, {"team": "Math Teachers", "campus": "East Campus", "current": "8", "needed": "8", "budgeted": "8", "vacancies": "1", "difficulty": "High", "risk": "Medium", "action": "Build interview slate before April fair.", "note": "One expected retirement."}, {"team": "Counselors", "campus": "Network-wide", "current": "3", "needed": "4", "budgeted": "3", "vacancies": "1", "difficulty": "High", "risk": "High", "action": "Explore shared-campus model if fill is delayed.", "note": "Student support demand rising."}, {"team": "Operations Assistants", "campus": "South Campus", "current": "4", "needed": "4", "budgeted": "4", "vacancies": "0", "difficulty": "Low", "risk": "Low", "action": "No major change.", "note": "Stable."}]}, "pipeline": {"orgName": "Centum Learning Network", "hiringWindow": "Spring 2026 recruiting cycle", "priorityRoles": "SPED, Math, Counselor, Operations", "targetTime": "30 days from approved posting to accepted offer", "decisionCadence": "Debrief within 48 hours of interview and references within 3 business days.", "sourcingNotes": "Job boards, university outreach, referral drive, community partnerships.", "constraints": "Principal calendars are slowing interview scheduling for two campuses; pay competitiveness is weak for SPED.", "goalNote": "Identify where the pipeline is truly thin versus where decisions are simply delayed.", "stages": [{"role": "SPED Teacher", "campus": "North Campus", "stage": "Interview", "count": "4", "days": "12", "source": "Referral + outreach", "status": "Slipping", "bottleneck": "Panel scheduling delays", "owner": "Talent Partner", "nextAction": "Lock panel slots for this week."}, {"role": "SPED Teacher", "campus": "North Campus", "stage": "Offer", "count": "1", "days": "6", "source": "Referral", "status": "On track", "bottleneck": "Awaiting comp approval", "owner": "HR Director", "nextAction": "Confirm package by Tuesday."}, {"role": "Math Teacher", "campus": "East Campus", "stage": "Screened", "count": "7", "days": "5", "source": "University fair", "status": "On track", "bottleneck": "None", "owner": "Recruiter", "nextAction": "Move top 3 to interview."}, {"role": "Counselor", "campus": "Network-wide", "stage": "Reference", "count": "2", "days": "9", "source": "Job board", "status": "Stalled", "bottleneck": "Reference turnaround", "owner": "Talent Coordinator", "nextAction": "Call references directly."}, {"role": "Operations Assistant", "campus": "South Campus", "stage": "Hired", "count": "1", "days": "0", "source": "Internal referral", "status": "On track", "bottleneck": "None", "owner": "Operations Lead", "nextAction": "Complete onboarding handoff."}]}};
+const BLANK_STATE = {"meta": {"activeTab": "renewal", "lastSaved": ""}, "renewal": {"orgName": "", "region": "", "schoolYear": "", "hrOwner": "", "approver": "", "reviewWindow": "", "policyNote": "", "commTone": "", "riskNote": "", "equityNote": "", "records": [{"employee": "", "role": "", "campus": "", "endDate": "", "recommendation": "", "approval": "", "evidence": "", "compNote": "", "risk": "", "owner": "", "nextAction": ""}]}, "inbox": {"orgName": "", "sharedInbox": "", "inboxOwner": "", "serviceLevel": "", "escalationRules": "", "categoryGuide": "", "replyTone": "", "operatingNote": "", "items": [{"received": "", "sender": "", "subject": "", "category": "", "urgency": "", "status": "", "owner": "", "dueDate": "", "replyNeed": "", "notes": ""}]}, "workforce": {"orgName": "", "planningWindow": "", "scenarioName": "", "budgetContext": "", "enrollmentContext": "", "assumptions": "", "priorities": "", "lines": [{"team": "", "campus": "", "current": "", "needed": "", "budgeted": "", "vacancies": "", "difficulty": "", "risk": "", "action": "", "note": ""}]}, "pipeline": {"orgName": "", "hiringWindow": "", "priorityRoles": "", "targetTime": "", "decisionCadence": "", "sourcingNotes": "", "constraints": "", "goalNote": "", "stages": [{"role": "", "campus": "", "stage": "", "count": "", "days": "", "source": "", "status": "", "bottleneck": "", "owner": "", "nextAction": ""}]}};
+
+const MODULE_LIST = CONFIG.modules;
+const MODULES = Object.fromEntries(MODULE_LIST.map(module => [module.key, module]));
+
+let state = hydrate(loadState());
+
+function clone(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function defaultState() {
+  return clone(BLANK_STATE);
+}
+
+function blankRow(moduleKey) {
+  const row = {};
+  MODULES[moduleKey].rowFields.forEach(field => {
+    row[field.key] = '';
+  });
+  return row;
+}
+
+function blankModule(moduleKey) {
+  const template = {};
+  MODULES[moduleKey].topFields.forEach(fieldKey => {
+    template[fieldKey] = '';
+  });
+  template[MODULES[moduleKey].rowsKey] = [blankRow(moduleKey)];
+  return template;
+}
+
+function deepMerge(base, source) {
+  if (Array.isArray(base) && Array.isArray(source)) {
+    return source;
+  }
+  if (base && typeof base === 'object' && !Array.isArray(base) && source && typeof source === 'object' && !Array.isArray(source)) {
+    const output = { ...base };
+    Object.keys(source).forEach(key => {
+      if (key in base) {
+        output[key] = deepMerge(base[key], source[key]);
+      } else {
+        output[key] = source[key];
+      }
+    });
+    return output;
+  }
+  return source !== undefined ? source : base;
+}
+
+function hydrate(raw) {
+  const merged = deepMerge(defaultState(), raw || {});
+  if (!merged.meta || typeof merged.meta !== 'object') {
+    merged.meta = { activeTab: 'renewal', lastSaved: '' };
+  }
+  if (!MODULES[merged.meta.activeTab]) {
+    merged.meta.activeTab = 'renewal';
+  }
+  MODULE_LIST.forEach(module => {
+    if (!merged[module.key] || typeof merged[module.key] !== 'object') {
+      merged[module.key] = blankModule(module.key);
+      return;
+    }
+    module.topFields.forEach(fieldKey => {
+      if (!(fieldKey in merged[module.key])) {
+        merged[module.key][fieldKey] = '';
+      }
+    });
+    const rowsKey = module.rowsKey;
+    const rawRows = Array.isArray(merged[module.key][rowsKey]) ? merged[module.key][rowsKey] : [];
+    merged[module.key][rowsKey] = rawRows.length ? rawRows.map(row => ({ ...blankRow(module.key), ...(row || {}) })) : [blankRow(module.key)];
+  });
+  if (!('lastSaved' in merged.meta)) {
+    merged.meta.lastSaved = '';
+  }
+  return merged;
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (error) {
+    console.warn('Could not load saved state.', error);
+    return null;
+  }
+}
+
+function saveState() {
+  try {
+    state.meta.lastSaved = new Date().toISOString();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (error) {
+    console.warn('Could not save state.', error);
+  }
+}
+
+function getPath(obj, path) {
+  return path.split('.').reduce((current, part) => (current ? current[part] : undefined), obj);
+}
+
+function setPath(obj, path, value) {
+  const parts = path.split('.');
+  const last = parts.pop();
+  const target = parts.reduce((current, part) => {
+    if (!current[part] || typeof current[part] !== 'object') {
+      current[part] = {};
+    }
+    return current[part];
+  }, obj);
+  target[last] = value;
+}
+
+function isFilled(value) {
+  return value !== null && value !== undefined && String(value).trim() !== '';
+}
+
+function rowHasData(row) {
+  return Object.values(row || {}).some(value => isFilled(value));
+}
+
+function filledRows(moduleKey) {
+  const rowsKey = MODULES[moduleKey].rowsKey;
+  return (state[moduleKey][rowsKey] || []).filter(rowHasData);
+}
+
+function toNumber(value) {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function fmtDate(value) {
+  if (!isFilled(value)) return 'Not set';
+  const date = new Date(String(value) + 'T00:00:00');
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function fmtTimestamp(value) {
+  if (!isFilled(value)) return 'Not yet';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+}
+
+function daysUntil(value) {
+  if (!isFilled(value)) return null;
+  const today = new Date();
+  const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const target = new Date(String(value) + 'T00:00:00');
+  if (Number.isNaN(target.getTime())) return null;
+  return Math.round((target - start) / 86400000);
+}
+
+function todayKey() {
+  const today = new Date();
+  return new Date(today.getFullYear(), today.getMonth(), today.getDate()).toISOString().slice(0, 10);
+}
+
+function countBy(rows, key) {
+  const counts = {};
+  rows.forEach(row => {
+    const raw = row[key];
+    const label = isFilled(raw) ? String(raw).trim() : 'Unspecified';
+    counts[label] = (counts[label] || 0) + 1;
+  });
+  return counts;
+}
+
+function entriesDescending(counts) {
+  return Object.entries(counts).sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
+}
+
+function bulletList(items, emptyText) {
+  if (!items.length) return [emptyText];
+  return items.map(item => `- ${item}`);
+}
+
+function joinLines(items) {
+  return items.filter(Boolean).join('\n');
+}
+
+function trimText(value, max = 160) {
+  const text = isFilled(value) ? String(value).trim() : '';
+  if (!text) return '';
+  return text.length > max ? text.slice(0, max - 1) + '…' : text;
+}
+
+function titleCase(value) {
+  return value
+    .replace(/([A-Z])/g, ' $1')
+    .replace(/^./, match => match.toUpperCase())
+    .trim();
+}
+
+function urgencyScore(value) {
+  return { Urgent: 4, High: 3, Medium: 2, Low: 1 }[value] || 0;
+}
+
+function statusScore(value) {
+  return { Stalled: 3, Slipping: 2, 'On track': 1 }[value] || 0;
+}
+
+function initialsLabel(text, fallback) {
+  return isFilled(text) ? String(text).trim() : fallback;
+}
+
+function renderSummaryChips(moduleKey, chips) {
+  const container = document.getElementById(moduleKey + 'ModuleSummary');
+  if (!container) return;
+  container.innerHTML = chips.map(chip => `<span class="summary-chip"><span class="tiny-dot"></span>${escapeHtml(chip)}</span>`).join('');
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function setOutput(moduleKey, outputKey, text) {
+  const textarea = document.getElementById(`${moduleKey}_${outputKey}_output`);
+  const pretty = document.getElementById(`${moduleKey}_${outputKey}_pretty`);
+  if (textarea) textarea.value = text;
+  if (pretty) pretty.textContent = text;
+}
+
+function renewalMetrics() {
+  const rows = filledRows('renewal');
+  const pending = rows.filter(row => row.recommendation === 'Pending' || ['Needs review', 'Pending approval', 'On hold'].includes(row.approval)).length;
+  const nonRenew = rows.filter(row => row.recommendation === 'Non-renew').length;
+  const renewReady = rows.filter(row => row.recommendation === 'Renew' && row.approval === 'Approved').length;
+  const highRisk = rows.filter(row => ['High', 'Critical'].includes(row.risk)).length;
+  const upcoming = rows.filter(row => {
+    const delta = daysUntil(row.endDate);
+    return delta !== null && delta >= 0 && delta <= 45;
+  }).length;
+  const openActions = rows.filter(row => isFilled(row.nextAction) && row.approval !== 'Approved').length;
+  return { rows: rows.length, pending, nonRenew, renewReady, highRisk, upcoming, openActions };
+}
+
+function inboxMetrics() {
+  const rows = filledRows('inbox');
+  const today = todayKey();
+  const open = rows.filter(row => row.status !== 'Closed').length;
+  const urgent = rows.filter(row => row.status !== 'Closed' && ['High', 'Urgent'].includes(row.urgency)).length;
+  const overdue = rows.filter(row => row.status !== 'Closed' && isFilled(row.dueDate) && row.dueDate < today).length;
+  const escalated = rows.filter(row => row.status === 'Escalated' || ['Leader review', 'Policy review'].includes(row.replyNeed)).length;
+  const openActions = rows.filter(row => row.status !== 'Closed').length;
+  return { rows: rows.length, open, urgent, overdue, escalated, openActions };
+}
+
+function workforceMetrics() {
+  const rows = filledRows('workforce');
+  const totalGap = rows.reduce((sum, row) => sum + Math.max(toNumber(row.needed) - toNumber(row.current), 0), 0);
+  const budgetGap = rows.reduce((sum, row) => sum + Math.max(toNumber(row.needed) - toNumber(row.budgeted), 0), 0);
+  const vacancies = rows.reduce((sum, row) => sum + toNumber(row.vacancies), 0);
+  const gapLines = rows.filter(row => toNumber(row.needed) > toNumber(row.current)).length;
+  const critical = rows.filter(row => ['High', 'Critical'].includes(row.risk) || row.difficulty === 'Critical').length;
+  const openActions = rows.filter(row => isFilled(row.action) && (toNumber(row.needed) > toNumber(row.current) || toNumber(row.vacancies) > 0 || ['High', 'Critical'].includes(row.risk))).length;
+  return { rows: rows.length, totalGap, budgetGap, vacancies, gapLines, critical, openActions };
+}
+
+function pipelineMetrics() {
+  const rows = filledRows('pipeline');
+  const candidateTotal = rows.reduce((sum, row) => sum + toNumber(row.count), 0);
+  const offers = rows.reduce((sum, row) => sum + (row.stage === 'Offer' ? toNumber(row.count) : 0), 0);
+  const hires = rows.reduce((sum, row) => sum + (row.stage === 'Hired' ? toNumber(row.count) : 0), 0);
+  const slipping = rows.filter(row => ['Slipping', 'Stalled'].includes(row.status)).length;
+  const totalWeightedDays = rows.reduce((sum, row) => sum + (toNumber(row.days) * Math.max(toNumber(row.count), 1)), 0);
+  const divisor = rows.reduce((sum, row) => sum + Math.max(toNumber(row.count), 1), 0);
+  const avgDays = divisor ? Math.round(totalWeightedDays / divisor) : 0;
+  const openActions = rows.filter(row => isFilled(row.nextAction) && row.status !== 'On track').length;
+  return { rows: rows.length, candidateTotal, offers, hires, slipping, avgDays, openActions };
+}
+
+function renderHeroSummary() {
+  const renewal = renewalMetrics();
+  const inbox = inboxMetrics();
+  const workforce = workforceMetrics();
+  const pipeline = pipelineMetrics();
+
+  const totalRows = renewal.rows + inbox.rows + workforce.rows + pipeline.rows;
+  const reviewItems = renewal.pending + inbox.open + workforce.gapLines + pipeline.slipping;
+  const riskItems = renewal.highRisk + inbox.urgent + workforce.critical + pipeline.slipping;
+  const openActions = renewal.openActions + inbox.openActions + workforce.openActions + pipeline.openActions;
+
+  document.getElementById('summaryStorage').textContent = 'Saved in this browser';
+  document.getElementById('summaryLastSaved').textContent = fmtTimestamp(state.meta.lastSaved);
+  document.getElementById('summaryActiveModule').textContent = MODULES[state.meta.activeTab].shortTitle;
+
+  document.getElementById('sumTotalRows').textContent = String(totalRows);
+  document.getElementById('sumTotalRowsSub').textContent = 'Across contract cases, inbox items, planning lines, and pipeline rows.';
+  document.getElementById('sumPendingApprovals').textContent = String(reviewItems);
+  document.getElementById('sumPendingApprovalsSub').textContent = 'Items waiting on review, routing, staffing decisions, or recruiting movement.';
+  document.getElementById('sumRiskItems').textContent = String(riskItems);
+  document.getElementById('sumRiskItemsSub').textContent = 'High-risk cases, urgent inbox items, critical staffing pressure, and stalled recruiting.';
+  document.getElementById('sumTransitionTasks').textContent = String(openActions);
+  document.getElementById('sumTransitionTasksSub').textContent = 'Rows that still have open next steps or active follow-through.';
+}
+
+function renderNav() {
+  const renewal = renewalMetrics();
+  const inbox = inboxMetrics();
+  const workforce = workforceMetrics();
+  const pipeline = pipelineMetrics();
+
+  document.getElementById('navRenewalMeta').textContent = renewal.rows ? `${renewal.rows} cases • ${renewal.pending} pending approvals` : MODULES.renewal.navEmpty;
+  document.getElementById('navInboxMeta').textContent = inbox.rows ? `${inbox.rows} items • ${inbox.urgent} urgent/open` : MODULES.inbox.navEmpty;
+  document.getElementById('navWorkforceMeta').textContent = workforce.rows ? `${workforce.rows} lines • gap ${workforce.totalGap}` : MODULES.workforce.navEmpty;
+  document.getElementById('navPipelineMeta').textContent = pipeline.rows ? `${pipeline.rows} rows • ${pipeline.slipping} slipping/stalled` : MODULES.pipeline.navEmpty;
+}
+
+function renewalSummaryChips() {
+  const metrics = renewalMetrics();
+  const rows = filledRows('renewal');
+  const recCounts = countBy(rows, 'recommendation');
+  return [
+    `${metrics.rows} case${metrics.rows === 1 ? '' : 's'} tracked`,
+    `${recCounts['Renew'] || 0} renewal-ready`,
+    `${metrics.pending} pending approvals / review`,
+    `${metrics.nonRenew} non-renewal case${metrics.nonRenew === 1 ? '' : 's'}`,
+    `${metrics.highRisk} high-risk`,
+    `${metrics.upcoming} ending within 45 days`
+  ];
+}
+
+function inboxSummaryChips() {
+  const metrics = inboxMetrics();
+  const rows = filledRows('inbox');
+  const categoryCounts = entriesDescending(countBy(rows, 'category')).slice(0, 2).map(([label, count]) => `${label} ${count}`);
+  return [
+    `${metrics.rows} queue item${metrics.rows === 1 ? '' : 's'}`,
+    `${metrics.open} open`,
+    `${metrics.urgent} high / urgent`,
+    `${metrics.overdue} overdue`,
+    `${metrics.escalated} escalated or policy-sensitive`,
+    categoryCounts.length ? `Top categories: ${categoryCounts.join(' • ')}` : 'Top categories: none yet'
+  ];
+}
+
+function workforceSummaryChips() {
+  const metrics = workforceMetrics();
+  return [
+    `${metrics.rows} planning line${metrics.rows === 1 ? '' : 's'}`,
+    `Total gap: ${metrics.totalGap}`,
+    `Budget gap: ${metrics.budgetGap}`,
+    `${metrics.vacancies} open vacanc${metrics.vacancies === 1 ? 'y' : 'ies'}`,
+    `${metrics.critical} high / critical pressure point${metrics.critical === 1 ? '' : 's'}`,
+    `${metrics.gapLines} line${metrics.gapLines === 1 ? '' : 's'} below need`
+  ];
+}
+
+function pipelineSummaryChips() {
+  const metrics = pipelineMetrics();
+  return [
+    `${metrics.rows} stage row${metrics.rows === 1 ? '' : 's'}`,
+    `${metrics.candidateTotal} candidates represented`,
+    `${metrics.offers} at offer stage`,
+    `${metrics.hires} hired`,
+    `${metrics.slipping} slipping / stalled`,
+    `Avg. days in stage: ${metrics.avgDays}`
+  ];
+}
+
+function generateRenewalOutputs() {
+  const mod = state.renewal;
+  const rows = filledRows('renewal');
+  const metrics = renewalMetrics();
+  const recCounts = countBy(rows, 'recommendation');
+  const approvalCounts = countBy(rows, 'approval');
+  const upcoming = rows
+    .filter(row => isFilled(row.endDate))
+    .sort((a, b) => String(a.endDate).localeCompare(String(b.endDate)))
+    .slice(0, 6)
+    .map(row => `${initialsLabel(row.employee, 'Employee')} • ${row.role || 'Role not set'} • ends ${fmtDate(row.endDate)} • ${row.recommendation || 'Recommendation not set'}`);
+  const watchlist = rows
+    .filter(row => row.recommendation === 'Pending' || ['Needs review', 'Pending approval', 'On hold'].includes(row.approval) || ['High', 'Critical'].includes(row.risk))
+    .slice(0, 8)
+    .map(row => `${initialsLabel(row.employee, 'Employee')} • approval: ${row.approval || 'n/a'} • risk: ${row.risk || 'n/a'} • next: ${trimText(row.nextAction || row.evidence || 'Needs follow-up', 120)}`);
+  const caseRollup = rows.slice(0, 10).map(row => `${initialsLabel(row.employee, 'Employee')} | ${row.role || 'Role'} | ${row.campus || 'Campus not set'} | end ${fmtDate(row.endDate)} | rec: ${row.recommendation || 'n/a'} | approval: ${row.approval || 'n/a'} | risk: ${row.risk || 'n/a'} | evidence: ${trimText(row.evidence || 'None added', 90)} | next: ${trimText(row.nextAction || 'Not set', 80)}`);
+
+  const overview = joinLines([
+    `${mod.orgName || 'School'} — Contract Renewal & Non-Renewal Overview`,
+    `Cycle: ${mod.schoolYear || 'Not set'} | Review window: ${mod.reviewWindow || 'Not set'}`,
+    `HR owner: ${mod.hrOwner || 'Not set'} | Final approver: ${mod.approver || 'Not set'}`,
+    '',
+    'Current snapshot',
+    `- Cases tracked: ${metrics.rows}`,
+    `- Renew: ${recCounts['Renew'] || 0}`,
+    `- Renew with changes: ${recCounts['Renew with changes'] || 0}`,
+    `- Non-renew: ${metrics.nonRenew}`,
+    `- Pending recommendation or approval: ${metrics.pending}`,
+    `- High-risk: ${metrics.highRisk}`,
+    '',
+    'Approval view',
+    ...bulletList(entriesDescending(approvalCounts).map(([label, count]) => `${label}: ${count}`), '- No approval statuses yet'),
+    '',
+    'Upcoming contract end dates',
+    ...bulletList(upcoming, '- No contract end dates entered'),
+    '',
+    'Watchlist',
+    ...bulletList(watchlist, '- No watchlist items yet'),
+  ]);
+
+  const brief = joinLines([
+    `Leadership Review Brief — ${mod.orgName || 'School'}`,
+    `This brief is intended for human review before any notice, renewal packet, or change conversation is finalized.`,
+    '',
+    'Priority calls for this cycle',
+    `- Move ${metrics.pending} case(s) through approval or evidence review.`,
+    `- Recheck ${metrics.highRisk} high-risk case(s) against policy, documentation quality, and timing.`,
+    `- Confirm consistency notes: ${trimText(mod.equityNote || 'No consistency note entered.', 180)}`,
+    `- Review escalations: ${trimText(mod.riskNote || 'No risk note entered.', 180)}`,
+    '',
+    'Case rollup',
+    ...bulletList(caseRollup, '- No cases entered yet'),
+    '',
+    'Recommended meeting agenda',
+    '- Confirm which renewals are fully approved and ready for communication.',
+    '- Review cases with role changes, compensation changes, or weak documentation.',
+    '- Check non-renewal timeline steps, notice requirements, and meeting ownership.',
+    '- Decide which cases need principal or executive follow-up before HR proceeds.',
+  ]);
+
+  const communication = joinLines([
+    `Communication Pack — Renewal Cycle`,
+    `Use and adapt after policy review, manager alignment, and final approval.`,
+    '',
+    'Renewal-ready template',
+    'Subject: Contract renewal update for [Employee name]',
+    'Hello [Employee name],',
+    'This note confirms that we are preparing your renewal materials for [school year], pending the school’s normal final paperwork process. Your next step and timing are: [insert timing].',
+    '',
+    'Renew with changes talking points',
+    '- Explain what is changing and why.',
+    '- Confirm whether the change is role, schedule, stipend, compensation, or campus-based.',
+    '- Give the employee a clear timeline for follow-up and who will answer questions.',
+    '',
+    'Non-renewal prep reminders',
+    '- Confirm documentation completeness, final approver, and required meeting path before anything is communicated.',
+    '- Align spoken conversation, written notice, and final dates so there are no surprises.',
+    '- Decide who owns the meeting, the written follow-up, and the employee support path afterward.',
+    '',
+    'Case-specific reminders',
+    ...bulletList(rows.slice(0, 10).map(row => `${initialsLabel(row.employee, 'Employee')} • ${trimText(row.nextAction || row.compNote || row.evidence || 'Needs next-step note', 110)}`), '- No case reminders yet'),
+  ]);
+
+  const prompt = joinLines([
+    'You are assisting school HR with a contract renewal and non-renewal review.',
+    'Review uploaded contracts, evaluation notes, manager feedback, and policy documents together with the structured case list below.',
+    'Do not make the final employment decision. Do not provide legal advice. Work evidence-first and clearly separate facts from missing information.',
+    '',
+    'Return exactly these sections:',
+    '1. Renewal-ready cases',
+    '2. Cases needing more evidence or approval',
+    '3. High-risk or policy-sensitive cases',
+    '4. Missing facts or documents',
+    '5. Draft communication suggestions for HR review',
+    '6. Questions for school leadership',
+    '',
+    'Context',
+    `- Organization: ${mod.orgName || 'Not set'}`,
+    `- Campus/region: ${mod.region || 'Not set'}`,
+    `- Review cycle: ${mod.schoolYear || 'Not set'}`,
+    `- Review window: ${mod.reviewWindow || 'Not set'}`,
+    `- HR owner: ${mod.hrOwner || 'Not set'}`,
+    `- Final approver: ${mod.approver || 'Not set'}`,
+    `- Policy note: ${trimText(mod.policyNote || 'None entered', 220)}`,
+    `- Communication guidance: ${trimText(mod.commTone || 'None entered', 220)}`,
+    `- Risk note: ${trimText(mod.riskNote || 'None entered', 220)}`,
+    '',
+    'Structured cases',
+    ...bulletList(caseRollup, '- No cases entered yet'),
+  ]);
+
+  setOutput('renewal', 'overview', overview);
+  setOutput('renewal', 'brief', brief);
+  setOutput('renewal', 'comm', communication);
+  setOutput('renewal', 'prompt', prompt);
+  renderSummaryChips('renewal', renewalSummaryChips());
+}
+
+function generateInboxOutputs() {
+  const mod = state.inbox;
+  const rows = filledRows('inbox');
+  const metrics = inboxMetrics();
+  const categoryCounts = entriesDescending(countBy(rows, 'category'));
+  const ownerCounts = entriesDescending(countBy(rows, 'owner')).slice(0, 5);
+  const sortedActionRows = [...rows].sort((a, b) => {
+    const urgencyDiff = urgencyScore(b.urgency) - urgencyScore(a.urgency);
+    if (urgencyDiff) return urgencyDiff;
+    if (isFilled(a.dueDate) && isFilled(b.dueDate)) return String(a.dueDate).localeCompare(String(b.dueDate));
+    if (isFilled(a.dueDate)) return -1;
+    if (isFilled(b.dueDate)) return 1;
+    return 0;
+  });
+  const actionLines = sortedActionRows.slice(0, 10).map(row => `${row.subject || 'Untitled request'} • ${row.category || 'Uncategorized'} • urgency: ${row.urgency || 'n/a'} • owner: ${row.owner || 'Unassigned'} • due: ${fmtDate(row.dueDate)} • status: ${row.status || 'n/a'} • next: ${trimText(row.notes || row.replyNeed || 'Needs triage', 90)}`);
+
+  const summary = joinLines([
+    `${mod.orgName || 'School'} — HR Inbox Triage Summary`,
+    `Queue: ${mod.sharedInbox || 'Not set'} | Owner: ${mod.inboxOwner || 'Not set'} | SLA: ${mod.serviceLevel || 'Not set'}`,
+    '',
+    'Queue snapshot',
+    `- Items tracked: ${metrics.rows}`,
+    `- Open: ${metrics.open}`,
+    `- High / urgent open: ${metrics.urgent}`,
+    `- Overdue: ${metrics.overdue}`,
+    `- Escalated or policy-sensitive: ${metrics.escalated}`,
+    '',
+    'Category mix',
+    ...bulletList(categoryCounts.map(([label, count]) => `${label}: ${count}`), '- No categories entered yet'),
+    '',
+    'Owner load',
+    ...bulletList(ownerCounts.map(([label, count]) => `${label || 'Unassigned'}: ${count}`), '- No owners entered yet'),
+  ]);
+
+  const actions = joinLines([
+    'Routing & SLA Action List',
+    `Escalation rules: ${mod.escalationRules || 'Not set'}`,
+    `Operating note: ${trimText(mod.operatingNote || 'None entered', 220)}`,
+    '',
+    'Priority queue',
+    ...bulletList(actionLines, '- No inbox items entered yet'),
+    '',
+    'Follow-through reminders',
+    '- Confirm every urgent or policy-sensitive item has an owner and due date.',
+    '- Separate acknowledgement replies from final answers when research is still needed.',
+    '- Escalate employee relations, payroll errors, and leadership requests early instead of letting them age in the queue.',
+  ]);
+
+  const responses = joinLines([
+    'Response / Leadership Pack',
+    `Reply tone: ${trimText(mod.replyTone || 'Warm, clear, and timeline-based.', 180)}`,
+    '',
+    'Acknowledgement template',
+    'Subject: Re: [Topic]',
+    'Hello [Name],',
+    'Thank you for reaching out. We received your request and have routed it to [owner/team]. We expect the next update by [date/timeframe].',
+    '',
+    'Internal escalation note template',
+    '- Topic:',
+    '- Why it needs escalation:',
+    '- Owner requested:',
+    '- Decision or policy question:',
+    '- Deadline / risk if delayed:',
+    '',
+    'Queue-specific notes',
+    ...bulletList(rows.slice(0, 10).map(row => `${row.subject || 'Untitled request'} • recommended owner: ${row.owner || 'Assign owner'} • reply need: ${row.replyNeed || 'Not set'} • note: ${trimText(row.notes || 'No note', 100)}`), '- No queue notes yet'),
+  ]);
+
+  const prompt = joinLines([
+    'You are assisting school HR with inbox triage and routing.',
+    'Review uploaded email threads, forms, or copied requests together with the structured queue data below.',
+    'Classify each item, suggest the best owner, flag risks, and draft acknowledgement replies when appropriate.',
+    'Do not interpret policy as final authority. Clearly mark anything that needs human policy review, employee-relations review, or leader review.',
+    '',
+    'Return exactly these sections:',
+    '1. Suggested triage table',
+    '2. Urgent or overdue items',
+    '3. Policy-sensitive or escalation-required items',
+    '4. Draft acknowledgement replies',
+    '5. Missing information / questions back to sender',
+    '6. Manager summary',
+    '',
+    'Context',
+    `- Organization: ${mod.orgName || 'Not set'}`,
+    `- Inbox: ${mod.sharedInbox || 'Not set'}`,
+    `- Inbox owner: ${mod.inboxOwner || 'Not set'}`,
+    `- Target SLA: ${mod.serviceLevel || 'Not set'}`,
+    `- Escalation rules: ${trimText(mod.escalationRules || 'None entered', 220)}`,
+    `- Category guide: ${trimText(mod.categoryGuide || 'None entered', 220)}`,
+    `- Reply tone: ${trimText(mod.replyTone || 'None entered', 220)}`,
+    '',
+    'Structured queue',
+    ...bulletList(rows.slice(0, 12).map(row => `${row.received || 'Date not set'} | ${row.sender || 'Sender not set'} | ${row.subject || 'Untitled'} | category: ${row.category || 'n/a'} | urgency: ${row.urgency || 'n/a'} | status: ${row.status || 'n/a'} | owner: ${row.owner || 'Unassigned'} | due: ${fmtDate(row.dueDate)} | reply need: ${row.replyNeed || 'n/a'} | notes: ${trimText(row.notes || 'None', 90)}`), '- No inbox items entered yet'),
+  ]);
+
+  setOutput('inbox', 'summary', summary);
+  setOutput('inbox', 'actions', actions);
+  setOutput('inbox', 'responses', responses);
+  setOutput('inbox', 'prompt', prompt);
+  renderSummaryChips('inbox', inboxSummaryChips());
+}
+
+function generateWorkforceOutputs() {
+  const mod = state.workforce;
+  const rows = filledRows('workforce');
+  const metrics = workforceMetrics();
+  const gapLines = rows
+    .filter(row => toNumber(row.needed) > toNumber(row.current))
+    .sort((a, b) => (toNumber(b.needed) - toNumber(b.current)) - (toNumber(a.needed) - toNumber(a.current)))
+    .slice(0, 10)
+    .map(row => `${row.team || 'Role group'} • ${row.campus || 'Campus not set'} • gap ${Math.max(toNumber(row.needed) - toNumber(row.current), 0)} • vacancies ${toNumber(row.vacancies)} • risk: ${row.risk || 'n/a'} • action: ${trimText(row.action || 'Not set', 90)}`);
+  const balancedLines = rows
+    .filter(row => toNumber(row.needed) <= toNumber(row.current))
+    .slice(0, 5)
+    .map(row => `${row.team || 'Role group'} • ${row.campus || 'Campus not set'} • currently at or above need`);
+  const scenarioRollup = rows.slice(0, 10).map(row => `${row.team || 'Role group'} | campus: ${row.campus || 'n/a'} | current: ${toNumber(row.current)} | needed: ${toNumber(row.needed)} | budgeted: ${toNumber(row.budgeted)} | vacancies: ${toNumber(row.vacancies)} | difficulty: ${row.difficulty || 'n/a'} | risk: ${row.risk || 'n/a'} | action: ${trimText(row.action || 'None', 80)}`);
+
+  const snapshot = joinLines([
+    `${mod.orgName || 'School'} — Workforce Planning Snapshot`,
+    `Planning window: ${mod.planningWindow || 'Not set'} | Scenario: ${mod.scenarioName || 'Not set'}`,
+    '',
+    'Headcount view',
+    `- Planning lines tracked: ${metrics.rows}`,
+    `- Total headcount gap: ${metrics.totalGap}`,
+    `- Budget gap: ${metrics.budgetGap}`,
+    `- Open vacancies: ${metrics.vacancies}`,
+    `- High / critical pressure points: ${metrics.critical}`,
+    '',
+    'Most constrained lines',
+    ...bulletList(gapLines, '- No gaps entered yet'),
+    '',
+    'Stable lines',
+    ...bulletList(balancedLines, '- No balanced lines recorded yet'),
+  ]);
+
+  const brief = joinLines([
+    `Scenario Brief — ${mod.scenarioName || 'Unnamed scenario'}`,
+    `Budget context: ${trimText(mod.budgetContext || 'None entered', 220)}`,
+    `Enrollment / service context: ${trimText(mod.enrollmentContext || 'None entered', 220)}`,
+    `Assumptions: ${trimText(mod.assumptions || 'None entered', 220)}`,
+    `Priority roles / constraints: ${trimText(mod.priorities || 'None entered', 220)}`,
+    '',
+    'Pressure points',
+    ...bulletList(gapLines.slice(0, 6), '- No major pressure points entered'),
+    '',
+    'Leader discussion prompts',
+    '- Which gaps are budget-limited versus market-limited?',
+    '- Which roles need earlier recruiting, internal mobility, or service-model redesign?',
+    '- Which campuses can absorb temporary coverage and which cannot?',
+    '- Which roles need executive escalation before the next hiring window closes?',
+  ]);
+
+  const memo = joinLines([
+    'Leadership Action Memo',
+    `Use this as the meeting handout or summary note after staffing review.`,
+    '',
+    'Recommended sequence',
+    '- Lock the highest-risk specialty roles first.',
+    '- Separate vacancies that need external recruiting from gaps that may be solved with transfers, schedule redesign, or shared coverage.',
+    '- Reconfirm budget exceptions before leaders assume a role can be filled.',
+    '- Track every line with a named action owner and next checkpoint.',
+    '',
+    'Planning line rollup',
+    ...bulletList(scenarioRollup, '- No planning lines entered yet'),
+  ]);
+
+  const prompt = joinLines([
+    'You are assisting school HR with workforce planning and headcount scenarios.',
+    'Review uploaded staffing spreadsheets, enrollment notes, attrition assumptions, and budget context together with the structured planning lines below.',
+    'Produce an evidence-based scenario review. Do not make the final staffing or budget decision.',
+    '',
+    'Return exactly these sections:',
+    '1. Current staffing gap summary',
+    '2. Highest-risk role groups or campuses',
+    '3. Budget-limited vs market-limited issues',
+    '4. Scenario options and tradeoffs',
+    '5. Recommended sequencing for action',
+    '6. Questions for school leadership',
+    '',
+    'Context',
+    `- Organization: ${mod.orgName || 'Not set'}`,
+    `- Planning window: ${mod.planningWindow || 'Not set'}`,
+    `- Scenario name: ${mod.scenarioName || 'Not set'}`,
+    `- Budget context: ${trimText(mod.budgetContext || 'None entered', 220)}`,
+    `- Enrollment / service context: ${trimText(mod.enrollmentContext || 'None entered', 220)}`,
+    `- Assumptions: ${trimText(mod.assumptions || 'None entered', 220)}`,
+    `- Priority roles / constraints: ${trimText(mod.priorities || 'None entered', 220)}`,
+    '',
+    'Structured planning lines',
+    ...bulletList(scenarioRollup, '- No planning lines entered yet'),
+  ]);
+
+  setOutput('workforce', 'snapshot', snapshot);
+  setOutput('workforce', 'brief', brief);
+  setOutput('workforce', 'memo', memo);
+  setOutput('workforce', 'prompt', prompt);
+  renderSummaryChips('workforce', workforceSummaryChips());
+}
+
+function generatePipelineOutputs() {
+  const mod = state.pipeline;
+  const rows = filledRows('pipeline');
+  const metrics = pipelineMetrics();
+  const stageCounts = entriesDescending(countBy(rows, 'stage'));
+  const bottleneckCounts = entriesDescending(countBy(rows.filter(row => isFilled(row.bottleneck) && row.bottleneck !== 'None'), 'bottleneck')).slice(0, 5);
+  const slippingRows = rows
+    .filter(row => ['Slipping', 'Stalled'].includes(row.status))
+    .sort((a, b) => statusScore(b.status) - statusScore(a.status) || toNumber(b.days) - toNumber(a.days))
+    .slice(0, 10)
+    .map(row => `${row.role || 'Role'} • ${row.campus || 'Campus not set'} • stage: ${row.stage || 'n/a'} • count: ${toNumber(row.count)} • avg days: ${toNumber(row.days)} • bottleneck: ${trimText(row.bottleneck || 'Not set', 80)} • owner: ${row.owner || 'Unassigned'} • next: ${trimText(row.nextAction || 'Not set', 80)}`);
+  const pipelineRollup = rows.slice(0, 12).map(row => `${row.role || 'Role'} | campus: ${row.campus || 'n/a'} | stage: ${row.stage || 'n/a'} | count: ${toNumber(row.count)} | avg days: ${toNumber(row.days)} | source: ${row.source || 'n/a'} | status: ${row.status || 'n/a'} | bottleneck: ${trimText(row.bottleneck || 'None', 70)} | owner: ${row.owner || 'n/a'} | next: ${trimText(row.nextAction || 'None', 70)}`);
+
+  const summary = joinLines([
+    `${mod.orgName || 'School'} — Recruiting Pipeline Summary`,
+    `Hiring window: ${mod.hiringWindow || 'Not set'} | Priority roles: ${mod.priorityRoles || 'Not set'}`,
+    `Target time-to-fill: ${mod.targetTime || 'Not set'}`,
+    '',
+    'Pipeline snapshot',
+    `- Stage rows tracked: ${metrics.rows}`,
+    `- Candidates represented: ${metrics.candidateTotal}`,
+    `- Offers in play: ${metrics.offers}`,
+    `- Hires recorded: ${metrics.hires}`,
+    `- Slipping / stalled rows: ${metrics.slipping}`,
+    `- Weighted average days in stage: ${metrics.avgDays}`,
+    '',
+    'Stage totals',
+    ...bulletList(stageCounts.map(([label, count]) => `${label}: ${count} row(s)`), '- No stage data entered yet'),
+    '',
+    'Top bottlenecks',
+    ...bulletList(bottleneckCounts.map(([label, count]) => `${label}: ${count}`), '- No bottlenecks entered yet'),
+  ]);
+
+  const brief = joinLines([
+    'Bottleneck Brief',
+    `Decision cadence: ${mod.decisionCadence || 'Not set'}`,
+    `Current constraints: ${trimText(mod.constraints || 'None entered', 220)}`,
+    '',
+    'Rows needing attention',
+    ...bulletList(slippingRows, '- No slipping or stalled rows entered'),
+    '',
+    'What to ask this week',
+    '- Are delays coming from thin sourcing, delayed scheduling, slow references, or slow approvals?',
+    '- Which roles need executive attention now instead of another week in the queue?',
+    '- Which sources are working well enough to double down on?',
+  ]);
+
+  const memo = joinLines([
+    'Recruiting Action Memo',
+    `Use this for the weekly recruiting stand-up or principal update.`,
+    '',
+    'Recommended focus',
+    '- Clear stalled decisions first so the pipeline can move before more candidates go cold.',
+    '- Protect interview-panel time for hard-to-fill roles.',
+    '- Recheck offer approval timing against the target time-to-fill.',
+    '- Split true sourcing problems from process bottlenecks so the team does not apply the wrong fix.',
+    '',
+    'Pipeline rollup',
+    ...bulletList(pipelineRollup, '- No pipeline rows entered yet'),
+  ]);
+
+  const prompt = joinLines([
+    'You are assisting school HR with recruiting pipeline analytics and bottleneck review.',
+    'Review ATS exports, candidate trackers, interview notes, and the structured pipeline rows below.',
+    'Do not make the final hiring decision. Focus on pipeline health, bottlenecks, and next-step recommendations.',
+    '',
+    'Return exactly these sections:',
+    '1. Pipeline health summary',
+    '2. Slipping or stalled roles',
+    '3. Source and stage observations',
+    '4. Process bottlenecks vs sourcing bottlenecks',
+    '5. Recommended next actions by owner',
+    '6. Questions for leadership or hiring managers',
+    '',
+    'Context',
+    `- Organization: ${mod.orgName || 'Not set'}`,
+    `- Hiring window: ${mod.hiringWindow || 'Not set'}`,
+    `- Priority roles: ${mod.priorityRoles || 'Not set'}`,
+    `- Target time-to-fill: ${mod.targetTime || 'Not set'}`,
+    `- Decision cadence: ${mod.decisionCadence || 'Not set'}`,
+    `- Sourcing notes: ${trimText(mod.sourcingNotes || 'None entered', 220)}`,
+    `- Constraints: ${trimText(mod.constraints || 'None entered', 220)}`,
+    `- Leadership goals/questions: ${trimText(mod.goalNote || 'None entered', 220)}`,
+    '',
+    'Structured pipeline rows',
+    ...bulletList(pipelineRollup, '- No pipeline rows entered yet'),
+  ]);
+
+  setOutput('pipeline', 'summary', summary);
+  setOutput('pipeline', 'brief', brief);
+  setOutput('pipeline', 'memo', memo);
+  setOutput('pipeline', 'prompt', prompt);
+  renderSummaryChips('pipeline', pipelineSummaryChips());
+}
+
+function renderPremiumLists() {
+  Object.entries(PREMIUM).forEach(([moduleKey, items]) => {
+    const container = document.getElementById(moduleKey + 'PremiumList');
+    if (!container) return;
+    container.innerHTML = items.map(item => `<div class="premium-item">${escapeHtml(item)}</div>`).join('');
+  });
+}
+
+function updateActiveModuleUi() {
+  document.querySelectorAll('.tab-btn').forEach(button => {
+    button.classList.toggle('active', button.dataset.tab === state.meta.activeTab);
+  });
+  document.querySelectorAll('.section').forEach(section => {
+    section.classList.toggle('active', section.id === `section-${state.meta.activeTab}`);
+  });
+}
+
+function syncBoundInputs() {
+  document.querySelectorAll('[data-bind]').forEach(element => {
+    const value = getPath(state, element.dataset.bind);
+    const safeValue = value ?? '';
+    if (element.value !== safeValue) {
+      element.value = safeValue;
+    }
+  });
+}
+
+function renderRows(moduleKey) {
+  const module = MODULES[moduleKey];
+  const rowsKey = module.rowsKey;
+  const rows = state[moduleKey][rowsKey];
+  const container = document.getElementById(moduleKey + 'Rows');
+  if (!container) return;
+  container.innerHTML = '';
+  rows.forEach((row, index) => {
+    const card = document.createElement('div');
+    card.className = 'row-item';
+    const displayTitle = row[module.rowFields[0].key] || `${titleCase(module.rowsKey.slice(0, -1) || 'Row')} ${index + 1}`;
+    const filledCount = Object.values(row).filter(isFilled).length;
+    card.innerHTML = `
+      <div class="row-head">
+        <div>
+          <div class="row-title">${escapeHtml(displayTitle)}</div>
+          <div class="row-meta">${filledCount} field${filledCount === 1 ? '' : 's'} filled</div>
+        </div>
+        <button class="ghost row-remove" type="button" data-index="${index}">Remove</button>
+      </div>
+      <div class="row-grid">
+        ${module.rowFields.map(field => {
+          const rowValue = row[field.key] ?? '';
+          const wide = field.type === 'textarea' ? ' wide' : '';
+          if (field.type === 'select') {
+            return `
+              <div class="field row-field${wide}">
+                <label>${escapeHtml(field.label)}</label>
+                <select data-row-module="${moduleKey}" data-row-index="${index}" data-row-key="${field.key}">
+                  <option value="">Select</option>
+                  ${field.options.map(option => `<option value="${escapeHtml(option)}" ${rowValue === option ? 'selected' : ''}>${escapeHtml(option)}</option>`).join('')}
+                </select>
+              </div>`;
+          }
+          if (field.type === 'textarea') {
+            return `
+              <div class="field row-field${wide}">
+                <label>${escapeHtml(field.label)}</label>
+                <textarea data-row-module="${moduleKey}" data-row-index="${index}" data-row-key="${field.key}">${escapeHtml(rowValue)}</textarea>
+              </div>`;
+          }
+          return `
+            <div class="field row-field${wide}">
+              <label>${escapeHtml(field.label)}</label>
+              <input type="${field.type}" value="${escapeHtml(rowValue)}" data-row-module="${moduleKey}" data-row-index="${index}" data-row-key="${field.key}" />
+            </div>`;
+        }).join('')}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  container.querySelectorAll('[data-row-key]').forEach(element => {
+    const handler = event => {
+      const rowModule = event.target.dataset.rowModule;
+      const rowIndex = Number(event.target.dataset.rowIndex);
+      const rowKey = event.target.dataset.rowKey;
+      state[rowModule][MODULES[rowModule].rowsKey][rowIndex][rowKey] = event.target.value;
+      saveAndRender();
+    };
+    element.addEventListener('input', handler);
+    element.addEventListener('change', handler);
+  });
+
+  container.querySelectorAll('.row-remove').forEach(button => {
+    button.addEventListener('click', () => {
+      const index = Number(button.dataset.index);
+      const currentRows = state[moduleKey][rowsKey];
+      if (currentRows.length === 1) {
+        state[moduleKey][rowsKey] = [blankRow(moduleKey)];
+      } else {
+        currentRows.splice(index, 1);
+        if (!currentRows.length) {
+          currentRows.push(blankRow(moduleKey));
+        }
+      }
+      saveAndRender();
+      showToast('Row removed', `${MODULES[moduleKey].shortTitle} was updated.`);
+    });
+  });
+}
+
+function renderOutputs() {
+  generateRenewalOutputs();
+  generateInboxOutputs();
+  generateWorkforceOutputs();
+  generatePipelineOutputs();
+}
+
+function renderAll() {
+  syncBoundInputs();
+  MODULE_LIST.forEach(module => renderRows(module.key));
+  renderPremiumLists();
+  renderOutputs();
+  renderNav();
+  renderHeroSummary();
+  updateActiveModuleUi();
+}
+
+function saveAndRender() {
+  saveState();
+  renderAll();
+}
+
+function bindStaticInputs() {
+  document.querySelectorAll('[data-bind]').forEach(element => {
+    if (element.dataset.bound === '1') return;
+    const handler = event => {
+      setPath(state, element.dataset.bind, event.target.value);
+      saveAndRender();
+    };
+    element.addEventListener('input', handler);
+    element.addEventListener('change', handler);
+    element.dataset.bound = '1';
+  });
+}
+
+function activateTab(moduleKey, shouldScroll = false) {
+  state.meta.activeTab = moduleKey;
+  saveState();
+  renderAll();
+  if (shouldScroll) {
+    document.getElementById(`section-${moduleKey}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function exportJson() {
+  const now = new Date();
+  const stamp = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}-${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}`;
+  const payload = {
+    suite: 'Planning, Renewals & Analytics Tools',
+    version: '1.0',
+    exportedAt: now.toISOString(),
+    data: state
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  link.href = url;
+  link.download = `centum-hr-batch5-${stamp}.json`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  showToast('Export complete', 'Workspace data was saved as JSON.');
+}
+
+function importJsonFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = event => {
+    try {
+      const parsed = JSON.parse(String(event.target.result));
+      const candidate = parsed && typeof parsed === 'object' && parsed.data ? parsed.data : parsed;
+      state = hydrate(candidate);
+      saveState();
+      renderAll();
+      showToast('Import complete', 'Workspace data was loaded.');
+    } catch (error) {
+      console.error(error);
+      showToast('Import failed', 'That file could not be read as compatible JSON.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function loadSample(moduleKey) {
+  state[moduleKey] = hydrate({ [moduleKey]: SAMPLES[moduleKey] })[moduleKey];
+  saveAndRender();
+  showToast('Sample loaded', `${MODULES[moduleKey].shortTitle} sample data is now in the module.`);
+}
+
+function resetModule(moduleKey) {
+  if (!window.confirm(`Reset the ${MODULES[moduleKey].shortTitle} section?`)) return;
+  state[moduleKey] = blankModule(moduleKey);
+  saveAndRender();
+  showToast('Section reset', `${MODULES[moduleKey].shortTitle} is back to a clean state.`);
+}
+
+function clearAll() {
+  if (!window.confirm('Clear all saved data from this browser?')) return;
+  state = hydrate(defaultState());
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (error) {
+    console.warn('Could not clear local storage.', error);
+  }
+  renderAll();
+  showToast('Workspace cleared', 'All saved data in this browser has been reset.');
+}
+
+async function copyTarget(targetId) {
+  const element = document.getElementById(targetId);
+  if (!element) return;
+  const text = element.value || element.textContent || '';
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      element.classList.remove('hidden-copy');
+      element.select();
+      document.execCommand('copy');
+      element.classList.add('hidden-copy');
+    }
+    showToast('Copied', 'The requested output is now on your clipboard.');
+  } catch (error) {
+    console.error(error);
+    showToast('Copy failed', 'Your browser blocked clipboard access. Try selecting and copying manually.');
+  }
+}
+
+function showToast(title, message) {
+  const stack = document.getElementById('toastStack');
+  if (!stack) return;
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `<strong>${escapeHtml(title)}</strong><div>${escapeHtml(message)}</div>`;
+  stack.appendChild(toast);
+  window.setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(6px)';
+  }, 2800);
+  window.setTimeout(() => toast.remove(), 3400);
+}
+
+function initUi() {
+  bindStaticInputs();
+  document.querySelectorAll('.tab-btn').forEach(button => {
+    button.addEventListener('click', () => activateTab(button.dataset.tab, true));
+  });
+  document.querySelectorAll('[data-jump]').forEach(button => {
+    button.addEventListener('click', () => activateTab(button.dataset.jump, true));
+  });
+  document.querySelectorAll('.copy-btn').forEach(button => {
+    button.addEventListener('click', () => copyTarget(button.dataset.copyTarget));
+  });
+  document.getElementById('downloadData')?.addEventListener('click', exportJson);
+  document.getElementById('importData')?.addEventListener('click', () => document.getElementById('importFile')?.click());
+  document.getElementById('importFile')?.addEventListener('change', event => {
+    const file = event.target.files && event.target.files[0];
+    importJsonFile(file);
+    event.target.value = '';
+  });
+  document.getElementById('clearAll')?.addEventListener('click', clearAll);
+
+  MODULE_LIST.forEach(module => {
+    document.getElementById(module.key + 'AddRow')?.addEventListener('click', () => {
+      state[module.key][module.rowsKey].push(blankRow(module.key));
+      saveAndRender();
+      showToast('Row added', `${module.shortTitle} has a new blank row.`);
+    });
+    document.getElementById(module.key + 'Sample')?.addEventListener('click', () => loadSample(module.key));
+    document.getElementById(module.key + 'Reset')?.addEventListener('click', () => resetModule(module.key));
+  });
+
+  document.addEventListener('keydown', event => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's') {
+      event.preventDefault();
+      exportJson();
+    }
+  });
+}
+
+initUi();
+renderAll();
+
+  </script></div></div></body>
+</html>

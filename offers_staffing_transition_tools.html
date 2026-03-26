@@ -1,0 +1,3261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Centum HR Dashboard | Offers, Staffing &amp; Transition</title>
+<style>
+    :root {
+      --bg: #FAFCFE;
+      --surface: #FFFFFF;
+      --soft: #E9F2FB;
+      --tint: #CCDFF4;
+      --primary: #155AC3;
+      --sky: #4A99E8;
+      --teal: #149698;
+      --success: #57A92B;
+      --warn: #E2A33A;
+      --heading: #15304B;
+      --text: #32436C;
+      --muted: #6B82A1;
+      --border: #D7E4F2;
+      --error: #C95E5B;
+      --shadow: 0 12px 28px rgba(21, 48, 75, 0.07);
+      --shadow-soft: 0 8px 20px rgba(21, 48, 75, 0.04);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(74,153,232,0.10), transparent 26%),
+        linear-gradient(180deg, #F7FBFF 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.52;
+    }
+
+    .shell {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 26px 22px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255,255,255,0.97), rgba(233,242,251,0.96));
+      border: 1px solid rgba(215,228,242,0.98);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      padding: 34px 34px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      bottom: -140px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(74,153,232,0.17) 0%, rgba(74,153,232,0.05) 46%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(21,90,195,0.09);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      color: var(--heading);
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(32px, 4.2vw, 50px);
+      margin-top: 16px;
+      max-width: 980px;
+    }
+
+    h2 {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    p { margin: 0; }
+
+    .subhead {
+      max-width: 1020px;
+      font-size: 17px;
+      color: var(--text);
+      margin-top: 14px;
+    }
+
+    .hero-grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+    }
+
+    .panel {
+      background: rgba(255,255,255,0.82);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .panel p + p { margin-top: 10px; }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .mini-card {
+      padding: 14px 15px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFEFF 100%);
+      box-shadow: 0 8px 18px rgba(21,48,75,0.03);
+    }
+
+    .mini-card strong {
+      display: block;
+      color: var(--heading);
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .hero-actions, .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .button, button {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .button:hover, button:hover { transform: translateY(-1px); }
+
+    .button.primary, .primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 10px 18px rgba(21,90,195,0.22);
+    }
+
+    .button.secondary, .secondary {
+      background: #FFFFFF;
+      color: var(--heading);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .button.soft, .soft-btn {
+      background: rgba(21,90,195,0.08);
+      color: var(--primary);
+    }
+
+    .button.ghost, .ghost {
+      background: rgba(255,255,255,0.66);
+      color: var(--text);
+      border: 1px dashed var(--border);
+    }
+
+    .button.warn, .warn {
+      background: rgba(201,94,91,0.10);
+      color: var(--error);
+      border: 1px solid rgba(201,94,91,0.16);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(21,48,75,0.04);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sky);
+      flex: 0 0 auto;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+      position: sticky;
+      top: 10px;
+      z-index: 12;
+      padding: 10px;
+      border-radius: 18px;
+      background: rgba(250,252,254,0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(215,228,242,0.94);
+      box-shadow: 0 8px 18px rgba(21,48,75,0.04);
+    }
+
+    .tab-btn {
+      background: white;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 220px;
+      gap: 4px;
+      box-shadow: 0 6px 14px rgba(21,48,75,0.03);
+    }
+
+    .tab-btn .label {
+      font-size: 14px;
+      color: var(--heading);
+      font-weight: 800;
+    }
+
+    .tab-btn .desc {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(180deg, rgba(21,90,195,0.10), rgba(74,153,232,0.05));
+      border-color: rgba(21,90,195,0.25);
+      box-shadow: 0 10px 18px rgba(21,90,195,0.12);
+    }
+
+    .section {
+      display: none;
+      margin-top: 20px;
+      padding-top: 10px;
+      scroll-margin-top: 110px;
+    }
+
+    .section.active { display: block; }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(20,150,152,0.09);
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFEFF 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stat .num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--heading);
+      margin-bottom: 4px;
+    }
+
+    .stat .label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .stat .desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(360px, 0.88fr);
+      gap: 18px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .helper {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .notice {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(21,90,195,0.12);
+      background: rgba(233,242,251,0.72);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .notice.warn {
+      border-color: rgba(201,94,91,0.18);
+      background: rgba(201,94,91,0.07);
+      color: var(--text);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .field-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      padding: 12px 13px;
+      font: inherit;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: inset 0 1px 2px rgba(21,48,75,0.02);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(21,90,195,0.40);
+      box-shadow: 0 0 0 4px rgba(21,90,195,0.08);
+    }
+
+    textarea {
+      min-height: 126px;
+      resize: vertical;
+    }
+
+    textarea.small { min-height: 88px; }
+    textarea.tall { min-height: 160px; }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(215,228,242,0.0), rgba(215,228,242,1), rgba(215,228,242,0.0));
+      margin: 18px 0;
+    }
+
+    .row-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .row-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFEFF 100%);
+      padding: 16px;
+      box-shadow: 0 6px 14px rgba(21,48,75,0.03);
+    }
+
+    .row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .row-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--heading);
+    }
+
+    .link-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .link-btn.danger { color: var(--error); }
+
+    .output-box {
+      white-space: pre-wrap;
+      background: linear-gradient(180deg, rgba(233,242,251,0.46), rgba(255,255,255,0.92));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      font-size: 14px;
+      color: var(--text);
+      min-height: 132px;
+      max-height: 460px;
+      overflow: auto;
+    }
+
+    .output-box::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    .output-box::-webkit-scrollbar-thumb {
+      background: rgba(107,130,161,0.35);
+      border-radius: 999px;
+      border: 2px solid rgba(255,255,255,0.9);
+    }
+
+    .output-box::-webkit-scrollbar-track {
+      background: rgba(233,242,251,0.55);
+      border-radius: 999px;
+    }
+
+    .hidden-copy {
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+      opacity: 0;
+      pointer-events: none;
+      height: 0;
+      width: 0;
+    }
+
+    .premium-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .premium-item {
+      display: grid;
+      grid-template-columns: 10px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 12px 13px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.88);
+    }
+
+    .premium-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--sky);
+      margin-top: 5px;
+    }
+
+    .micro {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .footer-note {
+      margin-top: 26px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    button:focus-visible, .button:focus-visible, .tab-btn:focus-visible, .link-btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(21,90,195,0.12);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #9AAECC;
+    }
+
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+
+    .status-item {
+      padding: 14px 15px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(233,242,251,0.72));
+      box-shadow: 0 10px 22px rgba(21,48,75,0.04);
+    }
+
+    .status-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .status-value {
+      font-size: 15px;
+      color: var(--heading);
+      font-weight: 800;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .workspace-card {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(252,254,255,0.92));
+      box-shadow: 0 10px 22px rgba(21,48,75,0.04);
+    }
+
+    .workspace-card .kicker {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .workspace-card .value {
+      font-size: 30px;
+      line-height: 1;
+      font-weight: 900;
+      color: var(--heading);
+      margin-bottom: 8px;
+    }
+
+    .workspace-card .sub {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .tab-meta {
+      width: 100%;
+      margin-top: 4px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(21,90,195,0.12);
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--primary);
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .module-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .summary-chip {
+      min-width: 148px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 16px rgba(21,48,75,0.03);
+    }
+
+    .summary-chip .chip-label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+    }
+
+    .summary-chip .chip-value {
+      display: block;
+      font-size: 16px;
+      color: var(--heading);
+      font-weight: 900;
+    }
+
+    .card.is-output::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, rgba(21,90,195,0.9), rgba(74,153,232,0.45));
+    }
+
+    .card.is-prompt::before {
+      background: linear-gradient(90deg, rgba(20,150,152,0.78), rgba(74,153,232,0.42));
+    }
+
+    .toast-stack {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      display: grid;
+      gap: 10px;
+      z-index: 80;
+      pointer-events: none;
+    }
+
+    .toast {
+      max-width: 360px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.98);
+      color: var(--heading);
+      box-shadow: 0 20px 40px rgba(21,48,75,0.12);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .toast span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1120px) {
+      .hero-grid, .grid-two {
+        grid-template-columns: 1fr;
+      }
+      .stats, .workspace-grid, .status-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 780px) {
+      .shell { padding: 18px 14px 50px; }
+      .hero { padding: 24px 20px; border-radius: 24px; }
+      .nav { position: static; }
+      .tab-btn { min-width: 100%; }
+      .field-grid, .field-grid.three, .field-grid.four, .mini-grid, .stats, .workspace-grid, .status-strip {
+        grid-template-columns: 1fr;
+      }
+      .panel, .card, .stat { padding: 18px; }
+      .section-head { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+<style>
+    .user-hidden { display: none !important; }
+    </style>
+<style>
+  :root {
+    --app-bg: #F4F8FF;
+    --app-bg-2: #ECF3FF;
+    --app-surface: #FFFFFF;
+    --app-surface-soft: rgba(255,255,255,0.84);
+    --app-line: #D8E5F6;
+    --app-line-strong: #C4D7F1;
+    --app-ink: #15304B;
+    --app-muted: #607998;
+    --app-blue: #2563EB;
+    --app-blue-2: #5DA8FF;
+    --app-blue-soft: #EAF2FF;
+    --app-shadow: 0 24px 48px rgba(34, 76, 150, 0.10);
+    --app-shadow-soft: 0 14px 30px rgba(34, 76, 150, 0.07);
+    --app-radius-xl: 28px;
+    --app-radius-lg: 20px;
+    --app-radius-md: 16px;
+    --app-radius-sm: 12px;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top left, rgba(93,168,255,0.14), transparent 24%),
+      radial-gradient(circle at top right, rgba(37,99,235,0.08), transparent 24%),
+      linear-gradient(180deg, var(--app-bg) 0%, var(--app-bg-2) 100%);
+  }
+
+  .app-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .app-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 24px 18px 20px;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(22px);
+    border-right: 1px solid rgba(216,229,246,0.95);
+    box-shadow: inset -1px 0 0 rgba(255,255,255,0.75);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .brand-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 14px 16px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(234,242,255,0.95), rgba(255,255,255,0.92));
+    border: 1px solid rgba(216,229,246,0.98);
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--app-blue) 0%, var(--app-blue-2) 100%);
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    box-shadow: 0 12px 24px rgba(37,99,235,0.22);
+    flex-shrink: 0;
+  }
+
+  .brand-text strong {
+    display: block;
+    color: var(--app-ink);
+    font-size: 1rem;
+  }
+
+  .brand-text span {
+    display: block;
+    color: var(--app-muted);
+    font-size: 0.82rem;
+    margin-top: 2px;
+  }
+
+  .sidebar-group {
+    display: grid;
+    gap: 8px;
+  }
+
+  .sidebar-group-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6F86A6;
+    padding: 0 10px;
+  }
+
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--app-ink);
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    border: 1px solid transparent;
+  }
+
+  .sidebar-link:hover {
+    transform: translateY(-1px);
+    background: rgba(234,242,255,0.85);
+    border-color: rgba(196,215,241,0.9);
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .sidebar-link.current {
+    background: linear-gradient(180deg, rgba(234,242,255,0.96), rgba(255,255,255,0.98));
+    border-color: rgba(196,215,241,0.98);
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .nav-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba(37,99,235,0.10);
+    color: var(--app-blue);
+    font-size: 0.86rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .sidebar-link.current .nav-icon {
+    background: linear-gradient(135deg, var(--app-blue) 0%, var(--app-blue-2) 100%);
+    color: #fff;
+  }
+
+  .nav-copy strong {
+    display: block;
+    color: var(--app-ink);
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+
+  .nav-copy span {
+    display: block;
+    color: var(--app-muted);
+    font-size: 0.78rem;
+    margin-top: 2px;
+  }
+
+  .sidebar-sub-link {
+    display: block;
+    padding: 9px 12px 9px 16px;
+    border-radius: 14px;
+    color: var(--app-muted);
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    font-size: 0.9rem;
+  }
+
+  .sidebar-sub-link:hover {
+    color: var(--app-ink);
+    background: rgba(255,255,255,0.88);
+    border-color: rgba(216,229,246,0.96);
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 14px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(244,248,255,0.98));
+    border: 1px solid rgba(216,229,246,0.98);
+    color: var(--app-muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .app-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    background: rgba(247,250,255,0.86);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(216,229,246,0.95);
+  }
+
+  .topbar-left,
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .breadcrumbs {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--app-muted);
+    font-size: 0.9rem;
+    min-width: 0;
+  }
+
+  .breadcrumbs strong {
+    color: var(--app-ink);
+    font-weight: 700;
+  }
+
+  .crumb-sep {
+    color: #9AB0C9;
+  }
+
+  .chrome-btn,
+  .home-link,
+  .back-link,
+  .workspace-switcher,
+  .endcap-link,
+  .endcap-button {
+    font: inherit;
+  }
+
+  .chrome-btn,
+  .endcap-link,
+  .endcap-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(196,215,241,0.98);
+    background: rgba(255,255,255,0.95);
+    color: var(--app-ink);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    box-shadow: 0 10px 18px rgba(37,99,235,0.05);
+  }
+
+  .chrome-btn:hover,
+  .endcap-link:hover,
+  .endcap-button:hover {
+    transform: translateY(-1px);
+    background: rgba(234,242,255,0.92);
+    border-color: rgba(37,99,235,0.22);
+    box-shadow: 0 14px 24px rgba(37,99,235,0.10);
+  }
+
+  .home-link,
+  .endcap-link.primary {
+    background: linear-gradient(135deg, var(--app-blue) 0%, var(--app-blue-2) 100%);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 16px 26px rgba(37,99,235,0.20);
+  }
+
+  .page-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 12px;
+    border-radius: 999px;
+    background: rgba(234,242,255,0.9);
+    border: 1px solid rgba(196,215,241,0.95);
+    color: var(--app-blue);
+    font-weight: 700;
+    font-size: 0.86rem;
+  }
+
+  .workspace-switcher-wrap {
+    position: relative;
+  }
+
+  .workspace-switcher {
+    min-width: 220px;
+    padding: 10px 40px 10px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(196,215,241,0.98);
+    background: rgba(255,255,255,0.95);
+    color: var(--app-ink);
+    box-shadow: 0 10px 18px rgba(37,99,235,0.05);
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .workspace-switcher-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--app-muted);
+    pointer-events: none;
+    font-size: 0.85rem;
+  }
+
+  .workspace-scroll {
+    flex: 1;
+    padding: 26px 24px 72px;
+  }
+
+  .workspace-scroll > .shell,
+  .workspace-scroll > .page {
+    max-width: 1460px;
+    margin: 0 auto;
+  }
+
+  .workspace-scroll > .shell {
+    padding: 0 10px 0;
+  }
+
+  .workspace-scroll > .page {
+    padding: 0 10px 0;
+  }
+
+  .hero {
+    border-radius: 30px;
+    box-shadow: var(--app-shadow);
+  }
+
+  .nav {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .tab-btn {
+    background: rgba(255,255,255,0.95) !important;
+    border: 1px solid rgba(216,229,246,0.98) !important;
+    border-radius: 20px !important;
+    padding: 18px !important;
+    box-shadow: var(--app-shadow-soft);
+    min-height: 100%;
+    text-align: left;
+  }
+
+  .tab-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--app-shadow);
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(180deg, rgba(234,242,255,0.98), rgba(255,255,255,0.99)) !important;
+    border-color: rgba(37,99,235,0.22) !important;
+  }
+
+  .tab-btn .label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--app-ink);
+    margin-bottom: 6px;
+  }
+
+  .tab-btn .desc {
+    display: block;
+    color: var(--app-muted);
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .section,
+  .card,
+  .panel,
+  .mini-card {
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .endcap-nav {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: flex-end;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 1200px) {
+    .app-shell {
+      grid-template-columns: 1fr;
+    }
+
+    .app-sidebar {
+      position: static;
+      height: auto;
+      border-right: 0;
+      border-bottom: 1px solid rgba(216,229,246,0.95);
+      padding-bottom: 18px;
+    }
+
+    .sidebar-group.workspace-links {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      display: grid;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .topbar {
+      padding: 16px 16px;
+    }
+
+    .workspace-scroll {
+      padding: 18px 14px 56px;
+    }
+
+    .workspace-scroll > .shell,
+    .workspace-scroll > .page {
+      padding: 0;
+    }
+
+    .workspace-switcher {
+      min-width: 100%;
+    }
+  }
+</style>
+<style>
+.hero > .pill-row { display: none !important; }
+</style></head>
+<body><div class="app-shell">
+<aside class="app-sidebar">
+<div class="brand-block">
+<div class="brand-mark">HR</div>
+<div class="brand-text"><strong>Centum HR</strong><span>Offers, Staffing &amp; Transition</span></div>
+</div>
+<div class="sidebar-group workspace-links">
+<div class="sidebar-group-title">Workspaces</div>
+<a class="sidebar-link" href="index.html">
+<span class="nav-icon">⌂</span>
+<span class="nav-copy"><strong>Dashboard</strong><span>Start here</span></span>
+</a><a class="sidebar-link" href="resume_review_workspace.html">
+<span class="nav-icon">RR</span>
+<span class="nav-copy"><strong>Resume Review</strong><span>Screen resumes</span></span>
+</a><a class="sidebar-link" href="hiring_onboarding_tools.html">
+<span class="nav-icon">HO</span>
+<span class="nav-copy"><strong>Hiring &amp; Onboarding</strong><span>Recruit and onboard</span></span>
+</a><a class="sidebar-link" href="case_communication_performance_tools.html">
+<span class="nav-icon">CP</span>
+<span class="nav-copy"><strong>Cases &amp; Performance</strong><span>Notes and reviews</span></span>
+</a><a class="sidebar-link" href="retention_policy_leave_tools.html">
+<span class="nav-icon">RP</span>
+<span class="nav-copy"><strong>Retention, Policy &amp; Leave</strong><span>Retention and policy</span></span>
+</a><a aria-current="page" class="sidebar-link current" href="offers_staffing_transition_tools.html">
+<span class="nav-icon">OS</span>
+<span class="nav-copy"><strong>Offers, Staffing &amp; Transition</strong><span>Offers and staffing</span></span>
+</a><a class="sidebar-link" href="planning_renewal_analytics_tools.html">
+<span class="nav-icon">PA</span>
+<span class="nav-copy"><strong>Planning, Renewals &amp; Analytics</strong><span>Planning and pipeline</span></span>
+</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">On this page</div>
+<a class="sidebar-sub-link" href="#section-offer">Offers</a>
+<a class="sidebar-sub-link" href="#section-vacancy">Vacancy coverage</a>
+<a class="sidebar-sub-link" href="#section-training">Training</a>
+<a class="sidebar-sub-link" href="#section-offboard">Offboarding</a>
+</div>
+<div class="sidebar-footer">Use Home to return to the main dashboard at any time, or Back to return to the page you opened previously.</div>
+</aside>
+<div class="app-main">
+<header class="topbar">
+<div class="topbar-left">
+<button class="chrome-btn back-link" onclick="centumGoBack()" type="button">← Back</button>
+<a class="chrome-btn home-link" href="index.html">Home</a>
+<div class="breadcrumbs"><span>Dashboard</span><span class="crumb-sep">/</span><strong>Offers, Staffing &amp; Transition</strong></div>
+</div>
+<div class="topbar-right">
+<div class="page-chip">4 tools</div>
+<label class="workspace-switcher-wrap"><span class="sr-only">Jump to workspace</span><select class="workspace-switcher" onchange="if(this.value) window.location.href=this.value;"><option value="">Jump to workspace</option>
+<option value="index.html">Dashboard</option>
+<option value="resume_review_workspace.html">Resume Review</option>
+<option value="hiring_onboarding_tools.html">Hiring &amp; Onboarding</option>
+<option value="case_communication_performance_tools.html">Cases &amp; Performance</option>
+<option value="retention_policy_leave_tools.html">Retention, Policy &amp; Leave</option>
+<option selected="selected" value="offers_staffing_transition_tools.html">Offers, Staffing &amp; Transition</option>
+<option value="planning_renewal_analytics_tools.html">Planning, Renewals &amp; Analytics</option></select></label>
+</div>
+</header>
+<main class="workspace-scroll"><div class="shell">
+<section class="hero">
+<div class="eyebrow user-hidden">Standalone local-first suite</div>
+<h1>Offers, Staffing &amp; Transition</h1>
+<p class="subhead">Prepare offers, track coverage, training, and offboarding.</p>
+<div class="pill-row user-hidden">
+<div class="pill"><span class="dot"></span>No direct AI connection inside the file</div>
+<div class="pill"><span class="dot"></span>Each module still generates a copy-ready Gemini prompt</div>
+<div class="pill"><span class="dot"></span>Human review stays required for compensation and exits</div>
+</div>
+<div class="hero-grid">
+<div class="panel">
+<h3>Start here</h3>
+<p>1. Choose a tool from the tabs.</p><p>2. Fill in the fields or load sample data.</p><p>3. Copy the note, checklist, plan, or prompt you need.</p><div class="hero-actions">
+<button class="button primary" data-jump="offer">Start with offer builder</button>
+<button class="button secondary" data-jump="vacancy">Go to vacancy planner</button>
+<button class="button secondary" id="downloadData">Export saved JSON</button>
+<button class="button soft" id="importData">Import JSON</button>
+<button class="button ghost" id="clearAll">Clear all saved data</button>
+<input accept="application/json" class="hidden-copy" id="importFile" type="file"/>
+</div>
+</div>
+<div class="panel">
+<h3>Tools on this page</h3>
+<p class="helper">A live snapshot of what has been entered so far, so this suite feels like one HR workspace rather than four separate forms.</p>
+<div class="status-strip">
+<div class="status-item">
+<div class="status-label">Storage</div>
+<div class="status-value" id="summaryStorage">Saved in this browser</div>
+</div>
+<div class="status-item">
+<div class="status-label">Last saved</div>
+<div class="status-value" id="summaryLastSaved">Not yet</div>
+</div>
+<div class="status-item">
+<div class="status-label">Active module</div>
+<div class="status-value" id="summaryActiveModule">Offer &amp; Compensation</div>
+</div>
+</div>
+<div class="workspace-grid">
+<div class="workspace-card">
+<div class="kicker">Tracked rows</div>
+<div class="value" id="sumTotalRows">0</div>
+<div class="sub" id="sumTotalRowsSub">Across offers, vacancy actions, compliance rows, and transition tasks.</div>
+</div>
+<div class="workspace-card">
+<div class="kicker">Approvals pending</div>
+<div class="value" id="sumPendingApprovals">0</div>
+<div class="sub" id="sumPendingApprovalsSub">Offer items still waiting on approval or revision.</div>
+</div>
+<div class="workspace-card">
+<div class="kicker">Risk / overdue items</div>
+<div class="value" id="sumRiskItems">0</div>
+<div class="sub" id="sumRiskItemsSub">Vacancy deadlines and training gaps that need attention.</div>
+</div>
+<div class="workspace-card">
+<div class="kicker">Transition tasks open</div>
+<div class="value" id="sumTransitionTasks">0</div>
+<div class="sub" id="sumTransitionTasksSub">Open offboarding or handoff steps still in flight.</div>
+</div>
+</div>
+<div class="divider"></div>
+<h3>What's inside</h3>
+<div class="mini-grid">
+<div class="mini-card"><strong>Offer &amp; Compensation Builder</strong>Approval memo, candidate-facing summary, package checklist, and fairness notes.</div>
+<div class="mini-card"><strong>Vacancy &amp; Coverage Planner</strong>Role-risk brief, coverage timeline, recruiting actions, and leader update.</div>
+<div class="mini-card"><strong>Training &amp; Compliance Planner</strong>Completion matrix, reminders, rollout plan, and audit-ready notes.</div>
+<div class="mini-card"><strong>Offboarding &amp; Transition Assistant</strong>Checklist, knowledge-transfer brief, access reminders, and communication pack.</div>
+</div>
+<div class="notice user-hidden">This file is designed so schools without AI can still get real value immediately. Schools on a premium/API version can later plug the same modules into model-backed endpoints without changing the HR workflow.</div>
+</div>
+</div>
+</section>
+<nav aria-label="Offers, Staffing &amp; Transition tools" class="nav">
+<button class="tab-btn active" data-tab="offer"><span class="label">Offer &amp; Compensation</span><span class="desc">Approval memo, package checklist, candidate summary</span><span class="tab-meta" id="navOfferMeta">No offer items yet</span></button>
+<button class="tab-btn" data-tab="vacancy"><span class="label">Vacancy &amp; Coverage</span><span class="desc">Coverage actions, recruiting plan, leader update</span><span class="tab-meta" id="navVacancyMeta">No vacancy actions yet</span></button>
+<button class="tab-btn" data-tab="training"><span class="label">Training &amp; Compliance</span><span class="desc">Tracker, reminders, audit brief</span><span class="tab-meta" id="navTrainingMeta">No compliance rows yet</span></button>
+<button class="tab-btn" data-tab="offboard"><span class="label">Offboarding &amp; Transition</span><span class="desc">Checklist, knowledge transfer, communication pack</span><span class="tab-meta" id="navOffboardMeta">No transition tasks yet</span></button>
+</nav>
+<section class="section active" id="section-offer">
+<div class="section-head">
+<div>
+<h2>Offer &amp; Compensation Builder</h2>
+<p>Structure internal approval notes, compensation details, and candidate-facing summary language so HR can move from verbal alignment to a cleaner final offer process.</p>
+</div>
+<div class="badge">Approval workflow</div>
+</div>
+<div class="stats user-hidden">
+<div class="stat"><div class="num">3</div><div class="label">Local outputs</div><div class="desc">Offer memo, candidate summary, and approval checklist plus Gemini prompt.</div></div>
+<div class="stat"><div class="num">Non-binding</div><div class="label">Draft style</div><div class="desc">Keeps candidate messaging separate from the final signed contract.</div></div>
+<div class="stat"><div class="num">Equity-aware</div><div class="label">Review lens</div><div class="desc">Supports internal-equity and budget notes without automating the decision.</div></div>
+<div class="stat"><div class="num">API-ready</div><div class="label">Premium path</div><div class="desc">Later endpoint can draft letters and review package consistency.</div></div>
+</div>
+<div class="module-summary" id="offerModuleSummary"></div>
+<div class="grid-two">
+<div class="stack">
+<section class="card">
+<h3>Offer setup</h3>
+<p class="helper">Use this for internal package planning and approval flow. Keep the official contract or offer letter as the final authority.</p>
+<div class="notice warn">Guardrail: this module should help HR prepare and communicate an offer, but final compensation and hiring decisions should remain human-approved and policy-aligned.</div>
+<div class="field-grid three" style="margin-top:14px;">
+<div class="field"><label for="offerOrgName">School / organization</label><input id="offerOrgName" type="text"/></div>
+<div class="field"><label for="offerCampus">Campus</label><input id="offerCampus" type="text"/></div>
+<div class="field"><label for="offerCandidate">Candidate</label><input id="offerCandidate" type="text"/></div>
+</div>
+<div class="field-grid three">
+<div class="field"><label for="offerRole">Role title</label><input id="offerRole" type="text"/></div>
+<div class="field"><label for="offerEmploymentType">Employment type</label><select id="offerEmploymentType"><option>Full-time</option><option>Part-time</option><option>Seasonal / temporary</option><option>Consulting / stipend</option></select></div>
+<div class="field"><label for="offerStage">Offer stage</label><select id="offerStage"><option>Draft</option><option>Pending approval</option><option>Ready to send</option><option>Sent</option><option>Under negotiation</option><option>Accepted</option></select></div>
+</div>
+<div class="field-grid four">
+<div class="field"><label for="offerHiringManager">Hiring manager</label><input id="offerHiringManager" type="text"/></div>
+<div class="field"><label for="offerHrOwner">HR owner</label><input id="offerHrOwner" type="text"/></div>
+<div class="field"><label for="offerStartDate">Target start date</label><input id="offerStartDate" type="date"/></div>
+<div class="field"><label for="offerPayType">Pay structure</label><select id="offerPayType"><option>Annual salary</option><option>Hourly</option><option>Stipend</option><option>Mixed package</option></select></div>
+</div>
+<div class="field-grid three">
+<div class="field"><label for="offerComp">Compensation proposal</label><input id="offerComp" placeholder="Example: $54,000 base + $2,000 stipend" type="text"/></div>
+<div class="field"><label for="offerBudgetCode">Budget code / funding note</label><input id="offerBudgetCode" type="text"/></div>
+<div class="field"><label for="offerBenefits">Benefits / contract note</label><input id="offerBenefits" placeholder="Example: Standard faculty benefits after eligibility date" type="text"/></div>
+</div>
+<div class="field-grid">
+<div class="field"><label for="offerInternalEquity">Internal equity / rationale note</label><textarea class="small" id="offerInternalEquity"></textarea></div>
+<div class="field"><label for="offerContingencies">Contingencies / required checks</label><textarea class="small" id="offerContingencies"></textarea></div>
+</div>
+<div class="field-grid">
+<div class="field"><label for="offerNegotiation">Candidate questions / negotiation notes</label><textarea id="offerNegotiation"></textarea></div>
+<div class="field"><label for="offerManagerNotes">Manager or approver notes</label><textarea id="offerManagerNotes"></textarea></div>
+</div>
+</section>
+<section class="card">
+<h3>Tracked package items and approvals</h3>
+<p class="helper">Add one row per comp component, approval step, contingency, or contract note so HR can see what is already settled versus still in motion.</p>
+<div class="row-list" id="offerItemRows"></div>
+<div class="card-actions">
+<button class="secondary" id="offerAddItem">Add item row</button>
+<button class="soft-btn" id="offerSample">Load sample data</button>
+<button class="ghost" id="offerReset">Reset section</button>
+</div>
+</section>
+</div>
+<div class="stack">
+<section class="card is-output">
+<h3>Internal offer memo</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="offerMemoOutput">Copy offer memo</button></div>
+<textarea class="hidden-copy" id="offerMemoOutput" readonly=""></textarea>
+<div class="output-box" id="offerMemoPretty"></div>
+</section>
+<section class="card is-output">
+<h3>Candidate-facing offer summary</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="offerSummaryOutput">Copy candidate summary</button></div>
+<textarea class="hidden-copy" id="offerSummaryOutput" readonly=""></textarea>
+<div class="output-box" id="offerSummaryPretty"></div>
+</section>
+<section class="card is-output">
+<h3>Approval checklist</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="offerChecklistOutput">Copy checklist</button></div>
+<textarea class="hidden-copy" id="offerChecklistOutput" readonly=""></textarea>
+<div class="output-box" id="offerChecklistPretty"></div>
+</section>
+<section class="card is-output is-prompt">
+<h3>Prompt for Gemini</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="offerPromptOutput">Copy prompt</button></div>
+<textarea class="hidden-copy" id="offerPromptOutput" readonly=""></textarea>
+<div class="output-box" id="offerPromptPretty"></div>
+</section>
+<section class="card user-hidden">
+<h3>Premium/API feature path</h3>
+<div class="premium-list user-hidden" id="offerPremiumList"></div>
+</section>
+</div>
+</div>
+</section>
+<section class="section" id="section-vacancy">
+<div class="section-head">
+<div>
+<h2>Vacancy &amp; Coverage Planner</h2>
+<p>Keep open roles, student-service impact, temporary coverage, and recruiting actions in one place so HR and school leaders can see what is at risk and what needs to happen next.</p>
+</div>
+<div class="badge">Staffing continuity</div>
+</div>
+<div class="stats user-hidden">
+<div class="stat"><div class="num">3</div><div class="label">Local outputs</div><div class="desc">Vacancy brief, coverage &amp; recruiting plan, and leader update plus Gemini prompt.</div></div>
+<div class="stat"><div class="num">School-ready</div><div class="label">Coverage focus</div><div class="desc">Built for class coverage, student-service continuity, and urgent hiring visibility.</div></div>
+<div class="stat"><div class="num">Action-led</div><div class="label">Operating style</div><div class="desc">Outputs highlight open actions, due dates, and escalation needs instead of abstract analysis.</div></div>
+<div class="stat"><div class="num">API-ready</div><div class="label">Premium path</div><div class="desc">Later endpoint can score urgency, summarize applicants, and suggest coverage scenarios.</div></div>
+</div>
+<div class="module-summary" id="vacancyModuleSummary"></div>
+<div class="grid-two">
+<div class="stack">
+<section class="card">
+<h3>Vacancy setup</h3>
+<p class="helper">Use this to capture the impact of an open role and keep recruiting plus temporary coverage actions aligned.</p>
+<div class="field-grid three">
+<div class="field"><label for="vacSchoolName">School / organization</label><input id="vacSchoolName" type="text"/></div>
+<div class="field"><label for="vacCampus">Campus</label><input id="vacCampus" type="text"/></div>
+<div class="field"><label for="vacRole">Role title</label><input id="vacRole" type="text"/></div>
+</div>
+<div class="field-grid three">
+<div class="field"><label for="vacDepartment">Department / team</label><input id="vacDepartment" type="text"/></div>
+<div class="field"><label for="vacGradeBand">Grade band / population</label><input id="vacGradeBand" type="text"/></div>
+<div class="field"><label for="vacReason">Vacancy reason</label><select id="vacReason"><option>New role</option><option>Resignation</option><option>Leave coverage</option><option>Internal transfer</option><option>Urgent vacancy</option><option>Growth / expansion</option></select></div>
+</div>
+<div class="field-grid four">
+<div class="field"><label for="vacPriority">Priority</label><select id="vacPriority"><option>Standard</option><option>High</option><option>Critical</option></select></div>
+<div class="field"><label for="vacTargetFill">Target fill date</label><input id="vacTargetFill" type="date"/></div>
+<div class="field"><label for="vacOwner">HR owner</label><input id="vacOwner" type="text"/></div>
+<div class="field"><label for="vacHiringManager">Hiring manager</label><input id="vacHiringManager" type="text"/></div>
+</div>
+<div class="field-grid">
+<div class="field"><label for="vacStudentsImpacted">Student / service impact</label><textarea id="vacStudentsImpacted"></textarea></div>
+<div class="field"><label for="vacCurrentCoverage">Current temporary coverage plan</label><textarea id="vacCurrentCoverage"></textarea></div>
+</div>
+<div class="field-grid">
+<div class="field"><label for="vacCertifications">Critical credentials or must-haves</label><textarea class="small" id="vacCertifications"></textarea></div>
+<div class="field"><label for="vacSourcingPlan">Sourcing channels / recruiting plan</label><textarea class="small" id="vacSourcingPlan"></textarea></div>
+</div>
+<div class="field-grid">
+<div class="field"><label for="vacRiskNote">Risk note / escalation context</label><textarea id="vacRiskNote"></textarea></div>
+<div class="field"><label for="vacLeaderAsk">Leader decisions or support needed</label><textarea id="vacLeaderAsk"></textarea></div>
+</div>
+</section>
+<section class="card">
+<h3>Coverage and recruiting actions</h3>
+<p class="helper">Add one row per coverage step, sourcing action, interview step, or leader ask so the vacancy moves with visible ownership.</p>
+<div class="row-list" id="vacancyActionRows"></div>
+<div class="card-actions">
+<button class="secondary" id="vacAddAction">Add action row</button>
+<button class="soft-btn" id="vacSample">Load sample data</button>
+<button class="ghost" id="vacReset">Reset section</button>
+</div>
+</section>
+</div>
+<div class="stack">
+<section class="card is-output">
+<h3>Vacancy brief</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="vacBriefOutput">Copy vacancy brief</button></div>
+<textarea class="hidden-copy" id="vacBriefOutput" readonly=""></textarea>
+<div class="output-box" id="vacBriefPretty"></div>
+</section>
+<section class="card is-output">
+<h3>Coverage &amp; recruiting plan</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="vacPlanOutput">Copy action plan</button></div>
+<textarea class="hidden-copy" id="vacPlanOutput" readonly=""></textarea>
+<div class="output-box" id="vacPlanPretty"></div>
+</section>
+<section class="card is-output">
+<h3>Leader update</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="vacLeaderOutput">Copy leader update</button></div>
+<textarea class="hidden-copy" id="vacLeaderOutput" readonly=""></textarea>
+<div class="output-box" id="vacLeaderPretty"></div>
+</section>
+<section class="card is-output is-prompt">
+<h3>Prompt for Gemini</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="vacPromptOutput">Copy prompt</button></div>
+<textarea class="hidden-copy" id="vacPromptOutput" readonly=""></textarea>
+<div class="output-box" id="vacPromptPretty"></div>
+</section>
+<section class="card user-hidden">
+<h3>Premium/API feature path</h3>
+<div class="premium-list user-hidden" id="vacPremiumList"></div>
+</section>
+</div>
+</div>
+</section>
+<section class="section" id="section-training">
+<div class="section-head">
+<div>
+<h2>Training &amp; Compliance Planner</h2>
+<p>Track required trainings, completion evidence, reminders, and manager escalations in one clean workflow that is useful even when HR is still doing everything manually.</p>
+</div>
+<div class="badge">Compliance operations</div>
+</div>
+<div class="stats user-hidden">
+<div class="stat"><div class="num">3</div><div class="label">Local outputs</div><div class="desc">Compliance summary, reminder pack, and rollout brief plus Gemini prompt.</div></div>
+<div class="stat"><div class="num">Evidence-first</div><div class="label">Audit style</div><div class="desc">Rows preserve due dates, proof of completion, and manager ownership.</div></div>
+<div class="stat"><div class="num">Reminder-ready</div><div class="label">Follow-up layer</div><div class="desc">Outputs turn raw tracker rows into manager and staff nudges quickly.</div></div>
+<div class="stat"><div class="num">API-ready</div><div class="label">Premium path</div><div class="desc">Later endpoint can ingest LMS exports, spot gaps, and draft escalations.</div></div>
+</div>
+<div class="module-summary" id="trainingModuleSummary"></div>
+<div class="grid-two">
+<div class="stack">
+<section class="card">
+<h3>Cycle setup</h3>
+<p class="helper user-hidden">Use this for mandatory trainings, annual acknowledgements, or campus-specific compliance cycles. The rows can track cohorts or individual people.</p>
+<div class="field-grid three">
+<div class="field"><label for="trainOrgName">School / organization</label><input id="trainOrgName" type="text"/></div>
+<div class="field"><label for="trainCycle">Cycle label</label><input id="trainCycle" placeholder="Example: Spring 2026 compliance cycle" type="text"/></div>
+<div class="field"><label for="trainAudience">Audience / cohort</label><input id="trainAudience" type="text"/></div>
+</div>
+<div class="field-grid four">
+<div class="field"><label for="trainOwner">HR or program owner</label><input id="trainOwner" type="text"/></div>
+<div class="field"><label for="trainLaunchDate">Launch date</label><input id="trainLaunchDate" type="date"/></div>
+<div class="field"><label for="trainTargetDate">Completion target date</label><input id="trainTargetDate" type="date"/></div>
+<div class="field"><label for="trainReminderCadence">Reminder cadence</label><input id="trainReminderCadence" placeholder="Example: day 7, 5-day, and deadline reminders" type="text"/></div>
+</div>
+<div class="field-grid">
+<div class="field"><label for="trainRequirementList">Required trainings / acknowledgements</label><textarea id="trainRequirementList"></textarea></div>
+<div class="field"><label for="trainEvidenceMethod">Evidence / proof method</label><textarea id="trainEvidenceMethod"></textarea></div>
+</div>
+<div class="field-grid">
+<div class="field"><label for="trainEscalationRule">Escalation rule</label><textarea class="small" id="trainEscalationRule"></textarea></div>
+<div class="field"><label for="trainNotes">Notes for managers or audit prep</label><textarea class="small" id="trainNotes"></textarea></div>
+</div>
+</section>
+<section class="card">
+<h3>Completion tracker rows</h3>
+<p class="helper user-hidden">Add one row per cohort, manager group, or individual training requirement. Use evidence notes instead of relying on memory when the deadline gets close.</p>
+<div class="row-list" id="trainingRows"></div>
+<div class="card-actions">
+<button class="secondary" id="trainAddRow">Add tracker row</button>
+<button class="soft-btn" id="trainSample">Load sample data</button>
+<button class="ghost" id="trainReset">Reset section</button>
+</div>
+</section>
+</div>
+<div class="stack">
+<section class="card is-output">
+<h3>Compliance summary</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="trainSummaryOutput">Copy compliance summary</button></div>
+<textarea class="hidden-copy" id="trainSummaryOutput" readonly=""></textarea>
+<div class="output-box" id="trainSummaryPretty"></div>
+</section>
+<section class="card is-output">
+<h3>Reminder pack</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="trainReminderOutput">Copy reminder pack</button></div>
+<textarea class="hidden-copy" id="trainReminderOutput" readonly=""></textarea>
+<div class="output-box" id="trainReminderPretty"></div>
+</section>
+<section class="card is-output">
+<h3>Rollout / audit brief</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="trainBriefOutput">Copy rollout brief</button></div>
+<textarea class="hidden-copy" id="trainBriefOutput" readonly=""></textarea>
+<div class="output-box" id="trainBriefPretty"></div>
+</section>
+<section class="card is-output is-prompt">
+<h3>Prompt for Gemini</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="trainPromptOutput">Copy prompt</button></div>
+<textarea class="hidden-copy" id="trainPromptOutput" readonly=""></textarea>
+<div class="output-box" id="trainPromptPretty"></div>
+</section>
+<section class="card user-hidden">
+<h3>Premium/API feature path</h3>
+<div class="premium-list user-hidden" id="trainPremiumList"></div>
+</section>
+</div>
+</div>
+</section>
+<section class="section" id="section-offboard">
+<div class="section-head">
+<div>
+<h2>Offboarding &amp; Transition Assistant</h2>
+<p>Organize final-day steps, systems access, communications, and knowledge transfer so the handoff is cleaner for HR, managers, and the school team.</p>
+</div>
+<div class="badge">Transition workflow</div>
+</div>
+<div class="stats user-hidden">
+<div class="stat"><div class="num">3</div><div class="label">Local outputs</div><div class="desc">Checklist, transition brief, and communication pack plus Gemini prompt.</div></div>
+<div class="stat"><div class="num">Task-led</div><div class="label">Execution style</div><div class="desc">Tracks systems, equipment, payroll, and handoff steps with owners and dates.</div></div>
+<div class="stat"><div class="num">High trust</div><div class="label">Guardrail</div><div class="desc">Separation decisions and policy or legal review should remain outside the tool.</div></div>
+<div class="stat"><div class="num">API-ready</div><div class="label">Premium path</div><div class="desc">Later endpoint can summarize notes, draft checklists, and surface risk items.</div></div>
+</div>
+<div class="module-summary" id="offboardModuleSummary"></div>
+<div class="grid-two">
+<div class="stack">
+<section class="card">
+<h3>Transition setup</h3>
+<p class="helper">Use this for resignation, retirement, internal transfer, contract end, or similar transitions where HR needs a clean task list and communication pack.</p>
+<div class="notice warn">Guardrail: this tool can coordinate steps and draft communication, but it should not determine the separation outcome or replace formal policy and legal review.</div>
+<div class="field-grid three" style="margin-top:14px;">
+<div class="field"><label for="offOrgName">School / organization</label><input id="offOrgName" type="text"/></div>
+<div class="field"><label for="offCampus">Campus</label><input id="offCampus" type="text"/></div>
+<div class="field"><label for="offEmployee">Employee</label><input id="offEmployee" type="text"/></div>
+</div>
+<div class="field-grid three">
+<div class="field"><label for="offRole">Role</label><input id="offRole" type="text"/></div>
+<div class="field"><label for="offManager">Manager</label><input id="offManager" type="text"/></div>
+<div class="field"><label for="offHrOwner">HR owner</label><input id="offHrOwner" type="text"/></div>
+</div>
+<div class="field-grid four">
+<div class="field"><label for="offSeparationType">Transition type</label><select id="offSeparationType"><option>Resignation</option><option>End of contract</option><option>Retirement</option><option>Internal transfer</option><option>Termination</option></select></div>
+<div class="field"><label for="offFinalDate">Final working date</label><input id="offFinalDate" type="date"/></div>
+<div class="field"><label for="offAnnouncementDate">Announcement / communication date</label><input id="offAnnouncementDate" type="date"/></div>
+<div class="field"><label for="offReplacementStatus">Replacement status</label><input id="offReplacementStatus" type="text"/></div>
+</div>
+<div class="field-grid">
+<div class="field"><label for="offAccessNote">Systems / asset access note</label><textarea id="offAccessNote"></textarea></div>
+<div class="field"><label for="offTransitionFocus">Knowledge transfer / handoff focus</label><textarea id="offTransitionFocus"></textarea></div>
+</div>
+<div class="field-grid">
+<div class="field"><label for="offTone">Communication tone / guidance</label><textarea class="small" id="offTone"></textarea></div>
+<div class="field"><label for="offRiskNote">Operational risk note</label><textarea class="small" id="offRiskNote"></textarea></div>
+</div>
+</section>
+<section class="card">
+<h3>Transition tasks</h3>
+<p class="helper">Add one row per access, equipment, payroll, communication, or knowledge-transfer step so nothing gets lost in the final days.</p>
+<div class="row-list" id="offboardTaskRows"></div>
+<div class="card-actions">
+<button class="secondary" id="offAddTask">Add task row</button>
+<button class="soft-btn" id="offSample">Load sample data</button>
+<button class="ghost" id="offReset">Reset section</button>
+</div>
+</section>
+</div>
+<div class="stack">
+<section class="card is-output">
+<h3>Offboarding checklist</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="offChecklistOutput">Copy checklist</button></div>
+<textarea class="hidden-copy" id="offChecklistOutput" readonly=""></textarea>
+<div class="output-box" id="offChecklistPretty"></div>
+</section>
+<section class="card is-output">
+<h3>Transition &amp; knowledge-transfer brief</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="offBriefOutput">Copy transition brief</button></div>
+<textarea class="hidden-copy" id="offBriefOutput" readonly=""></textarea>
+<div class="output-box" id="offBriefPretty"></div>
+</section>
+<section class="card is-output">
+<h3>Communication pack</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="offCommOutput">Copy communication pack</button></div>
+<textarea class="hidden-copy" id="offCommOutput" readonly=""></textarea>
+<div class="output-box" id="offCommPretty"></div>
+</section>
+<section class="card is-output is-prompt">
+<h3>Prompt for Gemini</h3>
+<div class="card-actions" style="margin-top:0;"><button class="secondary copy-btn" data-copy-target="offPromptOutput">Copy prompt</button></div>
+<textarea class="hidden-copy" id="offPromptOutput" readonly=""></textarea>
+<div class="output-box" id="offPromptPretty"></div>
+</section>
+<section class="card user-hidden">
+<h3>Premium/API feature path</h3>
+<div class="premium-list user-hidden" id="offPremiumList"></div>
+</section>
+</div>
+</div>
+</section>
+<div class="footer-note">Tip: press Ctrl/Cmd + S to export JSON.</div>
+<div class="endcap-nav">
+<button class="endcap-button" onclick="centumGoBack()" type="button">← Back</button>
+<a class="endcap-link primary" href="index.html">Home</a>
+<a class="endcap-link" href="planning_renewal_analytics_tools.html">Open Planning, Renewals &amp; Analytics</a>
+</div>
+</div><div aria-atomic="true" aria-live="polite" class="toast-stack" id="toastStack"></div></main>
+<script>
+  (function() {
+    window.centumGoBack = function() {
+      try {
+        if (window.history.length > 1) {
+          window.history.back();
+          return;
+        }
+      } catch (error) {}
+      window.location.href = 'index.html';
+    };
+    try {
+      localStorage.setItem('centumLastWorkspace', 'offers_staffing_transition_tools.html');
+    } catch (error) {}
+  })();
+</script>
+<script>
+    const storageKey = 'centum-hr-batch4-suite-v1';
+
+    const premiumCards = {
+      offer: [
+        'Review uploaded job descriptions, pay-band guidance, candidate materials, and draft package terms in one model call.',
+        'Draft an internal approval memo and a candidate-facing offer summary while clearly separating approved facts from open questions.',
+        'Surface internal-equity concerns, inconsistent terms, or missing contingencies before the final offer letter is issued.',
+        'Support versioned draft offer letters and redline-ready summaries with human approval before sending.',
+        'Suggested API shape: POST /offers/review -> returns package summary, approval gaps, equity questions, and draft communication.'
+      ],
+      vacancy: [
+        'Analyze uploaded vacancy notes, staffing plans, or applicant summaries to produce an urgency-ranked recruiting brief.',
+        'Recommend coverage scenarios, manager talking points, and escalation notes based on student impact and time-to-fill risk.',
+        'Summarize pipeline movement, identify bottlenecks, and prepare leader-ready updates without rebuilding the tracker each week.',
+        'Compare similar past vacancies to suggest sourcing channels and realistic next actions while keeping final staffing decisions human-owned.',
+        'Suggested API shape: POST /vacancies/plan -> returns risk score, coverage scenarios, recruiting priorities, and leader update draft.'
+      ],
+      training: [
+        'Ingest LMS exports, rosters, or acknowledgement logs and convert them into a cleaned compliance dashboard automatically.',
+        'Flag overdue people or cohorts, missing proof of completion, and likely audit gaps before the deadline passes.',
+        'Generate manager reminders, staff nudges, and escalation lists from the latest completion data instead of drafting them manually.',
+        'Compare cycle-to-cycle completion patterns and identify groups that repeatedly need earlier intervention.',
+        'Suggested API shape: POST /training/compliance -> returns completion summary, overdue list, reminder drafts, and audit notes.'
+      ],
+      offboard: [
+        'Summarize exit notes, handoff documents, and system-access lists into a cleaner transition brief for HR and managers.',
+        'Draft tailored checklists for resignation, retirement, contract end, or internal transfer while preserving human sign-off.',
+        'Flag missing asset-return steps, unclear communication timing, or knowledge-transfer gaps before the final day.',
+        'Generate concise communication drafts and a transition-risk summary from messy notes and attachments.',
+        'Suggested API shape: POST /transitions/offboard -> returns task checklist, communication drafts, risk flags, and knowledge-transfer brief.'
+      ]
+    };
+
+    const tabLabels = {
+      offer: 'Offer & Compensation',
+      vacancy: 'Vacancy & Coverage',
+      training: 'Training & Compliance',
+      offboard: 'Offboarding & Transition'
+    };
+
+    const defaults = {
+      meta: {
+        lastSavedAt: ''
+      },
+      offer: {
+        orgName: '',
+        campus: '',
+        candidate: '',
+        role: '',
+        employmentType: 'Full-time',
+        stage: 'Draft',
+        hiringManager: '',
+        hrOwner: '',
+        startDate: '',
+        payType: 'Annual salary',
+        comp: '',
+        budgetCode: '',
+        benefits: '',
+        internalEquity: '',
+        contingencies: '',
+        negotiation: '',
+        managerNotes: '',
+        items: [
+          { category: 'Approval step', owner: '', dueDate: '', status: 'Draft', decision: '', notes: '' }
+        ]
+      },
+      vacancy: {
+        schoolName: '',
+        campus: '',
+        role: '',
+        department: '',
+        gradeBand: '',
+        reason: 'Resignation',
+        priority: 'High',
+        targetFill: '',
+        owner: '',
+        hiringManager: '',
+        studentsImpacted: '',
+        currentCoverage: '',
+        certifications: '',
+        sourcingPlan: '',
+        riskNote: '',
+        leaderAsk: '',
+        actions: [
+          { type: 'Coverage action', owner: '', dueDate: '', status: 'Not started', impact: '', notes: '' }
+        ]
+      },
+      training: {
+        orgName: '',
+        cycle: '',
+        audience: '',
+        owner: '',
+        launchDate: '',
+        targetDate: '',
+        requirementList: '',
+        evidenceMethod: '',
+        reminderCadence: '',
+        escalationRule: '',
+        notes: '',
+        rows: [
+          { person: '', requirement: '', dueDate: '', status: 'Not started', evidence: '', manager: '', note: '' }
+        ]
+      },
+      offboard: {
+        orgName: '',
+        campus: '',
+        employee: '',
+        role: '',
+        manager: '',
+        hrOwner: '',
+        separationType: 'Resignation',
+        finalDate: '',
+        announcementDate: '',
+        replacementStatus: '',
+        accessNote: '',
+        transitionFocus: '',
+        tone: '',
+        riskNote: '',
+        tasks: [
+          { category: 'Communication', owner: '', dueDate: '', status: 'Not started', dependency: '', notes: '' }
+        ]
+      }
+    };
+
+    const samples = {
+      offer: {
+        orgName: 'Centum Academy',
+        campus: 'North Campus',
+        candidate: 'Taylor Brooks',
+        role: 'Math Teacher',
+        employmentType: 'Full-time',
+        stage: 'Pending approval',
+        hiringManager: 'Dina Rahman',
+        hrOwner: 'Maya Santos',
+        startDate: '2026-07-20',
+        payType: 'Annual salary',
+        comp: '$54,000 base salary + $2,000 hard-to-fill stipend',
+        budgetCode: 'FY26-ACAD-MATH-07',
+        benefits: 'Standard faculty benefits package after eligibility date.',
+        internalEquity: 'Comparable to current teacher pay band placement after certification and experience verification. Keep package aligned with internal salary steps.',
+        contingencies: 'Background clearance, degree/certification verification, signed contract, and final funding confirmation for stipend.',
+        negotiation: 'Candidate asked whether relocation support or an additional classroom stipend is possible.',
+        managerNotes: 'Manager would like to move quickly but wants the stipend confirmed before candidate-facing language is finalized.',
+        items: [
+          { category: 'Base pay', owner: 'HR', dueDate: '2026-03-18', status: 'Draft', decision: '$54,000 base', notes: 'Within approved range pending final experience verification.' },
+          { category: 'Stipend / allowance', owner: 'Finance', dueDate: '2026-03-19', status: 'Pending', decision: '$2,000 hard-to-fill stipend', notes: 'Needs funding confirmation.' },
+          { category: 'Approval step', owner: 'School leader', dueDate: '2026-03-20', status: 'Pending', decision: 'Final offer sign-off', notes: 'Needs internal-equity note attached.' },
+          { category: 'Contingency', owner: 'HR', dueDate: '2026-03-28', status: 'Draft', decision: 'Offer contingent on clearances', notes: 'Standard pre-employment items.' }
+        ]
+      },
+      vacancy: {
+        schoolName: 'Centum Academy',
+        campus: 'West Campus',
+        role: 'Special Education Teacher',
+        department: 'Student Support',
+        gradeBand: 'Grades 6–8',
+        reason: 'Urgent vacancy',
+        priority: 'Critical',
+        targetFill: '2026-04-15',
+        owner: 'Maya Santos',
+        hiringManager: 'Amina Yusuf',
+        studentsImpacted: '62 students across inclusion and pull-out services; IEP minutes are at risk if coverage slips.',
+        currentCoverage: 'Current plan relies on one long-term substitute plus redistributed caseload for two weeks.',
+        certifications: 'Valid SPED certification, case management experience, strong family communication, comfort with middle-school setting.',
+        sourcingPlan: 'Local universities, district alumni list, targeted LinkedIn outreach, referral push, and recruiter support for urgent leads.',
+        riskNote: 'Coverage becomes fragile after March 29 and the manager is already overextended.',
+        leaderAsk: 'Approve temporary stipend for extra coverage and reserve interview panel slots this week.',
+        actions: [
+          { type: 'Coverage action', owner: 'Principal', dueDate: '2026-03-18', status: 'In progress', impact: 'Lock temporary caseload plan for the next 10 school days.', notes: 'Confirm substitute schedule and IEP coverage.' },
+          { type: 'Recruiting action', owner: 'HR recruiter', dueDate: '2026-03-17', status: 'In progress', impact: 'Post role to 4 channels and activate referral outreach.', notes: 'Priority posting with certification screening.' },
+          { type: 'Sourcing lead', owner: 'HR recruiter', dueDate: '2026-03-19', status: 'Not started', impact: 'Call 8 prequalified leads from prior pipeline.', notes: 'Prioritize middle-school SPED background.' },
+          { type: 'Interview step', owner: 'Hiring manager', dueDate: '2026-03-22', status: 'Waiting', impact: 'Reserve interview panel slots.', notes: 'Depends on initial applicant flow.' }
+        ]
+      },
+      training: {
+        orgName: 'Centum Academy',
+        cycle: 'Spring 2026 compliance cycle',
+        audience: 'Instructional staff + campus leaders',
+        owner: 'Lina Hart',
+        launchDate: '2026-03-10',
+        targetDate: '2026-04-05',
+        requirementList: 'Child protection refresher\nMandatory reporter update\nData privacy basics',
+        evidenceMethod: 'LMS completion export plus signed acknowledgement for campus-led sessions.',
+        reminderCadence: 'Launch email, day 7 reminder, 5-day reminder, and deadline-day alert.',
+        escalationRule: 'Managers receive overdue lists 3 days before the deadline; HR leader escalates after the deadline.',
+        notes: 'Keep manager reminders short and attach the completion report each Friday.',
+        rows: [
+          { person: 'North Campus teachers', requirement: 'Child protection refresher', dueDate: '2026-04-05', status: 'In progress', evidence: '72% complete in LMS', manager: 'Dina Rahman', note: 'Needs final push before spring break.' },
+          { person: 'West Campus leaders', requirement: 'Mandatory reporter update', dueDate: '2026-03-28', status: 'Overdue', evidence: '3 leaders missing acknowledgement', manager: 'Amina Yusuf', note: 'Manager list ready for follow-up.' },
+          { person: 'New hires Q1', requirement: 'Data privacy basics', dueDate: '2026-03-22', status: 'Not started', evidence: 'Awaiting roster upload', manager: 'Maya Santos', note: 'Need final cohort list.' },
+          { person: 'Operations team', requirement: 'Child protection refresher', dueDate: '2026-04-05', status: 'Complete', evidence: '100% complete', manager: 'Omar Khan', note: 'No further action.' }
+        ]
+      },
+      offboard: {
+        orgName: 'Centum Academy',
+        campus: 'South Campus',
+        employee: 'Jordan Pike',
+        role: 'Front Office Coordinator',
+        manager: 'Leila Noor',
+        hrOwner: 'Maya Santos',
+        separationType: 'Resignation',
+        finalDate: '2026-03-29',
+        announcementDate: '2026-03-18',
+        replacementStatus: 'Backfill approved; interim coverage assigned.',
+        accessNote: 'Badge, front-desk keys, SIS access, shared inbox ownership, phone forwarding, and visitor log permissions.',
+        transitionFocus: 'Parent communications queue, visitor log workflow, vendor contact list, calendar handoff, and front-desk routines.',
+        tone: 'Professional, appreciative, and operationally clear. Keep family-facing messaging simple.',
+        riskNote: 'Front desk coverage and shared inbox ownership must be clean on the final day.',
+        tasks: [
+          { category: 'Communication', owner: 'HR', dueDate: '2026-03-18', status: 'In progress', dependency: 'Manager final approval', notes: 'Draft internal announcement and confirm external contact routing.' },
+          { category: 'Knowledge transfer', owner: 'Manager', dueDate: '2026-03-21', status: 'Not started', dependency: 'Coverage owner assigned', notes: 'Capture front-desk routines, vendor contacts, and daily calendar flow.' },
+          { category: 'Systems access', owner: 'IT', dueDate: '2026-03-29', status: 'Waiting', dependency: 'Final working date confirmed', notes: 'Disable badge, phone forwarding, shared inbox permissions, and SIS access.' },
+          { category: 'Equipment', owner: 'Office admin', dueDate: '2026-03-29', status: 'Not started', dependency: 'Return checklist sent', notes: 'Collect keys, laptop, headset, and parking tag.' },
+          { category: 'Payroll / benefits', owner: 'HR', dueDate: '2026-03-27', status: 'In progress', dependency: 'Final PTO balance confirmed', notes: 'Prepare separation packet and benefits note.' }
+        ]
+      }
+    };
+
+    const offerFieldMap = {
+      offerOrgName: 'orgName',
+      offerCampus: 'campus',
+      offerCandidate: 'candidate',
+      offerRole: 'role',
+      offerEmploymentType: 'employmentType',
+      offerStage: 'stage',
+      offerHiringManager: 'hiringManager',
+      offerHrOwner: 'hrOwner',
+      offerStartDate: 'startDate',
+      offerPayType: 'payType',
+      offerComp: 'comp',
+      offerBudgetCode: 'budgetCode',
+      offerBenefits: 'benefits',
+      offerInternalEquity: 'internalEquity',
+      offerContingencies: 'contingencies',
+      offerNegotiation: 'negotiation',
+      offerManagerNotes: 'managerNotes'
+    };
+
+    const vacancyFieldMap = {
+      vacSchoolName: 'schoolName',
+      vacCampus: 'campus',
+      vacRole: 'role',
+      vacDepartment: 'department',
+      vacGradeBand: 'gradeBand',
+      vacReason: 'reason',
+      vacPriority: 'priority',
+      vacTargetFill: 'targetFill',
+      vacOwner: 'owner',
+      vacHiringManager: 'hiringManager',
+      vacStudentsImpacted: 'studentsImpacted',
+      vacCurrentCoverage: 'currentCoverage',
+      vacCertifications: 'certifications',
+      vacSourcingPlan: 'sourcingPlan',
+      vacRiskNote: 'riskNote',
+      vacLeaderAsk: 'leaderAsk'
+    };
+
+    const trainingFieldMap = {
+      trainOrgName: 'orgName',
+      trainCycle: 'cycle',
+      trainAudience: 'audience',
+      trainOwner: 'owner',
+      trainLaunchDate: 'launchDate',
+      trainTargetDate: 'targetDate',
+      trainRequirementList: 'requirementList',
+      trainEvidenceMethod: 'evidenceMethod',
+      trainReminderCadence: 'reminderCadence',
+      trainEscalationRule: 'escalationRule',
+      trainNotes: 'notes'
+    };
+
+    const offboardFieldMap = {
+      offOrgName: 'orgName',
+      offCampus: 'campus',
+      offEmployee: 'employee',
+      offRole: 'role',
+      offManager: 'manager',
+      offHrOwner: 'hrOwner',
+      offSeparationType: 'separationType',
+      offFinalDate: 'finalDate',
+      offAnnouncementDate: 'announcementDate',
+      offReplacementStatus: 'replacementStatus',
+      offAccessNote: 'accessNote',
+      offTransitionFocus: 'transitionFocus',
+      offTone: 'tone',
+      offRiskNote: 'riskNote'
+    };
+
+    function clone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function mergeDeep(base, incoming) {
+      if (incoming === undefined) return clone(base);
+      if (Array.isArray(base)) return Array.isArray(incoming) ? clone(incoming) : clone(base);
+      if (base && typeof base === 'object') {
+        const output = {};
+        const keys = new Set([...Object.keys(base), ...Object.keys(incoming || {})]);
+        keys.forEach((key) => {
+          if (base[key] === undefined) output[key] = clone(incoming[key]);
+          else output[key] = mergeDeep(base[key], incoming ? incoming[key] : undefined);
+        });
+        return output;
+      }
+      return incoming;
+    }
+
+    function safe(value) {
+      return String(value ?? '').trim();
+    }
+
+    function byId(id) {
+      return document.getElementById(id);
+    }
+
+    function setText(id, text) {
+      const element = byId(id);
+      if (element) element.textContent = text;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatRelativeDateTime(value) {
+      if (!safe(value)) return 'Not yet';
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return 'Recently';
+      return date.toLocaleString(undefined, {
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit'
+      });
+    }
+
+    function formatDate(value) {
+      if (!safe(value)) return '—';
+      const date = new Date(`${value}T00:00:00`);
+      if (Number.isNaN(date.getTime())) return value;
+      return date.toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      });
+    }
+
+    function pluralize(count, singular, plural) {
+      return `${count} ${count === 1 ? singular : (plural || `${singular}s`)}`;
+    }
+
+    function isFilled(values) {
+      return values.some((value) => safe(value));
+    }
+
+    function toLines(text) {
+      return safe(text)
+        .split(/\n+/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+    }
+
+    function bulletize(lines, fallback = '• None noted') {
+      return lines.length ? lines.map((line) => `• ${line}`).join('\n') : fallback;
+    }
+
+    function setOutput(hiddenId, prettyId, text) {
+      byId(hiddenId).value = text;
+      byId(prettyId).textContent = text;
+    }
+
+    function showToast(title, detail = '') {
+      const stack = byId('toastStack');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `<strong>${escapeHtml(title)}</strong>${detail ? `<span>${escapeHtml(detail)}</span>` : ''}`;
+      stack.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.add('show'));
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 200);
+      }, 2200);
+    }
+
+    function renderSummaryChips(id, chips) {
+      const element = byId(id);
+      if (!element) return;
+      element.innerHTML = chips.map((chip) => `
+        <div class="summary-chip">
+          <span class="chip-label">${escapeHtml(chip.label)}</span>
+          <span class="chip-value">${escapeHtml(chip.value)}</span>
+        </div>
+      `).join('');
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise((resolve, reject) => {
+        try {
+          const helper = document.createElement('textarea');
+          helper.value = text;
+          helper.style.position = 'fixed';
+          helper.style.opacity = '0';
+          document.body.appendChild(helper);
+          helper.focus();
+          helper.select();
+          document.execCommand('copy');
+          helper.remove();
+          resolve();
+        } catch (error) {
+          reject(error);
+        }
+      });
+    }
+
+    function createPremiumList(id, items) {
+      const element = byId(id);
+      if (!element) return;
+      element.innerHTML = items.map((item) => `
+        <div class="premium-item">
+          <span class="premium-dot"></span>
+          <div>${escapeHtml(item)}</div>
+        </div>
+      `).join('');
+    }
+
+    function fillFields(map, key) {
+      Object.entries(map).forEach(([id, field]) => {
+        const element = byId(id);
+        if (element) element.value = state[key][field] ?? '';
+      });
+    }
+
+    function bindField(id, handler) {
+      const element = byId(id);
+      if (!element) return;
+      ['input', 'change'].forEach((eventName) => {
+        element.addEventListener(eventName, handler);
+      });
+    }
+
+    function closedStatus(status) {
+      return ['Approved', 'Complete', 'Sent', 'Accepted', 'Exempt'].includes(status);
+    }
+
+    function isOverdue(dateValue, status) {
+      if (!safe(dateValue) || closedStatus(status)) return false;
+      const due = new Date(`${dateValue}T23:59:59`);
+      return due < new Date();
+    }
+
+    function sortByDate(rows, field = 'dueDate') {
+      return clone(rows).sort((a, b) => {
+        const aDate = safe(a[field]);
+        const bDate = safe(b[field]);
+        return aDate.localeCompare(bDate);
+      });
+    }
+
+    function minDate(rows, field = 'dueDate', skipStatus = []) {
+      const values = rows
+        .filter((row) => safe(row[field]) && !skipStatus.includes(row.status))
+        .map((row) => row[field])
+        .sort();
+      return values[0] || '';
+    }
+
+    function listCount(text) {
+      return safe(text).split(/\n|,/).map((item) => item.trim()).filter(Boolean).length;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return clone(defaults);
+        return mergeDeep(defaults, JSON.parse(raw));
+      } catch (error) {
+        return clone(defaults);
+      }
+    }
+
+    let state = loadState();
+    let activeTab = 'offer';
+
+    function saveState() {
+      state.meta.lastSavedAt = new Date().toISOString();
+      localStorage.setItem(storageKey, JSON.stringify(state));
+      setText('summaryLastSaved', formatRelativeDateTime(state.meta.lastSavedAt));
+      setText('summaryStorage', 'Saved in this browser');
+      updateWorkspaceSummary();
+    }
+
+    function exportState() {
+      const payload = JSON.stringify(state, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const stamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `centum_hr_batch4_${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('JSON exported', 'Saved a portable backup of this workspace.');
+    }
+
+    function setActiveTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach((button) => {
+        button.classList.toggle('active', button.dataset.tab === tab);
+      });
+      document.querySelectorAll('.section').forEach((section) => {
+        section.classList.toggle('active', section.id === `section-${tab}`);
+      });
+      setText('summaryActiveModule', tabLabels[tab] || 'Workspace');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        setActiveTab(button.dataset.tab);
+        byId(`section-${button.dataset.tab}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    document.querySelectorAll('[data-jump]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const tab = button.dataset.jump;
+        setActiveTab(tab);
+        byId(`section-${tab}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    document.querySelectorAll('.copy-btn').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const target = byId(button.dataset.copyTarget);
+        try {
+          await copyText(target.value);
+          showToast('Copied', 'Output copied to your clipboard.');
+        } catch (error) {
+          showToast('Copy failed', 'Please select the text and copy it manually.');
+        }
+      });
+    });
+
+    byId('downloadData').addEventListener('click', exportState);
+    byId('importData').addEventListener('click', () => byId('importFile').click());
+    byId('importFile').addEventListener('change', async (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        state = mergeDeep(defaults, parsed);
+        saveState();
+        hydrateAll();
+        showToast('JSON imported', 'Saved data has been restored into this workspace.');
+      } catch (error) {
+        showToast('Import failed', 'The selected file is not a valid workspace JSON export.');
+      } finally {
+        event.target.value = '';
+      }
+    });
+
+    byId('clearAll').addEventListener('click', () => {
+      if (!window.confirm('Clear all saved data from this browser?')) return;
+      state = clone(defaults);
+      localStorage.removeItem(storageKey);
+      hydrateAll();
+      setText('summaryLastSaved', 'Not yet');
+      showToast('Workspace cleared', 'All saved data in this browser has been reset.');
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+        event.preventDefault();
+        exportState();
+      }
+    });
+
+    function offerItemFilled(item) {
+      return isFilled([
+        item.owner,
+        item.dueDate,
+        item.decision,
+        item.notes,
+        item.category !== 'Approval step' ? item.category : '',
+        item.status !== 'Draft' ? item.status : ''
+      ]);
+    }
+
+    function vacancyActionFilled(action) {
+      return isFilled([
+        action.owner,
+        action.dueDate,
+        action.impact,
+        action.notes,
+        action.type !== 'Coverage action' ? action.type : '',
+        action.status !== 'Not started' ? action.status : ''
+      ]);
+    }
+
+    function trainingRowFilled(row) {
+      return isFilled([
+        row.person,
+        row.requirement,
+        row.dueDate,
+        row.evidence,
+        row.manager,
+        row.note,
+        row.status !== 'Not started' ? row.status : ''
+      ]);
+    }
+
+    function offboardTaskFilled(task) {
+      return isFilled([
+        task.owner,
+        task.dueDate,
+        task.dependency,
+        task.notes,
+        task.category !== 'Communication' ? task.category : '',
+        task.status !== 'Not started' ? task.status : ''
+      ]);
+    }
+
+    function renderOfferRows() {
+      const container = byId('offerItemRows');
+      container.innerHTML = state.offer.items.map((item, index) => `
+        <div class="row-card">
+          <div class="row-top">
+            <div class="row-title">Package item ${index + 1}</div>
+            <button class="link-btn danger" data-offer-remove="${index}">Remove</button>
+          </div>
+          <div class="field-grid four">
+            <div class="field"><label>Category</label><select data-offer-index="${index}" data-field="category">${['Approval step', 'Base pay', 'Stipend / allowance', 'Benefit / contract note', 'Contingency', 'Other'].map((option) => `<option ${option === item.category ? 'selected' : ''}>${option}</option>`).join('')}</select></div>
+            <div class="field"><label>Owner</label><input type="text" data-offer-index="${index}" data-field="owner" value="${escapeHtml(item.owner)}" /></div>
+            <div class="field"><label>Due date</label><input type="date" data-offer-index="${index}" data-field="dueDate" value="${escapeHtml(item.dueDate)}" /></div>
+            <div class="field"><label>Status</label><select data-offer-index="${index}" data-field="status">${['Draft', 'Pending', 'Needs revision', 'Approved', 'Sent', 'Complete'].map((option) => `<option ${option === item.status ? 'selected' : ''}>${option}</option>`).join('')}</select></div>
+          </div>
+          <div class="field-grid">
+            <div class="field"><label>Decision / value</label><textarea data-offer-index="${index}" data-field="decision" class="small">${escapeHtml(item.decision)}</textarea></div>
+            <div class="field"><label>Notes</label><textarea data-offer-index="${index}" data-field="notes" class="small">${escapeHtml(item.notes)}</textarea></div>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-offer-index][data-field]').forEach((input) => {
+        ['input', 'change'].forEach((eventName) => {
+          input.addEventListener(eventName, (event) => {
+            const index = Number(event.target.dataset.offerIndex);
+            const field = event.target.dataset.field;
+            state.offer.items[index][field] = event.target.value;
+            saveState();
+            updateOfferOutputs();
+          });
+        });
+      });
+
+      container.querySelectorAll('[data-offer-remove]').forEach((button) => {
+        button.addEventListener('click', () => {
+          state.offer.items.splice(Number(button.dataset.offerRemove), 1);
+          if (!state.offer.items.length) state.offer.items.push(clone(defaults.offer.items[0]));
+          saveState();
+          renderOfferRows();
+          updateOfferOutputs();
+        });
+      });
+    }
+
+    function updateOfferOutputs() {
+      const o = state.offer;
+      const items = state.offer.items.filter(offerItemFilled);
+      const openItems = items.filter((item) => !closedStatus(item.status));
+      const resolvedItems = items.filter((item) => closedStatus(item.status));
+      const overdueItems = openItems.filter((item) => isOverdue(item.dueDate, item.status));
+
+      const memo = `Offer approval memo
+School: ${safe(o.orgName) || '—'}
+Campus: ${safe(o.campus) || '—'}
+Candidate: ${safe(o.candidate) || '—'}
+Role: ${safe(o.role) || '—'}
+Employment type: ${safe(o.employmentType) || '—'}
+Hiring manager: ${safe(o.hiringManager) || '—'}
+HR owner: ${safe(o.hrOwner) || '—'}
+Target start date: ${formatDate(o.startDate)}
+Offer stage: ${safe(o.stage) || '—'}
+
+Proposed package
+Pay structure: ${safe(o.payType) || '—'}
+Compensation proposal: ${safe(o.comp) || '—'}
+Budget / funding note: ${safe(o.budgetCode) || '—'}
+Benefits / contract note: ${safe(o.benefits) || '—'}
+
+Internal equity / rationale
+${safe(o.internalEquity) || '—'}
+
+Contingencies / checks
+${safe(o.contingencies) || '—'}
+
+Candidate questions / negotiation notes
+${safe(o.negotiation) || '—'}
+
+Manager or approver notes
+${safe(o.managerNotes) || '—'}
+
+Tracked items
+${items.length ? items.map((item) => `• ${item.category || 'Item'} — ${item.decision || 'No value entered'} | Owner: ${item.owner || '—'} | Due: ${formatDate(item.dueDate)} | Status: ${item.status || '—'}${safe(item.notes) ? ` | Notes: ${item.notes}` : ''}`).join('\n') : '• Add package items or approval steps to generate this section.'}
+
+Open items to resolve
+${bulletize(openItems.map((item) => `${item.owner || 'Owner not assigned'}: ${item.category || 'Open item'}${safe(item.decision) ? ` — ${item.decision}` : ''}${safe(item.dueDate) ? ` (due ${formatDate(item.dueDate)})` : ''}`), '• No open offer items are currently logged.')}`;
+      setOutput('offerMemoOutput', 'offerMemoPretty', memo);
+
+      const candidateSummary = `Candidate-facing offer summary (working draft)
+Subject: Offer summary for ${safe(o.role) || '[Role title]'} at ${safe(o.orgName) || '[School name]'}
+
+Hello ${safe(o.candidate) || '[Candidate name]'},
+
+We are pleased to continue the offer conversation for the ${safe(o.role) || '[Role title]'} role${safe(o.campus) ? ` at ${o.campus}` : ''}.
+
+Draft summary
+Role / employment type: ${safe(o.role) || '—'} / ${safe(o.employmentType) || '—'}
+Target start date: ${formatDate(o.startDate)}
+Compensation summary: ${safe(o.comp) || '—'}
+Benefits / contract note: ${safe(o.benefits) || '—'}
+Contingencies / required checks: ${safe(o.contingencies) || 'Standard pre-employment review and contract process.'}
+
+Next steps
+${bulletize(openItems.map((item) => `${item.owner || 'HR'} will confirm ${item.category ? item.category.toLowerCase() : 'the remaining item'}${safe(item.dueDate) ? ` by ${formatDate(item.dueDate)}` : ''}.`), '• HR will send the official offer materials once the remaining approvals are complete.')}
+
+We are excited about the possibility of you joining the team. Please send any questions to ${safe(o.hrOwner) || 'HR'}.
+
+Best,
+${safe(o.hrOwner) || 'HR'}
+
+Internal note
+• This is a working summary only and should not replace the official offer letter or signed contract.`;
+      setOutput('offerSummaryOutput', 'offerSummaryPretty', candidateSummary);
+
+      const checklist = `Offer approval checklist
+Offer stage: ${safe(o.stage) || '—'}
+Candidate: ${safe(o.candidate) || '—'}
+Role: ${safe(o.role) || '—'}
+
+Pending items
+${bulletize(openItems.map((item) => `${item.category || 'Item'} — ${item.owner || 'Owner not assigned'}${safe(item.dueDate) ? ` — due ${formatDate(item.dueDate)}` : ''}${safe(item.decision) ? ` — ${item.decision}` : ''}`), '• No pending items logged.')}
+
+Resolved items
+${bulletize(resolvedItems.map((item) => `${item.category || 'Item'} — ${item.status || 'Resolved'}${safe(item.decision) ? ` — ${item.decision}` : ''}`), '• No resolved items logged yet.')}
+
+Overdue / high-attention items
+${bulletize(overdueItems.map((item) => `${item.category || 'Item'} — ${item.owner || 'Owner not assigned'} — due ${formatDate(item.dueDate)}`), '• No overdue offer items identified from the dates entered.')}
+
+Documents / confirmations to keep attached
+• Job description or requisition approval
+• Compensation band / budget reference
+• Clearance or contract contingencies
+• Final approved candidate-facing terms before sending`;
+      setOutput('offerChecklistOutput', 'offerChecklistPretty', checklist);
+
+      const itemBlock = items.length ? items.map((item, index) => `Item ${index + 1}
+Category: ${item.category || '—'}
+Owner: ${item.owner || '—'}
+Due date: ${formatDate(item.dueDate)}
+Status: ${item.status || '—'}
+Decision / value: ${item.decision || '—'}
+Notes: ${item.notes || '—'}`).join('\n\n') : 'No items entered yet.';
+
+      const prompt = `You are assisting school HR with an offer and compensation review.
+
+Use only the evidence provided or any uploaded documents such as the job description, candidate materials, pay guidance, internal-equity notes, and draft offer terms.
+Do not invent market data or policy rules.
+Do not make the final compensation or hiring decision.
+Focus on internal consistency, approval readiness, and clear communication.
+
+Tasks
+1. Summarize the proposed package and decision rationale.
+2. Identify missing approvals, conflicting details, or internal-equity questions.
+3. Draft a concise internal approval memo.
+4. Draft a candidate-facing offer summary that clearly stays non-binding.
+5. List unanswered questions before the final offer letter is issued.
+
+Output format
+A. Package summary
+B. Approval / risk notes
+C. Internal approval memo
+D. Candidate-facing summary
+E. Missing information
+
+Context
+${memo}
+
+Tracked items
+${itemBlock}`;
+      setOutput('offerPromptOutput', 'offerPromptPretty', prompt);
+
+      renderSummaryChips('offerModuleSummary', [
+        { label: 'Offer stage', value: safe(o.stage) || '—' },
+        { label: 'Candidate', value: safe(o.candidate) || 'Not entered' },
+        { label: 'Open items', value: String(openItems.length) },
+        { label: 'Comp proposal', value: safe(o.comp) || 'Not entered' }
+      ]);
+
+      setText('navOfferMeta', items.length ? `${pluralize(items.length, 'tracked item')} • ${pluralize(openItems.length, 'open item')}` : 'No offer items yet');
+      updateWorkspaceSummary();
+    }
+
+    function fillOfferForm() {
+      fillFields(offerFieldMap, 'offer');
+    }
+
+    Object.entries(offerFieldMap).forEach(([id, key]) => {
+      bindField(id, (event) => {
+        state.offer[key] = event.target.value;
+        saveState();
+        updateOfferOutputs();
+      });
+    });
+
+    byId('offerAddItem').addEventListener('click', () => {
+      state.offer.items.push(clone(defaults.offer.items[0]));
+      saveState();
+      renderOfferRows();
+      updateOfferOutputs();
+    });
+
+    byId('offerSample').addEventListener('click', () => {
+      state.offer = clone(samples.offer);
+      saveState();
+      fillOfferForm();
+      renderOfferRows();
+      updateOfferOutputs();
+      showToast('Sample loaded', 'Offer builder sample data is now in the module.');
+    });
+
+    byId('offerReset').addEventListener('click', () => {
+      state.offer = clone(defaults.offer);
+      saveState();
+      fillOfferForm();
+      renderOfferRows();
+      updateOfferOutputs();
+      showToast('Section reset', 'Offer builder data has been reset.');
+    });
+
+    function renderVacancyRows() {
+      const container = byId('vacancyActionRows');
+      container.innerHTML = state.vacancy.actions.map((action, index) => `
+        <div class="row-card">
+          <div class="row-top">
+            <div class="row-title">Vacancy action ${index + 1}</div>
+            <button class="link-btn danger" data-vac-remove="${index}">Remove</button>
+          </div>
+          <div class="field-grid four">
+            <div class="field"><label>Action type</label><select data-vac-index="${index}" data-field="type">${['Coverage action', 'Recruiting action', 'Sourcing lead', 'Interview step', 'Approval / leader ask', 'Other'].map((option) => `<option ${option === action.type ? 'selected' : ''}>${option}</option>`).join('')}</select></div>
+            <div class="field"><label>Owner</label><input type="text" data-vac-index="${index}" data-field="owner" value="${escapeHtml(action.owner)}" /></div>
+            <div class="field"><label>Due date</label><input type="date" data-vac-index="${index}" data-field="dueDate" value="${escapeHtml(action.dueDate)}" /></div>
+            <div class="field"><label>Status</label><select data-vac-index="${index}" data-field="status">${['Not started', 'In progress', 'Waiting', 'Complete', 'Escalated'].map((option) => `<option ${option === action.status ? 'selected' : ''}>${option}</option>`).join('')}</select></div>
+          </div>
+          <div class="field-grid">
+            <div class="field"><label>Impact / next step</label><textarea data-vac-index="${index}" data-field="impact" class="small">${escapeHtml(action.impact)}</textarea></div>
+            <div class="field"><label>Notes</label><textarea data-vac-index="${index}" data-field="notes" class="small">${escapeHtml(action.notes)}</textarea></div>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-vac-index][data-field]').forEach((input) => {
+        ['input', 'change'].forEach((eventName) => {
+          input.addEventListener(eventName, (event) => {
+            const index = Number(event.target.dataset.vacIndex);
+            const field = event.target.dataset.field;
+            state.vacancy.actions[index][field] = event.target.value;
+            saveState();
+            updateVacancyOutputs();
+          });
+        });
+      });
+
+      container.querySelectorAll('[data-vac-remove]').forEach((button) => {
+        button.addEventListener('click', () => {
+          state.vacancy.actions.splice(Number(button.dataset.vacRemove), 1);
+          if (!state.vacancy.actions.length) state.vacancy.actions.push(clone(defaults.vacancy.actions[0]));
+          saveState();
+          renderVacancyRows();
+          updateVacancyOutputs();
+        });
+      });
+    }
+
+    function updateVacancyOutputs() {
+      const v = state.vacancy;
+      const actions = sortByDate(state.vacancy.actions.filter(vacancyActionFilled));
+      const openActions = actions.filter((action) => !closedStatus(action.status));
+      const overdueActions = openActions.filter((action) => isOverdue(action.dueDate, action.status));
+      const coverageActions = actions.filter((action) => action.type === 'Coverage action');
+      const recruitingActions = actions.filter((action) => action.type !== 'Coverage action');
+
+      const brief = `Vacancy brief
+School: ${safe(v.schoolName) || '—'}
+Campus: ${safe(v.campus) || '—'}
+Role: ${safe(v.role) || '—'}
+Department / team: ${safe(v.department) || '—'}
+Grade band / population: ${safe(v.gradeBand) || '—'}
+Vacancy reason: ${safe(v.reason) || '—'}
+Priority: ${safe(v.priority) || '—'}
+Target fill date: ${formatDate(v.targetFill)}
+HR owner: ${safe(v.owner) || '—'}
+Hiring manager: ${safe(v.hiringManager) || '—'}
+
+Student / service impact
+${safe(v.studentsImpacted) || '—'}
+
+Current temporary coverage
+${safe(v.currentCoverage) || '—'}
+
+Critical credentials / must-haves
+${safe(v.certifications) || '—'}
+
+Sourcing plan
+${safe(v.sourcingPlan) || '—'}
+
+Risk note
+${safe(v.riskNote) || '—'}
+
+Action log
+${actions.length ? actions.map((action) => `• ${action.type || 'Action'} — ${action.impact || 'Next step not entered'} | Owner: ${action.owner || '—'} | Due: ${formatDate(action.dueDate)} | Status: ${action.status || '—'}${safe(action.notes) ? ` | Notes: ${action.notes}` : ''}`).join('\n') : '• Add coverage or recruiting actions to generate the action log.'}`;
+      setOutput('vacBriefOutput', 'vacBriefPretty', brief);
+
+      const plan = `Coverage & recruiting plan
+Priority: ${safe(v.priority) || '—'}
+Target fill date: ${formatDate(v.targetFill)}
+
+Immediate coverage actions
+${bulletize(coverageActions.map((action) => `${action.owner || 'Owner not assigned'}: ${action.impact || 'Unnamed coverage step'}${safe(action.dueDate) ? ` (due ${formatDate(action.dueDate)})` : ''}`), '• No coverage actions logged yet.')}
+
+Recruiting actions
+${bulletize(recruitingActions.map((action) => `${action.owner || 'Owner not assigned'}: ${action.type || 'Action'} — ${action.impact || 'Unnamed step'}${safe(action.dueDate) ? ` (due ${formatDate(action.dueDate)})` : ''}`), '• No recruiting actions logged yet.')}
+
+Overdue / at-risk actions
+${bulletize(overdueActions.map((action) => `${action.type || 'Action'} — ${action.owner || 'Owner not assigned'} — due ${formatDate(action.dueDate)}`), '• No overdue actions identified from the dates entered.')}
+
+Leader decisions or support needed
+${safe(v.leaderAsk) || '—'}`;
+      setOutput('vacPlanOutput', 'vacPlanPretty', plan);
+
+      const leaderUpdate = `Leader update
+Role: ${safe(v.role) || '—'}
+Campus: ${safe(v.campus) || '—'}
+Priority: ${safe(v.priority) || '—'}
+Target fill date: ${formatDate(v.targetFill)}
+
+Current position
+• Vacancy reason: ${safe(v.reason) || '—'}
+• Student / service impact: ${safe(v.studentsImpacted) || '—'}
+• Current coverage: ${safe(v.currentCoverage) || '—'}
+
+What is moving this week
+${bulletize(openActions.slice(0, 5).map((action) => `${action.type || 'Action'} — ${action.owner || 'Owner not assigned'}${safe(action.dueDate) ? ` by ${formatDate(action.dueDate)}` : ''}`), '• No open actions logged yet.')}
+
+Where the risk sits
+${bulletize([
+  safe(v.riskNote),
+  overdueActions.length ? `${overdueActions.length} tracked action(s) are overdue.` : ''
+].filter(Boolean), '• No specific risk note entered yet.')}
+
+What HR needs from leadership
+${bulletize(toLines(v.leaderAsk), '• Add the decisions or support that leadership needs to provide.')}`;
+      setOutput('vacLeaderOutput', 'vacLeaderPretty', leaderUpdate);
+
+      const actionBlock = actions.length ? actions.map((action, index) => `Action ${index + 1}
+Type: ${action.type || '—'}
+Owner: ${action.owner || '—'}
+Due date: ${formatDate(action.dueDate)}
+Status: ${action.status || '—'}
+Impact / next step: ${action.impact || '—'}
+Notes: ${action.notes || '—'}`).join('\n\n') : 'No actions entered yet.';
+
+      const prompt = `You are assisting school HR with a vacancy and temporary coverage review.
+
+Use only the evidence provided or any uploaded files such as the job description, staffing notes, candidate pipeline summaries, or campus coverage plans.
+Do not make final staffing decisions.
+Focus on urgency, service continuity, recruiting bottlenecks, and missing information.
+
+Tasks
+1. Summarize the vacancy and its operational impact.
+2. Separate immediate coverage actions from recruiting actions.
+3. Identify the biggest risks, bottlenecks, and overdue tasks.
+4. Draft a short leader update with clear asks.
+5. List the missing information that would improve the hiring plan.
+
+Output format
+A. Vacancy summary
+B. Coverage plan
+C. Recruiting priorities
+D. Risk and bottleneck notes
+E. Leader update
+F. Missing information
+
+Context
+${brief}
+
+Action rows
+${actionBlock}`;
+      setOutput('vacPromptOutput', 'vacPromptPretty', prompt);
+
+      renderSummaryChips('vacancyModuleSummary', [
+        { label: 'Priority', value: safe(v.priority) || '—' },
+        { label: 'Target fill', value: safe(v.targetFill) ? formatDate(v.targetFill) : 'Not entered' },
+        { label: 'Open actions', value: String(openActions.length) },
+        { label: 'Overdue', value: String(overdueActions.length) }
+      ]);
+
+      setText('navVacancyMeta', actions.length ? `${pluralize(actions.length, 'action')} • ${pluralize(overdueActions.length, 'overdue item')}` : 'No vacancy actions yet');
+      updateWorkspaceSummary();
+    }
+
+    function fillVacancyForm() {
+      fillFields(vacancyFieldMap, 'vacancy');
+    }
+
+    Object.entries(vacancyFieldMap).forEach(([id, key]) => {
+      bindField(id, (event) => {
+        state.vacancy[key] = event.target.value;
+        saveState();
+        updateVacancyOutputs();
+      });
+    });
+
+    byId('vacAddAction').addEventListener('click', () => {
+      state.vacancy.actions.push(clone(defaults.vacancy.actions[0]));
+      saveState();
+      renderVacancyRows();
+      updateVacancyOutputs();
+    });
+
+    byId('vacSample').addEventListener('click', () => {
+      state.vacancy = clone(samples.vacancy);
+      saveState();
+      fillVacancyForm();
+      renderVacancyRows();
+      updateVacancyOutputs();
+      showToast('Sample loaded', 'Vacancy planner sample data is now in the module.');
+    });
+
+    byId('vacReset').addEventListener('click', () => {
+      state.vacancy = clone(defaults.vacancy);
+      saveState();
+      fillVacancyForm();
+      renderVacancyRows();
+      updateVacancyOutputs();
+      showToast('Section reset', 'Vacancy planner data has been reset.');
+    });
+
+    function renderTrainingRows() {
+      const container = byId('trainingRows');
+      container.innerHTML = state.training.rows.map((row, index) => `
+        <div class="row-card">
+          <div class="row-top">
+            <div class="row-title">Compliance row ${index + 1}</div>
+            <button class="link-btn danger" data-train-remove="${index}">Remove</button>
+          </div>
+          <div class="field-grid four">
+            <div class="field"><label>Person / group</label><input type="text" data-train-index="${index}" data-field="person" value="${escapeHtml(row.person)}" /></div>
+            <div class="field"><label>Requirement</label><input type="text" data-train-index="${index}" data-field="requirement" value="${escapeHtml(row.requirement)}" /></div>
+            <div class="field"><label>Due date</label><input type="date" data-train-index="${index}" data-field="dueDate" value="${escapeHtml(row.dueDate)}" /></div>
+            <div class="field"><label>Status</label><select data-train-index="${index}" data-field="status">${['Not started', 'In progress', 'Complete', 'Overdue', 'Exempt'].map((option) => `<option ${option === row.status ? 'selected' : ''}>${option}</option>`).join('')}</select></div>
+          </div>
+          <div class="field-grid">
+            <div class="field"><label>Evidence / proof</label><textarea data-train-index="${index}" data-field="evidence" class="small">${escapeHtml(row.evidence)}</textarea></div>
+            <div class="field"><label>Manager / owner</label><textarea data-train-index="${index}" data-field="manager" class="small">${escapeHtml(row.manager)}</textarea></div>
+          </div>
+          <div class="field-grid">
+            <div class="field"><label>Notes</label><textarea data-train-index="${index}" data-field="note" class="small">${escapeHtml(row.note)}</textarea></div>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-train-index][data-field]').forEach((input) => {
+        ['input', 'change'].forEach((eventName) => {
+          input.addEventListener(eventName, (event) => {
+            const index = Number(event.target.dataset.trainIndex);
+            const field = event.target.dataset.field;
+            state.training.rows[index][field] = event.target.value;
+            saveState();
+            updateTrainingOutputs();
+          });
+        });
+      });
+
+      container.querySelectorAll('[data-train-remove]').forEach((button) => {
+        button.addEventListener('click', () => {
+          state.training.rows.splice(Number(button.dataset.trainRemove), 1);
+          if (!state.training.rows.length) state.training.rows.push(clone(defaults.training.rows[0]));
+          saveState();
+          renderTrainingRows();
+          updateTrainingOutputs();
+        });
+      });
+    }
+
+    function updateTrainingOutputs() {
+      const t = state.training;
+      const rows = sortByDate(state.training.rows.filter(trainingRowFilled));
+      const applicable = rows.filter((row) => row.status !== 'Exempt');
+      const completeRows = rows.filter((row) => row.status === 'Complete');
+      const overdueRows = rows.filter((row) => row.status === 'Overdue' || isOverdue(row.dueDate, row.status));
+      const openRows = applicable.filter((row) => row.status !== 'Complete');
+      const completionPct = applicable.length ? Math.round((completeRows.length / applicable.length) * 100) : 0;
+      const nextDeadline = minDate(openRows);
+
+      const summary = `Compliance summary
+School: ${safe(t.orgName) || '—'}
+Cycle: ${safe(t.cycle) || '—'}
+Audience: ${safe(t.audience) || '—'}
+Owner: ${safe(t.owner) || '—'}
+Launch date: ${formatDate(t.launchDate)}
+Target date: ${formatDate(t.targetDate)}
+Reminder cadence: ${safe(t.reminderCadence) || '—'}
+
+Required trainings / acknowledgements
+${bulletize(toLines(t.requirementList), '• Add required trainings or acknowledgements here.')}
+
+Evidence method
+${safe(t.evidenceMethod) || '—'}
+
+Tracker totals
+• Rows tracked: ${rows.length}
+• Applicable rows: ${applicable.length}
+• Complete: ${completeRows.length}
+• Open: ${openRows.length}
+• Overdue / at-risk: ${overdueRows.length}
+• Completion rate: ${completionPct}%
+
+Tracker detail
+${rows.length ? rows.map((row) => `• ${row.person || 'Group not entered'} — ${row.requirement || 'Requirement not entered'} | Due: ${formatDate(row.dueDate)} | Status: ${row.status || '—'}${safe(row.evidence) ? ` | Evidence: ${row.evidence}` : ''}${safe(row.manager) ? ` | Manager: ${row.manager}` : ''}${safe(row.note) ? ` | Notes: ${row.note}` : ''}`).join('\n') : '• Add tracker rows to generate the summary.'}`;
+      setOutput('trainSummaryOutput', 'trainSummaryPretty', summary);
+
+      const reminderPack = `Reminder pack
+Cycle: ${safe(t.cycle) || '—'}
+Target date: ${formatDate(t.targetDate)}
+
+Manager reminder draft
+Subject: Training completion follow-up for ${safe(t.cycle) || '[cycle]'}
+
+Hello ${safe(t.owner) || 'team'},
+
+Here is the current completion picture for ${safe(t.cycle) || 'this cycle'}.
+• Completion rate: ${completionPct}%
+• Open rows: ${openRows.length}
+• Overdue / at-risk rows: ${overdueRows.length}
+• Next active deadline: ${nextDeadline ? formatDate(nextDeadline) : 'No active deadline logged'}
+
+Please follow up on the items below:
+${bulletize(openRows.map((row) => `${row.person || 'Group'} — ${row.requirement || 'Requirement'}${safe(row.dueDate) ? ` (due ${formatDate(row.dueDate)})` : ''}`), '• No open rows logged.')}
+
+Staff nudge draft
+Hello team,
+This is a reminder to complete the required training items for ${safe(t.cycle) || 'this cycle'} by ${formatDate(t.targetDate)}.
+Required items include:
+${bulletize(toLines(t.requirementList), '• Add the required items here.')}
+If you have already completed them, please ensure the evidence is recorded correctly.
+
+Overdue focus list
+${bulletize(overdueRows.map((row) => `${row.person || 'Group'} — ${row.requirement || 'Requirement'} — owner ${row.manager || 'not assigned'}`), '• No overdue rows identified from the data entered.')}`;
+      setOutput('trainReminderOutput', 'trainReminderPretty', reminderPack);
+
+      const brief = `Rollout / audit brief
+Cycle: ${safe(t.cycle) || '—'}
+Audience: ${safe(t.audience) || '—'}
+Owner: ${safe(t.owner) || '—'}
+
+What is working
+${bulletize([
+  safe(t.notes),
+  completeRows.length ? `${completeRows.length} row(s) are already complete.` : ''
+].filter(Boolean), '• Add rollout notes or wins here.')}
+
+Where the risk sits
+${bulletize([
+  overdueRows.length ? `${overdueRows.length} row(s) are overdue or at risk.` : '',
+  nextDeadline ? `Next active deadline is ${formatDate(nextDeadline)}.` : '',
+  safe(t.escalationRule)
+].filter(Boolean), '• No risk or escalation note entered yet.')}
+
+Evidence and audit note
+${safe(t.evidenceMethod) || '—'}
+
+Recommended next actions
+${bulletize(openRows.map((row) => `${row.manager || 'Owner not assigned'} to close ${row.person || 'group'} — ${row.requirement || 'requirement'}${safe(row.dueDate) ? ` by ${formatDate(row.dueDate)}` : ''}`), '• No open actions logged.')}`;
+      setOutput('trainBriefOutput', 'trainBriefPretty', brief);
+
+      const rowBlock = rows.length ? rows.map((row, index) => `Row ${index + 1}
+Person / group: ${row.person || '—'}
+Requirement: ${row.requirement || '—'}
+Due date: ${formatDate(row.dueDate)}
+Status: ${row.status || '—'}
+Evidence: ${row.evidence || '—'}
+Manager: ${row.manager || '—'}
+Notes: ${row.note || '—'}`).join('\n\n') : 'No rows entered yet.';
+
+      const prompt = `You are assisting school HR with a training and compliance review.
+
+Use only the evidence provided or any uploaded files such as LMS completion exports, rosters, signed acknowledgements, or policy requirements.
+Do not make disciplinary decisions.
+Focus on completion visibility, overdue gaps, reminder language, and audit readiness.
+
+Tasks
+1. Summarize the completion picture for the current cycle.
+2. Identify overdue or at-risk rows and likely bottlenecks.
+3. Draft a concise manager reminder and a staff-facing reminder.
+4. Highlight missing evidence or audit risks.
+5. Recommend the next actions for HR and managers.
+
+Output format
+A. Completion summary
+B. Overdue / risk notes
+C. Manager reminder
+D. Staff reminder
+E. Missing evidence / audit gaps
+F. Next actions
+
+Context
+${summary}
+
+Tracker rows
+${rowBlock}`;
+      setOutput('trainPromptOutput', 'trainPromptPretty', prompt);
+
+      renderSummaryChips('trainingModuleSummary', [
+        { label: 'Rows tracked', value: String(rows.length) },
+        { label: 'Completion', value: `${completionPct}%` },
+        { label: 'Overdue', value: String(overdueRows.length) },
+        { label: 'Next deadline', value: nextDeadline ? formatDate(nextDeadline) : 'None' }
+      ]);
+
+      setText('navTrainingMeta', rows.length ? `${pluralize(rows.length, 'tracker row')} • ${completionPct}% complete` : 'No compliance rows yet');
+      updateWorkspaceSummary();
+    }
+
+    function fillTrainingForm() {
+      fillFields(trainingFieldMap, 'training');
+    }
+
+    Object.entries(trainingFieldMap).forEach(([id, key]) => {
+      bindField(id, (event) => {
+        state.training[key] = event.target.value;
+        saveState();
+        updateTrainingOutputs();
+      });
+    });
+
+    byId('trainAddRow').addEventListener('click', () => {
+      state.training.rows.push(clone(defaults.training.rows[0]));
+      saveState();
+      renderTrainingRows();
+      updateTrainingOutputs();
+    });
+
+    byId('trainSample').addEventListener('click', () => {
+      state.training = clone(samples.training);
+      saveState();
+      fillTrainingForm();
+      renderTrainingRows();
+      updateTrainingOutputs();
+      showToast('Sample loaded', 'Training planner sample data is now in the module.');
+    });
+
+    byId('trainReset').addEventListener('click', () => {
+      state.training = clone(defaults.training);
+      saveState();
+      fillTrainingForm();
+      renderTrainingRows();
+      updateTrainingOutputs();
+      showToast('Section reset', 'Training planner data has been reset.');
+    });
+
+    function renderOffboardRows() {
+      const container = byId('offboardTaskRows');
+      container.innerHTML = state.offboard.tasks.map((task, index) => `
+        <div class="row-card">
+          <div class="row-top">
+            <div class="row-title">Transition task ${index + 1}</div>
+            <button class="link-btn danger" data-off-remove="${index}">Remove</button>
+          </div>
+          <div class="field-grid four">
+            <div class="field"><label>Category</label><select data-off-index="${index}" data-field="category">${['Communication', 'Knowledge transfer', 'Systems access', 'Equipment', 'Payroll / benefits', 'Exit interview', 'Other'].map((option) => `<option ${option === task.category ? 'selected' : ''}>${option}</option>`).join('')}</select></div>
+            <div class="field"><label>Owner</label><input type="text" data-off-index="${index}" data-field="owner" value="${escapeHtml(task.owner)}" /></div>
+            <div class="field"><label>Due date</label><input type="date" data-off-index="${index}" data-field="dueDate" value="${escapeHtml(task.dueDate)}" /></div>
+            <div class="field"><label>Status</label><select data-off-index="${index}" data-field="status">${['Not started', 'In progress', 'Waiting', 'Complete', 'Escalated'].map((option) => `<option ${option === task.status ? 'selected' : ''}>${option}</option>`).join('')}</select></div>
+          </div>
+          <div class="field-grid">
+            <div class="field"><label>Dependency / blocker</label><textarea data-off-index="${index}" data-field="dependency" class="small">${escapeHtml(task.dependency)}</textarea></div>
+            <div class="field"><label>Notes</label><textarea data-off-index="${index}" data-field="notes" class="small">${escapeHtml(task.notes)}</textarea></div>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-off-index][data-field]').forEach((input) => {
+        ['input', 'change'].forEach((eventName) => {
+          input.addEventListener(eventName, (event) => {
+            const index = Number(event.target.dataset.offIndex);
+            const field = event.target.dataset.field;
+            state.offboard.tasks[index][field] = event.target.value;
+            saveState();
+            updateOffboardOutputs();
+          });
+        });
+      });
+
+      container.querySelectorAll('[data-off-remove]').forEach((button) => {
+        button.addEventListener('click', () => {
+          state.offboard.tasks.splice(Number(button.dataset.offRemove), 1);
+          if (!state.offboard.tasks.length) state.offboard.tasks.push(clone(defaults.offboard.tasks[0]));
+          saveState();
+          renderOffboardRows();
+          updateOffboardOutputs();
+        });
+      });
+    }
+
+    function updateOffboardOutputs() {
+      const o = state.offboard;
+      const tasks = sortByDate(state.offboard.tasks.filter(offboardTaskFilled));
+      const openTasks = tasks.filter((task) => !closedStatus(task.status));
+      const overdueTasks = openTasks.filter((task) => isOverdue(task.dueDate, task.status));
+      const knowledgeTasks = tasks.filter((task) => task.category === 'Knowledge transfer');
+      const accessTasks = tasks.filter((task) => ['Systems access', 'Equipment', 'Payroll / benefits'].includes(task.category));
+
+      const checklist = `Offboarding checklist
+School: ${safe(o.orgName) || '—'}
+Campus: ${safe(o.campus) || '—'}
+Employee: ${safe(o.employee) || '—'}
+Role: ${safe(o.role) || '—'}
+Manager: ${safe(o.manager) || '—'}
+HR owner: ${safe(o.hrOwner) || '—'}
+Transition type: ${safe(o.separationType) || '—'}
+Final working date: ${formatDate(o.finalDate)}
+Announcement date: ${formatDate(o.announcementDate)}
+Replacement status: ${safe(o.replacementStatus) || '—'}
+
+Systems / asset note
+${safe(o.accessNote) || '—'}
+
+Operational risk note
+${safe(o.riskNote) || '—'}
+
+Task checklist
+${tasks.length ? tasks.map((task) => `• ${task.category || 'Task'} — ${task.owner || 'Owner not assigned'} | Due: ${formatDate(task.dueDate)} | Status: ${task.status || '—'}${safe(task.dependency) ? ` | Dependency: ${task.dependency}` : ''}${safe(task.notes) ? ` | Notes: ${task.notes}` : ''}`).join('\n') : '• Add transition tasks to generate the checklist.'}
+
+Open tasks
+${bulletize(openTasks.map((task) => `${task.category || 'Task'} — ${task.owner || 'Owner not assigned'}${safe(task.dueDate) ? ` (due ${formatDate(task.dueDate)})` : ''}`), '• No open tasks logged.')}`;
+      setOutput('offChecklistOutput', 'offChecklistPretty', checklist);
+
+      const brief = `Transition & knowledge-transfer brief
+Employee: ${safe(o.employee) || '—'}
+Role: ${safe(o.role) || '—'}
+Transition type: ${safe(o.separationType) || '—'}
+Final working date: ${formatDate(o.finalDate)}
+Replacement status: ${safe(o.replacementStatus) || '—'}
+
+Knowledge-transfer focus
+${safe(o.transitionFocus) || '—'}
+
+Knowledge-transfer tasks
+${bulletize(knowledgeTasks.map((task) => `${task.owner || 'Owner not assigned'}: ${task.notes || task.dependency || 'Knowledge-transfer step not described'}${safe(task.dueDate) ? ` (due ${formatDate(task.dueDate)})` : ''}`), '• No explicit knowledge-transfer tasks logged yet.')}
+
+Access / payroll / asset steps
+${bulletize(accessTasks.map((task) => `${task.category || 'Task'} — ${task.owner || 'Owner not assigned'}${safe(task.dueDate) ? ` (due ${formatDate(task.dueDate)})` : ''}`), '• No access or asset steps logged yet.')}
+
+Risks to monitor
+${bulletize([
+  safe(o.riskNote),
+  overdueTasks.length ? `${overdueTasks.length} task(s) are overdue or at risk.` : ''
+].filter(Boolean), '• No specific transition risks entered yet.')}`;
+      setOutput('offBriefOutput', 'offBriefPretty', brief);
+
+      const communicationPack = `Communication pack
+Tone guidance
+${safe(o.tone) || 'Professional, respectful, and operationally clear.'}
+
+Manager / team note draft
+Subject: Transition plan for ${safe(o.employee) || '[Employee name]'}
+
+Hello team,
+This note is to confirm the transition plan for ${safe(o.employee) || '[Employee name]'} in the ${safe(o.role) || '[role]'} position. The final working date is ${formatDate(o.finalDate)}.
+
+Key handoff points
+${bulletize(toLines(o.transitionFocus), '• Add knowledge-transfer focus items here.')}
+
+Operational reminders
+${bulletize(openTasks.map((task) => `${task.category || 'Task'} — ${task.owner || 'Owner not assigned'}${safe(task.dueDate) ? ` by ${formatDate(task.dueDate)}` : ''}`), '• No open tasks logged.')}
+
+External / family-facing routing note
+${safe(o.replacementStatus) || 'Confirm who will own inquiries and ongoing tasks after the final date.'}
+
+Internal note
+• Keep any sensitive employment details out of broad communications.
+• Confirm timing with HR and school leadership before sending.`;
+      setOutput('offCommOutput', 'offCommPretty', communicationPack);
+
+      const taskBlock = tasks.length ? tasks.map((task, index) => `Task ${index + 1}
+Category: ${task.category || '—'}
+Owner: ${task.owner || '—'}
+Due date: ${formatDate(task.dueDate)}
+Status: ${task.status || '—'}
+Dependency: ${task.dependency || '—'}
+Notes: ${task.notes || '—'}`).join('\n\n') : 'No tasks entered yet.';
+
+      const prompt = `You are assisting school HR with an offboarding or transition workflow.
+
+Use only the evidence provided or any uploaded files such as checklists, access lists, manager notes, or transition documents.
+Do not determine the employment outcome.
+Do not provide legal conclusions.
+Focus on task completeness, communication clarity, and transition risk.
+
+Tasks
+1. Summarize the transition plan and major operational risks.
+2. Produce a clean checklist of open tasks by owner and date.
+3. Draft a concise transition / knowledge-transfer brief.
+4. Draft simple manager-facing communication language.
+5. Identify missing steps, dependencies, or unclear ownership.
+
+Output format
+A. Transition summary
+B. Open checklist by owner
+C. Knowledge-transfer brief
+D. Communication draft
+E. Missing steps / risks
+
+Context
+${checklist}
+
+Task rows
+${taskBlock}`;
+      setOutput('offPromptOutput', 'offPromptPretty', prompt);
+
+      renderSummaryChips('offboardModuleSummary', [
+        { label: 'Employee', value: safe(o.employee) || 'Not entered' },
+        { label: 'Transition type', value: safe(o.separationType) || '—' },
+        { label: 'Open tasks', value: String(openTasks.length) },
+        { label: 'Final day', value: safe(o.finalDate) ? formatDate(o.finalDate) : 'Not entered' }
+      ]);
+
+      setText('navOffboardMeta', tasks.length ? `${pluralize(tasks.length, 'task')} • ${pluralize(openTasks.length, 'open task')}` : 'No transition tasks yet');
+      updateWorkspaceSummary();
+    }
+
+    function fillOffboardForm() {
+      fillFields(offboardFieldMap, 'offboard');
+    }
+
+    Object.entries(offboardFieldMap).forEach(([id, key]) => {
+      bindField(id, (event) => {
+        state.offboard[key] = event.target.value;
+        saveState();
+        updateOffboardOutputs();
+      });
+    });
+
+    byId('offAddTask').addEventListener('click', () => {
+      state.offboard.tasks.push(clone(defaults.offboard.tasks[0]));
+      saveState();
+      renderOffboardRows();
+      updateOffboardOutputs();
+    });
+
+    byId('offSample').addEventListener('click', () => {
+      state.offboard = clone(samples.offboard);
+      saveState();
+      fillOffboardForm();
+      renderOffboardRows();
+      updateOffboardOutputs();
+      showToast('Sample loaded', 'Offboarding assistant sample data is now in the module.');
+    });
+
+    byId('offReset').addEventListener('click', () => {
+      state.offboard = clone(defaults.offboard);
+      saveState();
+      fillOffboardForm();
+      renderOffboardRows();
+      updateOffboardOutputs();
+      showToast('Section reset', 'Offboarding assistant data has been reset.');
+    });
+
+    function updateWorkspaceSummary() {
+      const offerItems = state.offer.items.filter(offerItemFilled);
+      const pendingApprovals = offerItems.filter((item) => !closedStatus(item.status)).length;
+      const vacancyActions = state.vacancy.actions.filter(vacancyActionFilled);
+      const vacancyRisks = vacancyActions.filter((action) => isOverdue(action.dueDate, action.status)).length;
+      const trainingRows = state.training.rows.filter(trainingRowFilled);
+      const trainingRisks = trainingRows.filter((row) => row.status === 'Overdue' || isOverdue(row.dueDate, row.status)).length;
+      const offTasks = state.offboard.tasks.filter(offboardTaskFilled);
+      const transitionTasks = offTasks.filter((task) => !closedStatus(task.status)).length;
+      const totalRows = offerItems.length + vacancyActions.length + trainingRows.length + offTasks.length;
+
+      setText('sumTotalRows', String(totalRows));
+      setText('sumPendingApprovals', String(pendingApprovals));
+      setText('sumRiskItems', String(vacancyRisks + trainingRisks));
+      setText('sumTransitionTasks', String(transitionTasks));
+      setText('sumTotalRowsSub', 'Across offers, vacancy actions, compliance rows, and transition tasks.');
+      setText('sumPendingApprovalsSub', pendingApprovals ? 'Open offer items still need review, approval, or revision.' : 'No open offer approvals are currently logged.');
+      setText('sumRiskItemsSub', (vacancyRisks + trainingRisks) ? 'At least one vacancy or training item is overdue or at risk.' : 'No overdue vacancy or training items are flagged from the dates entered.');
+      setText('sumTransitionTasksSub', transitionTasks ? 'Transition work is still open across communication, access, or handoff steps.' : 'No open offboarding tasks are currently logged.');
+      setText('summaryLastSaved', formatRelativeDateTime(state.meta.lastSavedAt));
+      setText('summaryStorage', 'Saved in this browser');
+      setText('summaryActiveModule', tabLabels[activeTab] || 'Workspace');
+    }
+
+    function hydrateAll() {
+      fillOfferForm();
+      fillVacancyForm();
+      fillTrainingForm();
+      fillOffboardForm();
+      renderOfferRows();
+      renderVacancyRows();
+      renderTrainingRows();
+      renderOffboardRows();
+      updateOfferOutputs();
+      updateVacancyOutputs();
+      updateTrainingOutputs();
+      updateOffboardOutputs();
+      createPremiumList('offerPremiumList', premiumCards.offer);
+      createPremiumList('vacPremiumList', premiumCards.vacancy);
+      createPremiumList('trainPremiumList', premiumCards.training);
+      createPremiumList('offPremiumList', premiumCards.offboard);
+      updateWorkspaceSummary();
+      setActiveTab(activeTab);
+    }
+
+    hydrateAll();
+  </script></div></div></body>
+</html>
